@@ -1,0 +1,17 @@
+is_owned_and_fully_controlled_by_ROOT = {
+	custom_override_tooltip = {
+		tooltip = is_owned_and_fully_controlled_by_ROOT
+		is_owned_by = ROOT
+		is_fully_controlled_by = ROOT		
+	}
+}
+
+RP_POL_non_relesable_nations = {
+	OR = {
+		original_tag = BLR
+		original_tag = UKR
+		original_tag = DNZ
+		original_tag = KSH
+		original_tag = SIL
+	}
+}

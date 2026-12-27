@@ -1,0 +1,1787 @@
+d_monarchist_lithuania_no_dlc = {
+	LIT = {
+		set_party_name = {
+			ideology = neutrality
+			name = LIT_von_urach_party
+			long_name = LIT_von_urach_party
+		}
+		promote_character = LIT_karl_gero
+		set_cosmetic_tag = GREATER_LIT
+	}
+}
+
+remove_all_ideas = {
+    for_loop_effect = {
+        start = token:add_production_efficiency
+        end = token:generic_artillery_manufacturer
+        value = current_idea
+        if = {
+			limit = { has_idea = var:current_idea }
+			remove_ideas = var:current_idea
+		}
+    }	
+}
+
+remove_all_dynamic_modifiers = {
+	if = {
+		limit = { has_dynamic_modifier = BUL_foreign_industry_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BUL_foreign_industry_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BUL_our_duty_in_the_balkans_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BUL_our_duty_in_the_balkans_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_second_five_year_plan_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_third_five_year_plan_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_third_five_year_plan_civilian_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_third_five_year_plan_military_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_third_five_year_plan_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_ussr_academy_of_sciences_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_ussr_academy_of_sciences_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_ussr_academy_of_sciences_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_ussr_academy_of_sciences_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_soviet_airforce_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_soviet_airforce_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier_alt }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_fleet_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_fleet_surface_1_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_fleet_surface_2_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_fleet_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_fleet_surface_1_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier_alt }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_fleet_surface_2_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier_alt }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_defense_industry_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_army_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_red_army_dynamic_modifier_alt }
+		remove_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier_alt }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_the_politburo_good_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_the_politburo_good_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SOV_factionalism_modifier }
+		remove_dynamic_modifier = { modifier = SOV_factionalism_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_opposition_popular_support }
+		remove_dynamic_modifier = { modifier = SOV_opposition_popular_support }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SOV_planned_economy_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SOV_planned_economy_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = RAJ_agrarian_society_dynamic }
+		remove_dynamic_modifier = { modifier = RAJ_agrarian_society_dynamic }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ICE_the_icelandic_economy_modifier }
+		remove_dynamic_modifier = { modifier = ICE_the_icelandic_economy_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = NOR_independent_norway_dmod }
+		remove_dynamic_modifier = { modifier = NOR_independent_norway_dmod }
+	}
+	if = {
+		limit = { has_dynamic_modifier = NOR_army_air_force_dmod }
+		remove_dynamic_modifier = { modifier = NOR_army_air_force_dmod }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = NOR_royal_air_force_dmod }
+		remove_dynamic_modifier = { modifier = NOR_royal_air_force_dmod }
+	}
+	if = {
+		limit = { has_dynamic_modifier = NOR_royal_navy_dmod }
+		remove_dynamic_modifier = { modifier = NOR_royal_navy_dmod }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = NOR_administrative_council_dmod }
+		remove_dynamic_modifier = { modifier = NOR_administrative_council_dmod }
+	}
+	if = {
+		limit = { has_dynamic_modifier = NOR_oppressed_civilians_dmod }
+		remove_dynamic_modifier = { modifier = NOR_oppressed_civilians_dmod }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = NOR_kingdom_of_norway_dmod }
+		remove_dynamic_modifier = { modifier = NOR_kingdom_of_norway_dmod }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SWE_folkhemmet }
+		remove_dynamic_modifier = { modifier = SWE_folkhemmet }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SWE_folkhemmet_communism }
+		remove_dynamic_modifier = { modifier = SWE_folkhemmet_communism }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SWE_rationing_policies }
+		remove_dynamic_modifier = { modifier = SWE_rationing_policies }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SWE_ball_bearing_food_exchange }
+		remove_dynamic_modifier = { modifier = SWE_ball_bearing_food_exchange }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SWE_nordic_defense_council_military_overhead }
+		remove_dynamic_modifier = { modifier = SWE_nordic_defense_council_military_overhead }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SWE_neither_death_nor_dishonor }
+		remove_dynamic_modifier = { modifier = SWE_neither_death_nor_dishonor }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SWE_the_cross_we_bear_idea }
+		remove_dynamic_modifier = { modifier = SWE_the_cross_we_bear_idea }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_neglected_military_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = DEN_neglected_military_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_economic_crisis_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = DEN_economic_crisis_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_industrial_capability_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = DEN_industrial_capability_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = DEN_industrial_capability_dynamic_modifier_improved }
+		remove_dynamic_modifier = { modifier = DEN_industrial_capability_dynamic_modifier_improved }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_industrial_capability_dynamic_modifier_max_improved }
+		remove_dynamic_modifier = { modifier = DEN_industrial_capability_dynamic_modifier_max_improved }
+	}
+	if = {
+		limit = { has_dynamic_modifier = DEN_industrial_capability_dynamic_modifier_light_regulation }
+		remove_dynamic_modifier = { modifier = DEN_industrial_capability_dynamic_modifier_light_regulation }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_industrial_capability_dynamic_modifier_light_regulation_improved }
+		remove_dynamic_modifier = { modifier = DEN_industrial_capability_dynamic_modifier_light_regulation_improved }
+	}
+	if = {
+		limit = { has_dynamic_modifier = DEN_industrial_capability_dynamic_modifier_light_regulation_max_improved }
+		remove_dynamic_modifier = { modifier = DEN_industrial_capability_dynamic_modifier_light_regulation_max_improved }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_war_preparations_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = DEN_war_preparations_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = DEN_political_edicts_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = DEN_political_edicts_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_occupation_laws_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = DEN_occupation_laws_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = DEN_resistance_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = DEN_resistance_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_resistance_dynamic_modifier_improved }
+		remove_dynamic_modifier = { modifier = DEN_resistance_dynamic_modifier_improved }
+	}
+	if = {
+		limit = { has_dynamic_modifier = DEN_haeren_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = DEN_haeren_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_haeren_dynamic_modifier_improved }
+		remove_dynamic_modifier = { modifier = DEN_haeren_dynamic_modifier_improved }
+	}
+	if = {
+		limit = { has_dynamic_modifier = DEN_haeren_dynamic_modifier_max_improved }
+		remove_dynamic_modifier = { modifier = DEN_haeren_dynamic_modifier_max_improved }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_sovaernet_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = DEN_sovaernet_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = DEN_sovaernet_dynamic_modifier_improved }
+		remove_dynamic_modifier = { modifier = DEN_sovaernet_dynamic_modifier_improved }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_sovaernet_dynamic_modifier_max_improved }
+		remove_dynamic_modifier = { modifier = DEN_sovaernet_dynamic_modifier_max_improved }
+	}
+	if = {
+		limit = { has_dynamic_modifier = DEN_flyvevabnet_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = DEN_flyvevabnet_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = DEN_flyvevabnet_dynamic_modifier_improved }
+		remove_dynamic_modifier = { modifier = DEN_flyvevabnet_dynamic_modifier_improved }
+	}
+	if = {
+		limit = { has_dynamic_modifier = DEN_flyvevabnet_dynamic_modifier_max_improved }
+		remove_dynamic_modifier = { modifier = DEN_flyvevabnet_dynamic_modifier_max_improved }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = FIN_finnish_army }
+		remove_dynamic_modifier = { modifier = FIN_finnish_army }
+	}
+	if = {
+		limit = { has_dynamic_modifier = FIN_finnish_airforce }
+		remove_dynamic_modifier = { modifier = FIN_finnish_airforce }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = FIN_finnish_navy }
+		remove_dynamic_modifier = { modifier = FIN_finnish_navy }
+	}
+	if = {
+		limit = { has_dynamic_modifier = FIN_fascist_regime }
+		remove_dynamic_modifier = { modifier = FIN_fascist_regime }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_airforces_originator_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_airforces_originator_dmod }
+	}
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_airforces_member_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_airforces_member_dmod }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_navy_originator_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_navy_originator_dmod }
+	}
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_navy_member_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_navy_member_dmod }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_mil_industry_originator_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_mil_industry_originator_dmod }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_mil_industry_member_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_mil_industry_member_dmod }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_democratic_alliance_leader_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_democratic_alliance_leader_dmod }
+	}
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_democratic_alliance_member_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_democratic_alliance_member_dmod }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_communist_alliance_leader_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_communist_alliance_leader_dmod }
+	}
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_communist_alliance_member_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_communist_alliance_member_dmod }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_monarchist_alliance_leader_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_monarchist_alliance_leader_dmod }
+	}
+	if = {
+		limit = { has_dynamic_modifier = NORDIC_monarchist_alliance_member_dmod }
+		remove_dynamic_modifier = { modifier = NORDIC_monarchist_alliance_member_dmod }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ETH_army_1_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_army_1_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ETH_army_2_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_army_2_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ETH_army_3_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_army_3_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ETH_navy_1_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_navy_1_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ETH_navy_2_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_navy_2_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ETH_navy_3_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_navy_3_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ETH_airforce_1_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_airforce_1_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ETH_airforce_2_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_airforce_2_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ETH_airforce_3_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_airforce_3_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ETH_corrupt_bureaucracy_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_corrupt_bureaucracy_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ETH_industrialization_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_industrialization_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ETH_international_red_cross_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ETH_international_red_cross_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ETH_operative_modifier }
+		remove_dynamic_modifier = { modifier = ETH_operative_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = african_union_central_bank_modifier }
+		remove_dynamic_modifier = { modifier = african_union_central_bank_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = african_union_executive_council_modifier }
+		remove_dynamic_modifier = { modifier = african_union_executive_council_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = african_union_defense_agreement_modifier }
+		remove_dynamic_modifier = { modifier = african_union_defense_agreement_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ITA_ricostruzione_industriale_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_ricostruzione_industriale_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ITA_military_industry_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_military_industry_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ITA_regio_esercito_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regio_esercito_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ITA_regio_esercito_2_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regio_esercito_2_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ITA_regio_esercito_3_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regio_esercito_3_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ITA_regio_esercito_alt_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regio_esercito_alt_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ITA_regio_esercito_2_alt_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regio_esercito_2_alt_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ITA_regio_esercito_3_alt_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regio_esercito_3_alt_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_aeronautica_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_aeronautica_2_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_aeronautica_3_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_aeronautica_alt_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_alt_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_aeronautica_2_alt_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_alt_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_aeronautica_3_alt_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_alt_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_marina_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_marina_2_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_marina_3_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_marina_alt_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ITA_international_aid }
+		remove_dynamic_modifier = { modifier = ITA_international_aid }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ITA_peace_keepers_of_europe }
+		remove_dynamic_modifier = { modifier = ITA_peace_keepers_of_europe }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SWI_dormant_citizen_militia }
+		remove_dynamic_modifier = { modifier = SWI_dormant_citizen_militia }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SWI_active_citizen_militia }
+		remove_dynamic_modifier = { modifier = SWI_active_citizen_militia }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SWI_fake_active_citizen_militia_for_the_tooltip }
+		remove_dynamic_modifier = { modifier = SWI_fake_active_citizen_militia_for_the_tooltip }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SWI_gold_trade_with_switzerland }
+		remove_dynamic_modifier = { modifier = SWI_gold_trade_with_switzerland }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SWI_swiss_gold_market }
+		remove_dynamic_modifier = { modifier = SWI_swiss_gold_market }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SWI_seized_gold }
+		remove_dynamic_modifier = { modifier = SWI_seized_gold }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = SWI_stole_our_gold_reserves }
+		remove_dynamic_modifier = { modifier = SWI_stole_our_gold_reserves }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AFG_subsistence_economy_modifier }
+		remove_dynamic_modifier = { modifier = AFG_subsistence_economy_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AFG_quami_modifier }
+		remove_dynamic_modifier = { modifier = AFG_quami_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AFG_nufus_modifier }
+		remove_dynamic_modifier = { modifier = AFG_nufus_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AFG_amanullah_insurection_modifier }
+		remove_dynamic_modifier = { modifier = AFG_amanullah_insurection_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AFG_look_to_the_past_modifier }
+		remove_dynamic_modifier = { modifier = AFG_look_to_the_past_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AFG_1923_constitution_modifier }
+		remove_dynamic_modifier = { modifier = AFG_1923_constitution_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_indian_air_force }
+		remove_dynamic_modifier = { modifier = idea_RAJ_indian_air_force }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_royal_indian_navy }
+		remove_dynamic_modifier = { modifier = idea_RAJ_royal_indian_navy }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_tea_exports }
+		remove_dynamic_modifier = { modifier = idea_RAJ_tea_exports }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_agrarian_society }
+		remove_dynamic_modifier = { modifier = idea_RAJ_agrarian_society }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_indian_railways }
+		remove_dynamic_modifier = { modifier = idea_RAJ_indian_railways }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_funded_by_princely_states }
+		remove_dynamic_modifier = { modifier = idea_RAJ_funded_by_princely_states }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_five_year_plan }
+		remove_dynamic_modifier = { modifier = idea_RAJ_five_year_plan }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = RAJ_a_loyal_government }
+		remove_dynamic_modifier = { modifier = RAJ_a_loyal_government }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = RAJ_indian_gentlemen_officers_goe }
+		remove_dynamic_modifier = { modifier = RAJ_indian_gentlemen_officers_goe }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = RAJ_south_east_asia_command_dm }
+		remove_dynamic_modifier = { modifier = RAJ_south_east_asia_command_dm }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PER_airforce_modifier }
+		remove_dynamic_modifier = { modifier = PER_airforce_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PER_legacy_of_greatness_modifier }
+		remove_dynamic_modifier = { modifier = PER_legacy_of_greatness_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PER_offensive_tactics_modifier }
+		remove_dynamic_modifier = { modifier = PER_offensive_tactics_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PER_defensive_maneuvers_modifier }
+		remove_dynamic_modifier = { modifier = PER_defensive_maneuvers_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PER_opposition_modifier }
+		remove_dynamic_modifier = { modifier = PER_opposition_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PER_technological_modifier }
+		remove_dynamic_modifier = { modifier = PER_technological_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_famine_country }
+		remove_dynamic_modifier = { modifier = idea_RAJ_famine_country }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_epidemic }
+		remove_dynamic_modifier = { modifier = idea_RAJ_epidemic }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_war_taxes }
+		remove_dynamic_modifier = { modifier = idea_RAJ_war_taxes }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_eic_taxes }
+		remove_dynamic_modifier = { modifier = idea_RAJ_eic_taxes }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_RAJ_eic_dividends_investment }
+		remove_dynamic_modifier = { modifier = idea_RAJ_eic_dividends_investment }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PER_stand_with_giants_modifier }
+		remove_dynamic_modifier = { modifier = PER_stand_with_giants_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PER_special_units_division_idea }
+		remove_dynamic_modifier = { modifier = PER_special_units_division_idea }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = IRQ_royal_army_modifier }
+		remove_dynamic_modifier = { modifier = IRQ_royal_army_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = IRQ_royal_army_modifier_IRQ }
+		remove_dynamic_modifier = { modifier = IRQ_royal_army_modifier_IRQ }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = IRQ_royal_army_modifier_KUR }
+		remove_dynamic_modifier = { modifier = IRQ_royal_army_modifier_KUR }
+	}
+	if = {
+		limit = { has_dynamic_modifier = IRQ_air_force_modifier }
+		remove_dynamic_modifier = { modifier = IRQ_air_force_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = IRQ_air_force_modifier_IRQ }
+		remove_dynamic_modifier = { modifier = IRQ_air_force_modifier_IRQ }
+	}
+	if = {
+		limit = { has_dynamic_modifier = IRQ_air_force_modifier_KUR }
+		remove_dynamic_modifier = { modifier = IRQ_air_force_modifier_KUR }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = IRQ_navy_modifier }
+		remove_dynamic_modifier = { modifier = IRQ_navy_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = IRQ_navy_modifier_IRQ }
+		remove_dynamic_modifier = { modifier = IRQ_navy_modifier_IRQ }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = IRQ_navy_modifier_KUR }
+		remove_dynamic_modifier = { modifier = IRQ_navy_modifier_KUR }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SSB_saadabad_pact }
+		remove_dynamic_modifier = { modifier = SSB_saadabad_pact }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = HABSBURG_army_modifier }
+		remove_dynamic_modifier = { modifier = HABSBURG_army_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = HABSBURG_cavalry_modifier }
+		remove_dynamic_modifier = { modifier = HABSBURG_cavalry_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = HABSBURG_economy_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = HABSBURG_economy_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = HABSBURG_joint_industry_modifier }
+		remove_dynamic_modifier = { modifier = HABSBURG_joint_industry_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_imperial_influence_dm }
+		remove_dynamic_modifier = { modifier = JAP_imperial_influence_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_imperial_influence_communist_dm }
+		remove_dynamic_modifier = { modifier = JAP_imperial_influence_communist_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_state_shinotism_dm }
+		remove_dynamic_modifier = { modifier = JAP_state_shinotism_dm }
+	}
+	if = {
+		limit = { has_dynamic_modifier = JAP_showa_statism_modifier }
+		remove_dynamic_modifier = { modifier = JAP_showa_statism_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_the_imperial_way_dm }
+		remove_dynamic_modifier = { modifier = JAP_the_imperial_way_dm }
+	}
+	if = {
+		limit = { has_dynamic_modifier = JAP_civilian_cabinet_modifier }
+		remove_dynamic_modifier = { modifier = JAP_civilian_cabinet_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_communist_party_modifier }
+		remove_dynamic_modifier = { modifier = JAP_communist_party_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = JAP_rounouha_modifier }
+		remove_dynamic_modifier = { modifier = JAP_rounouha_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_educating_the_peasants_modifier }
+		remove_dynamic_modifier = { modifier = JAP_educating_the_peasants_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = JAP_imperial_army_dm }
+		remove_dynamic_modifier = { modifier = JAP_imperial_army_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_national_army_dm }
+		remove_dynamic_modifier = { modifier = JAP_national_army_dm }
+	}
+	if = {
+		limit = { has_dynamic_modifier = JAP_imperial_navy_dm }
+		remove_dynamic_modifier = { modifier = JAP_imperial_navy_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_japanese_navy_dm }
+		remove_dynamic_modifier = { modifier = JAP_japanese_navy_dm }
+	}
+	if = {
+		limit = { has_dynamic_modifier = JAP_army_and_naval_air_services_dm }
+		remove_dynamic_modifier = { modifier = JAP_army_and_naval_air_services_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_japanese_airforce_dm }
+		remove_dynamic_modifier = { modifier = JAP_japanese_airforce_dm }
+	}
+	if = {
+		limit = { has_dynamic_modifier = JAP_early_industrialization_efforts_dm }
+		remove_dynamic_modifier = { modifier = JAP_early_industrialization_efforts_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_the_economic_mirale_dm }
+		remove_dynamic_modifier = { modifier = JAP_the_economic_mirale_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_east_asia_co_prosperity_sphere_dm }
+		remove_dynamic_modifier = { modifier = JAP_east_asia_co_prosperity_sphere_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_first_strike_principle_dm }
+		remove_dynamic_modifier = { modifier = JAP_first_strike_principle_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_kantai_kessen_dm }
+		remove_dynamic_modifier = { modifier = JAP_kantai_kessen_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = JAP_advanced_weapon_projects_dm }
+		remove_dynamic_modifier = { modifier = JAP_advanced_weapon_projects_dm }
+	}
+	if = {
+		limit = { has_dynamic_modifier = JAP_industrial_relocation_resources }
+		remove_dynamic_modifier = { modifier = JAP_industrial_relocation_resources }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_corruption_in_the_administration }
+		remove_dynamic_modifier = { modifier = CHI_corruption_in_the_administration }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_reorganized_administration }
+		remove_dynamic_modifier = { modifier = CHI_reorganized_administration }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_illicit_trade }
+		remove_dynamic_modifier = { modifier = CHI_illicit_trade }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_inefficient_economy }
+		remove_dynamic_modifier = { modifier = CHI_inefficient_economy }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_neglected_countryside }
+		remove_dynamic_modifier = { modifier = CHI_neglected_countryside }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_the_political_tutelage_dm }
+		remove_dynamic_modifier = { modifier = CHI_the_political_tutelage_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_the_political_tutelage_upgraded_dm }
+		remove_dynamic_modifier = { modifier = CHI_the_political_tutelage_upgraded_dm }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_corruption_in_the_armed_forces }
+		remove_dynamic_modifier = { modifier = CHI_corruption_in_the_armed_forces }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_ROCAF }
+		remove_dynamic_modifier = { modifier = CHI_ROCAF }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_ROCN }
+		remove_dynamic_modifier = { modifier = CHI_ROCN }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_protracted_warfare_idea }
+		remove_dynamic_modifier = { modifier = CHI_protracted_warfare_idea }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_decisive_battle_idea }
+		remove_dynamic_modifier = { modifier = CHI_decisive_battle_idea }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_unstructured_logistics }
+		remove_dynamic_modifier = { modifier = CHI_unstructured_logistics }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_blue_shirt_society }
+		remove_dynamic_modifier = { modifier = CHI_blue_shirt_society }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_gung_ho_idea }
+		remove_dynamic_modifier = { modifier = CHI_gung_ho_idea }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_new_life_movement }
+		remove_dynamic_modifier = { modifier = CHI_new_life_movement }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_soviet_support }
+		remove_dynamic_modifier = { modifier = CHI_soviet_support }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_american_support }
+		remove_dynamic_modifier = { modifier = CHI_american_support }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_nine_power_treaty_sea }
+		remove_dynamic_modifier = { modifier = CHI_nine_power_treaty_sea }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_american_reconstruction_support }
+		remove_dynamic_modifier = { modifier = CHI_american_reconstruction_support }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_foreign_economic_support }
+		remove_dynamic_modifier = { modifier = CHI_foreign_economic_support }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_academy_of_sciences_dm }
+		remove_dynamic_modifier = { modifier = CHI_academy_of_sciences_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PRC_the_chinese_red_army }
+		remove_dynamic_modifier = { modifier = PRC_the_chinese_red_army }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PRC_pla_ground_force }
+		remove_dynamic_modifier = { modifier = PRC_pla_ground_force }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PRC_pla_navy }
+		remove_dynamic_modifier = { modifier = PRC_pla_navy }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PRC_pla_air_force }
+		remove_dynamic_modifier = { modifier = PRC_pla_air_force }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PRC_agrarian_society }
+		remove_dynamic_modifier = { modifier = PRC_agrarian_society }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PRC_agrarian_reform }
+		remove_dynamic_modifier = { modifier = PRC_agrarian_reform }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PRC_urban_society }
+		remove_dynamic_modifier = { modifier = PRC_urban_society }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PRC_central_committee }
+		remove_dynamic_modifier = { modifier = PRC_central_committee }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PRC_bolshevik_dominance }
+		remove_dynamic_modifier = { modifier = PRC_bolshevik_dominance }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PRC_asian_democratic_union_modifier }
+		remove_dynamic_modifier = { modifier = PRC_asian_democratic_union_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PRC_maoism_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PRC_maoism_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PHI_the_great_depression_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_the_great_depression_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PHI_shaken_economy_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_shaken_economy_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PHI_recovering_economy_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_recovering_economy_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PHI_economic_growth_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_economic_growth_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PHI_pearl_of_the_orient_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_pearl_of_the_orient_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PHI_american_interference_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_american_interference_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PHI_island_nation_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_island_nation_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PHI_defense_strategy_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_defense_strategy_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PHI_philippine_army_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_philippine_army_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PHI_philippine_army_air_corps_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_philippine_army_air_corps_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PHI_japan_aligned_ideology }
+		remove_dynamic_modifier = { modifier = PHI_japan_aligned_ideology }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PHI_asian_trade_connections_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_asian_trade_connections_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PHI_declare_military_emergency }
+		remove_dynamic_modifier = { modifier = PHI_declare_military_emergency }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = PHI_preemptive_strikes_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_preemptive_strikes_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PHI_philippine_resistance_movement_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = PHI_philippine_resistance_movement_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHI_cooperating_with_republicans_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = CHI_cooperating_with_republicans_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHI_warlord_army_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = CHI_warlord_army_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = XSM_the_military_governor_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = XSM_the_military_governor_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = SIC_sichuan_clique_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = SIC_sichuan_clique_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = MAN_state_shintoism_dm }
+		remove_dynamic_modifier = { modifier = MAN_state_shintoism_dm }
+	}
+	if = {
+		limit = { has_dynamic_modifier = RNG_state_shintoism_dm }
+		remove_dynamic_modifier = { modifier = RNG_state_shintoism_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHL_army_modifier }
+		remove_dynamic_modifier = { modifier = CHL_army_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BRA_army_modifier }
+		remove_dynamic_modifier = { modifier = BRA_army_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ARG_army_modifier }
+		remove_dynamic_modifier = { modifier = ARG_army_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PAR_army_modifier }
+		remove_dynamic_modifier = { modifier = PAR_army_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = URG_army_modifier }
+		remove_dynamic_modifier = { modifier = URG_army_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = south_american_army_modifier }
+		remove_dynamic_modifier = { modifier = south_american_army_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHL_airforce_modifier }
+		remove_dynamic_modifier = { modifier = CHL_airforce_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BRA_airforce_modifier }
+		remove_dynamic_modifier = { modifier = BRA_airforce_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ARG_airforce_modifier }
+		remove_dynamic_modifier = { modifier = ARG_airforce_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PAR_airforce_modifier }
+		remove_dynamic_modifier = { modifier = PAR_airforce_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = URG_airforce_modifier }
+		remove_dynamic_modifier = { modifier = URG_airforce_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = south_american_airforce_modifier }
+		remove_dynamic_modifier = { modifier = south_american_airforce_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHL_navy_modifier }
+		remove_dynamic_modifier = { modifier = CHL_navy_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BRA_navy_modifier }
+		remove_dynamic_modifier = { modifier = BRA_navy_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ARG_navy_modifier }
+		remove_dynamic_modifier = { modifier = ARG_navy_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = PAR_navy_modifier }
+		remove_dynamic_modifier = { modifier = PAR_navy_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = URG_navy_modifier }
+		remove_dynamic_modifier = { modifier = URG_navy_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = south_american_navy_modifier }
+		remove_dynamic_modifier = { modifier = south_american_navy_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = CHL_mapuche_nationalism_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = CHL_mapuche_nationalism_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CHL_chilean_economy_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = CHL_chilean_economy_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BRA_undiversified_economy_modifier }
+		remove_dynamic_modifier = { modifier = BRA_undiversified_economy_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BRA_weak_government }
+		remove_dynamic_modifier = { modifier = BRA_weak_government }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BRA_aftermath_of_the_coup }
+		remove_dynamic_modifier = { modifier = BRA_aftermath_of_the_coup }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BRA_estado_novo_modifier }
+		remove_dynamic_modifier = { modifier = BRA_estado_novo_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BRA_estado_moderno_modifier }
+		remove_dynamic_modifier = { modifier = BRA_estado_moderno_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ARG_political_corruption_modifier }
+		remove_dynamic_modifier = { modifier = ARG_political_corruption_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ARG_corruption_crackdown_modifier }
+		remove_dynamic_modifier = { modifier = ARG_corruption_crackdown_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ARG_anti_corruption_modifier }
+		remove_dynamic_modifier = { modifier = ARG_anti_corruption_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = ARG_international_loan_modifier }
+		remove_dynamic_modifier = { modifier = ARG_international_loan_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = ARG_growing_nationalism_modifier }
+		remove_dynamic_modifier = { modifier = ARG_growing_nationalism_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AUS_austrofascism }
+		remove_dynamic_modifier = { modifier = AUS_austrofascism }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AUS_habsburg_monarchy_restored }
+		remove_dynamic_modifier = { modifier = AUS_habsburg_monarchy_restored }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AUS_austrian_monarchy_restored }
+		remove_dynamic_modifier = { modifier = AUS_austrian_monarchy_restored }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AUS_farr }
+		remove_dynamic_modifier = { modifier = AUS_farr }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AUS_doth }
+		remove_dynamic_modifier = { modifier = AUS_doth }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AUS_aggression }
+		remove_dynamic_modifier = { modifier = AUS_aggression }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AUS_austromarxism }
+		remove_dynamic_modifier = { modifier = AUS_austromarxism }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AUS_austrostalinism }
+		remove_dynamic_modifier = { modifier = AUS_austrostalinism }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AUS_austrotrotskyism }
+		remove_dynamic_modifier = { modifier = AUS_austrotrotskyism }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AUS_peoples_army }
+		remove_dynamic_modifier = { modifier = AUS_peoples_army }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AUS_empire_restored }
+		remove_dynamic_modifier = { modifier = AUS_empire_restored }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AUS_airforce }
+		remove_dynamic_modifier = { modifier = AUS_airforce }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AUS_army }
+		remove_dynamic_modifier = { modifier = AUS_army }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AUS_army_monarchy }
+		remove_dynamic_modifier = { modifier = AUS_army_monarchy }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = AUS_navy }
+		remove_dynamic_modifier = { modifier = AUS_navy }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AUS_compensation_for_guarantee }
+		remove_dynamic_modifier = { modifier = AUS_compensation_for_guarantee }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = HUN_academy_of_sciences }
+		remove_dynamic_modifier = { modifier = HUN_academy_of_sciences }
+	}
+	if = {
+		limit = { has_dynamic_modifier = GER_mefo_bills_modifier }
+		remove_dynamic_modifier = { modifier = GER_mefo_bills_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = GER_economy_of_conquest_modifier }
+		remove_dynamic_modifier = { modifier = GER_economy_of_conquest_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = GER_recovering_economy_modifier }
+		remove_dynamic_modifier = { modifier = GER_recovering_economy_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = GER_wirtschaftswunder_modifier }
+		remove_dynamic_modifier = { modifier = GER_wirtschaftswunder_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = GER_army_modifier }
+		remove_dynamic_modifier = { modifier = GER_army_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = GER_army_communist_modifier }
+		remove_dynamic_modifier = { modifier = GER_army_communist_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = GER_navy_fascist_modifier }
+		remove_dynamic_modifier = { modifier = GER_navy_fascist_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = GER_navy_democratic_modifier }
+		remove_dynamic_modifier = { modifier = GER_navy_democratic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = GER_navy_imperial_modifier }
+		remove_dynamic_modifier = { modifier = GER_navy_imperial_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = GER_navy_communist_modifier }
+		remove_dynamic_modifier = { modifier = GER_navy_communist_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = GER_airforce_modifier }
+		remove_dynamic_modifier = { modifier = GER_airforce_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = GER_airforce_communist_modifier }
+		remove_dynamic_modifier = { modifier = GER_airforce_communist_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = GER_wunderwaffen_modifier }
+		remove_dynamic_modifier = { modifier = GER_wunderwaffen_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = GER_wehrwirtschaft_modifier }
+		remove_dynamic_modifier = { modifier = GER_wehrwirtschaft_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = GER_military_intelligence_service_modifier }
+		remove_dynamic_modifier = { modifier = GER_military_intelligence_service_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = GER_rnd_programs_modifier }
+		remove_dynamic_modifier = { modifier = GER_rnd_programs_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = GER_communist_intel_modifier }
+		remove_dynamic_modifier = { modifier = GER_communist_intel_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = GER_stasi_modifier }
+		remove_dynamic_modifier = { modifier = GER_stasi_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = GER_politburo_modifier }
+		remove_dynamic_modifier = { modifier = GER_politburo_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = GER_industrial_relocation_resources }
+		remove_dynamic_modifier = { modifier = GER_industrial_relocation_resources }
+	}
+	if = {
+		limit = { has_dynamic_modifier = GER_alfred_rosenberg_modifier }
+		remove_dynamic_modifier = { modifier = GER_alfred_rosenberg_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = GER_the_inner_circle_dm }
+		remove_dynamic_modifier = { modifier = GER_the_inner_circle_dm }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BEL_scars_of_ww1_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_scars_of_ww1_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BEL_neutrality_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_neutrality_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BEL_defensive_neutrality_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_defensive_neutrality_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BEL_defensive_reorganization_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_defensive_reorganization_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BEL_social_partners_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_social_partners_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BEL_engine_of_the_economy_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_engine_of_the_economy_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BEL_belgian_miracle_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_belgian_miracle_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BEL_mobilize_the_nation_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_mobilize_the_nation_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BEL_royal_military_academy_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_royal_military_academy_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BEL_corruption_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_corruption_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BEL_economic_downturn_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_economic_downturn_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BEL_belgian_legion_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_belgian_legion_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BEL_gold_reserves_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_gold_reserves_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BEL_rexist_legion_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_rexist_legion_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BEL_european_crusade_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_european_crusade_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = BEL_socialism_on_the_rise_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_socialism_on_the_rise_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BEL_academies_of_belgium_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_academies_of_belgium_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = COG_force_publique }
+		remove_dynamic_modifier = { modifier = COG_force_publique }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = COG_armee_nationale_congolaise_modifier }
+		remove_dynamic_modifier = { modifier = COG_armee_nationale_congolaise_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = COG_belgian_congo_colonial_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = COG_belgian_congo_colonial_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = BEL_belgian_congo_colonial_returns_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = BEL_belgian_congo_colonial_returns_dynamic_modifier }
+	}	
+	if = {
+		limit = { has_dynamic_modifier = sp_land_stronghold_network_collapse_workers_drafted }
+		remove_dynamic_modifier = { modifier = sp_land_stronghold_network_collapse_workers_drafted }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CZE_a_divided_nation_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = CZE_a_divided_nation_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CZE_skoda_works_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = CZE_skoda_works_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CZE_ceskoslovenska_armada_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = CZE_ceskoslovenska_armada_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CZE_ceskoslovenske_letectvo_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = CZE_ceskoslovenske_letectvo_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = CZE_ceskoslovenske_alecne_lodstvo_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = CZE_ceskoslovenske_alecne_lodstvo_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = INS_dutch_east_indies }
+		remove_dynamic_modifier = { modifier = INS_dutch_east_indies }
+	}
+	if = {
+		limit = { has_dynamic_modifier = INS_bangka_bauxite_export }
+		remove_dynamic_modifier = { modifier = INS_bangka_bauxite_export }
+	}
+	if = {
+		limit = { has_dynamic_modifier = INS_industrialized_colony }
+		remove_dynamic_modifier = { modifier = INS_industrialized_colony }
+	}
+	if = {
+		limit = { has_dynamic_modifier = INS_great_depression }
+		remove_dynamic_modifier = { modifier = INS_great_depression }
+	}
+	if = {
+		limit = { has_dynamic_modifier = INS_royal_netherlands_east_indies_army }
+		remove_dynamic_modifier = { modifier = INS_royal_netherlands_east_indies_army }
+	}
+	if = {
+		limit = { has_dynamic_modifier = INS_peoples_security_army }
+		remove_dynamic_modifier = { modifier = INS_peoples_security_army }
+	}
+	if = {
+		limit = { has_dynamic_modifier = INS_republican_government_modifier }
+		remove_dynamic_modifier = { modifier = INS_republican_government_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = INS_guided_economy_modifier }
+		remove_dynamic_modifier = { modifier = INS_guided_economy_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = INS_economic_stability_idea }
+		remove_dynamic_modifier = { modifier = INS_economic_stability_idea }
+	}
+	if = {
+		limit = { has_dynamic_modifier = HOL_east_indies_investments_mod }
+		remove_dynamic_modifier = { modifier = HOL_east_indies_investments_mod }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_thai_cultural_mandates }
+		remove_dynamic_modifier = { modifier = idea_SIA_thai_cultural_mandates }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_foreign_diplomatic_relationships }
+		remove_dynamic_modifier = { modifier = idea_SIA_foreign_diplomatic_relationships }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_agricultural_tax_reduction }
+		remove_dynamic_modifier = { modifier = idea_SIA_agricultural_tax_reduction }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_agrarian_economical_policy }
+		remove_dynamic_modifier = { modifier = idea_SIA_agrarian_economical_policy }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_contingency_funds }
+		remove_dynamic_modifier = { modifier = idea_SIA_contingency_funds }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_military_expansion_costs }
+		remove_dynamic_modifier = { modifier = idea_SIA_military_expansion_costs }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_thai_royal_navy }
+		remove_dynamic_modifier = { modifier = idea_SIA_thai_royal_navy }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_printing_money }
+		remove_dynamic_modifier = { modifier = idea_SIA_printing_money }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_printing_money_JAP }
+		remove_dynamic_modifier = { modifier = idea_SIA_printing_money_JAP }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_asian_democratic_compact }
+		remove_dynamic_modifier = { modifier = idea_SIA_asian_democratic_compact }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_seri_thai_contacts }
+		remove_dynamic_modifier = { modifier = idea_SIA_seri_thai_contacts }
+	}
+	if = {
+		limit = { has_dynamic_modifier = idea_SIA_the_army_of_siam }
+		remove_dynamic_modifier = { modifier = idea_SIA_the_army_of_siam }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_war_is_coming_spirit }
+		remove_dynamic_modifier = { modifier = AST_war_is_coming_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_british_war_cabinet_spirit }
+		remove_dynamic_modifier = { modifier = AST_british_war_cabinet_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_no_foreign_battlefields_spirit }
+		remove_dynamic_modifier = { modifier = AST_no_foreign_battlefields_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_pacific_fleet_hub_spirit }
+		remove_dynamic_modifier = { modifier = AST_pacific_fleet_hub_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_war_angst_spirit }
+		remove_dynamic_modifier = { modifier = AST_war_angst_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_strength_in_numbers_spirit }
+		remove_dynamic_modifier = { modifier = AST_strength_in_numbers_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_eminent_successors_spirit }
+		remove_dynamic_modifier = { modifier = AST_eminent_successors_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_australia_first_spirit }
+		remove_dynamic_modifier = { modifier = AST_australia_first_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_imperial_pressure_spirit }
+		remove_dynamic_modifier = { modifier = AST_imperial_pressure_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_great_depression_taog_spirit }
+		remove_dynamic_modifier = { modifier = AST_great_depression_taog_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_forging_australias_future_spirit }
+		remove_dynamic_modifier = { modifier = AST_forging_australias_future_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_citizen_army_spirit }
+		remove_dynamic_modifier = { modifier = AST_citizen_army_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_australian_military_forces_spirit }
+		remove_dynamic_modifier = { modifier = AST_australian_military_forces_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_royal_australian_air_force_spirit }
+		remove_dynamic_modifier = { modifier = AST_royal_australian_air_force_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_royal_australian_navy_spirit }
+		remove_dynamic_modifier = { modifier = AST_royal_australian_navy_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_offshore_advancements_spirit }
+		remove_dynamic_modifier = { modifier = AST_offshore_advancements_spirit }
+	}
+	if = {
+		limit = { has_dynamic_modifier = NZL_ministry_of_public_works_dynamic_modifier }
+		remove_dynamic_modifier = { modifier = NZL_ministry_of_public_works_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = AST_national_defense }
+		remove_dynamic_modifier = { modifier = AST_national_defense }
+	}
+}
+
+RP_start_german_civil_war_monarchist = {
+	GER = {
+		start_civil_war = {
+			ruling_party = neutrality
+			ideology = var:current_party_ideology_group
+			size = 0.65
+			capital = 64
+			states = all
+			keep_all_characters = yes
+			states_filter = {
+				OR = {
+					state = 64
+					state = 61
+					state = 53
+					state = 54
+					state = 60
+					state = 65
+					state = 66
+					state = 67
+					state = 68
+					state = 62
+					state = 63
+					state = 5
+					state = 1091
+					state = 1092
+					state = 1095
+					state = 1096
+					state = 1093
+					state = 1097
+					state = 1184
+					state = 1185
+					state = 1186
+					state = 909
+					state = 58
+					state = 59
+					state = 56
+					state = 1094
+				}
+				is_controlled_by = ROOT
+			}	
+			
+			if = {
+				limit = { has_government = democratic }
+				PREV = {
+					GER_konrad_adenauer = { set_nationality = PREV.PREV }	
+					GER_hans_vogel = { set_nationality = PREV.PREV }
+					GER_otto_grotewohl = { set_nationality = PREV.PREV }	
+					GER_julius_leber = { set_nationality = PREV.PREV }
+					GER_kurt_schumacher = { set_nationality = PREV.PREV }				
+					GER_theodor_heuss = { set_nationality = PREV.PREV }	
+					GER_hans_luther = { set_nationality = PREV.PREV }	
+					GER_hans_vogel = { set_nationality = PREV.PREV }
+				}
+
+				GER_konrad_adenauer = { promote_character = yes }
+			}
+
+			if = {
+				limit = { has_government = communism }
+				PREV = {
+					GER_wilhelm_pieck = { set_nationality = PREV.PREV }	
+					GER_heinrich_brandler = { set_nationality = PREV.PREV }
+					GER_bernhard_bastlein = { set_nationality = PREV.PREV }	
+					GER_august_thalheimer = { set_nationality = PREV.PREV }
+					GER_hermann_duncker = { set_nationality = PREV.PREV }				
+					GER_otto_ruhle = { set_nationality = PREV.PREV }	
+					GER_wilhelm_zaisser = { set_nationality = PREV.PREV }	
+					GER_walter_ulbricht = { set_nationality = PREV.PREV }
+					GER_ernst_thalmann = { set_nationality = PREV.PREV }	
+				}
+
+				GER_wilhelm_pieck = { promote_character = yes }
+			}
+
+			set_variable = { GER_monthly_consumer_goods_increase = GER_monthly_consumer_goods_start }
+			set_variable = { GER_industrial_consumer_goods_factor = GER.GER_industrial_consumer_goods_factor }
+			set_variable = { GER_industrial_production_speed_arms_factory_factor = GER.GER_industrial_production_speed_arms_factory_factor }
+			set_variable = { GER_industrial_production_speed_dockyard_factor = GER.GER_industrial_production_speed_dockyard_factor }
+			set_variable = { GER_industrial_industrial_capacity_factory = GER.GER_industrial_industrial_capacity_factory }
+			set_variable = { GER_industrial_industrial_capacity_dockyard = GER.GER_industrial_industrial_capacity_dockyard }
+			set_variable = { GER_industrial_production_lack_of_resource_penalty_factor = GER.GER_industrial_production_lack_of_resource_penalty_factor }
+			set_variable = { GER_industrial_conversion_cost_civ_to_mil_factor = GER.GER_industrial_conversion_cost_civ_to_mil_factor }
+			set_variable = { GER_recovering_economy_modifier_local_resources_factor = GER.GER_recovering_economy_modifier_local_resources_factor }
+			set_variable = { GER_industrial_resource_trade_cost_bonus_per_factory = GER.GER_industrial_resource_trade_cost_bonus_per_factory }
+			set_variable = { GER_industrial_production_speed_buildings_factor = GER.GER_industrial_production_speed_buildings_factor }
+			set_variable = { GER_industrial_trade_laws_cost_factor = GER.GER_industrial_trade_laws_cost_factor }
+			set_variable = { GER_industrial_economy_cost_factor = GER.GER_industrial_economy_cost_factor }
+			set_variable = { GER_industrial_industry_air_damage_factor = GER.GER_industrial_industry_air_damage_factor }
+			set_variable = { GER_industrial_research_speed_factor = GER.GER_industrial_research_speed_factor }
+			set_variable = { GER_industrial_industrial_concern_cost_factor = GER.GER_industrial_industrial_concern_cost_factor }
+			set_variable = { GER_industrial_capacity_tank_manufacturer_cost_factor  = GER.GER_industrial_capacity_tank_manufacturer_cost_factor }
+			set_variable = { GER_industrial_capacity_naval_manufacturer_cost_factor = GER.GER_industrial_capacity_naval_manufacturer_cost_factor }
+			set_variable = { GER_industrial_capacity_aircraft_manufacturer_cost_factor = GER.GER_industrial_capacity_aircraft_manufacturer_cost_factor }
+			set_variable = { GER_industrial_capacity_materiel_manufacturer_cost_factor = GER.GER_industrial_capacity_materiel_manufacturer_cost_factor }
+			set_variable = { GER_industrial_capacity_military_industrial_organization_funds_gain = GER.GER_industrial_capacity_military_industrial_organization_funds_gain }
+			set_variable = { GER_industrial_capacity_military_industrial_organization_research_bonus = GER.GER_industrial_capacity_military_industrial_organization_research_bonus }
+			set_variable = { GER_industrial_production_factory_max_efficiency_factor = GER.GER_industrial_production_factory_max_efficiency_factor }
+			set_variable = { GER_industrial_production_factory_efficiency_gain_factor = GER.GER_industrial_production_factory_efficiency_gain_factor }
+			set_variable = { GER_industrial_production_factory_start_efficiency_factor = GER.GER_industrial_production_factory_start_efficiency_factor }
+			set_variable = { GER_industrial_line_change_production_efficiency_factor = GER.GER_industrial_line_change_production_efficiency_factor }
+			set_variable = { GER_industrial_equipment_conversion_speed = GER.GER_industrial_equipment_conversion_speed }
+			
+			if = {
+				limit = { PREV = { has_dynamic_modifier = GER_mefo_bills_modifier } }
+				add_dynamic_modifier = { modifier = GER_mefo_bills_modifier }
+			}
+
+			else_if = {
+				limit = { PREV = { has_dynamic_modifier = GER_recovering_economy_modifier } }
+				add_dynamic_modifier = { modifier = GER_recovering_economy_modifier }
+			}
+
+			set_variable = { GER_military_army_infantry_attack_factor = GER.GER_military_army_infantry_attack_factor }
+			set_variable = { GER_military_army_artillery_attack_factor = GER.GER_military_army_artillery_attack_factor }
+			set_variable = { GER_military_army_armor_attack_factor = GER.GER_military_army_armor_attack_factor }
+			set_variable = { GER_military_army_armor_speed_factor = GER.GER_military_army_armor_speed_factor }
+			set_variable = { GER_military_org_loss_when_moving = GER.GER_military_org_loss_when_moving }
+			set_variable = { GER_military_motorized_attack_factor = GER.GER_military_motorized_attack_factor }
+			set_variable = { GER_military_mechanized_attack_factor = GER.GER_military_mechanized_attack_factor }
+			set_variable = { GER_military_army_org_factor = GER.GER_military_army_org_factor }
+			set_variable = { GER_military_planning_speed = GER.GER_military_planning_speed }
+			set_variable = { GER_military_supply_consumption_factor = GER.GER_military_supply_consumption_factor }
+			set_variable = { GER_military_equipment_capture = GER.GER_military_equipment_capture }
+			set_variable = { GER_military_initiative_factor = GER.GER_military_initiative_factor }
+			set_variable = { GER_military_army_fuel_consumption_factor = GER.GER_military_army_fuel_consumption_factor }
+			set_variable = { GER_military_coordination_bonus = GER.GER_military_coordination_bonus }
+			set_variable = { GER_military_air_superiority_bonus_in_combat = GER.GER_military_air_superiority_bonus_in_combat }
+			set_variable = { GER_military_max_dig_in_factor = GER.GER_military_max_dig_in_factor }
+			set_variable = { GER_military_army_artillery_defence_factor = GER.GER_military_army_artillery_defence_factor }
+			set_variable = { GER_military_special_forces_cap = GER.GER_military_special_forces_cap }
+			set_variable = { GER_military_acclimatization_hot_climate_gain_factor = GER.GER_military_acclimatization_hot_climate_gain_factor }
+			set_variable = { GER_military_acclimatization_cold_climate_gain_factor = GER.GER_military_acclimatization_cold_climate_gain_factor }
+			set_variable = { GER_military_land_doctrine_cost_factor = GER.GER_military_land_doctrine_cost_factor }
+			set_variable = { GER_military_modifier_army_sub_unit_militia_attack_factor = GER.GER_military_modifier_army_sub_unit_militia_attack_factor }
+			set_variable = { GER_military_modifier_army_sub_unit_militia_defence_factor = GER.GER_military_modifier_army_sub_unit_militia_defence_factor }
+			set_variable = { GER_military_modifier_army_sub_unit_militia_max_org_factor = GER.GER_military_modifier_army_sub_unit_militia_max_org_factor }
+			set_variable = { GER_military_experience_gain_army_factor = GER.GER_military_experience_gain_army_factor }
+			set_variable = { GER_military_army_morale_factor = GER.GER_military_army_morale_factor }
+			set_variable = { GER_military_mobilization_speed = GER.GER_military_mobilization_speed }
+			set_variable = { GER_military_minimum_training_level = GER.GER_military_minimum_training_level }
+			set_variable = { GER_military_unit_leader_as_advisor_cp_cost_factor = GER.GER_military_unit_leader_as_advisor_cp_cost_factor }
+			set_variable = { GER_military_command_power_gain_mult = GER.GER_military_command_power_gain_mult }
+			add_dynamic_modifier = { modifier = GER_army_modifier }
+
+			set_variable = { GER_military_naval_heavy_gun_hit_chance_factor = GER.GER_military_naval_heavy_gun_hit_chance_factor }
+			set_variable = { GER_military_screening_efficiency = GER.GER_military_screening_efficiency }
+			set_variable = { GER_military_screening_without_screens = GER.GER_military_screening_without_screens }
+			set_variable = { GER_military_navy_max_range_factor = GER.GER_military_navy_max_range_factor }
+			set_variable = { GER_military_convoy_raiding_efficiency_factor = GER.GER_military_convoy_raiding_efficiency_factor }
+			set_variable = { GER_military_naval_light_gun_hit_chance_factor = GER.GER_military_naval_light_gun_hit_chance_factor }
+			set_variable = { GER_military_naval_hit_chance = GER.GER_military_naval_hit_chance }
+			set_variable = { GER_military_naval_defense_factor = GER.GER_military_naval_defense_factor }
+
+			if = {
+				limit = { has_government = communism }
+				add_dynamic_modifier = { modifier = GER_navy_communist_modifier }
+			}
+
+			else_if = {
+				limit = { has_government = democratic }
+				add_dynamic_modifier = { modifier = GER_navy_democratic_modifier }
+			}
+
+			set_variable = { GER_military_air_accidents_factor = GER.GER_military_air_accidents_factor }
+			set_variable = { GER_military_air_manpower_requirement_factor = GER.GER_military_air_manpower_requirement_factor }
+			set_variable = { GER_military_air_agility_factor = GER.GER_military_air_agility_factor }
+			set_variable = { GER_military_air_ace_generation_chance_factor = GER.GER_military_air_ace_generation_chance_factor }
+			set_variable = { GER_military_air_nav_efficiency = GER.GER_military_air_nav_efficiency }
+			set_variable = { GER_military_air_cas_efficiency = GER.GER_military_air_cas_efficiency }
+			set_variable = { GER_military_air_strategic_bomber_bombing_factor = GER.GER_military_air_strategic_bomber_bombing_factor }
+			set_variable = { GER_military_air_range_factor = GER.GER_military_air_range_factor }
+			set_variable = { GER_military_air_fuel_consumption_factor = GER.GER_military_air_fuel_consumption_factor }
+
+			if = {
+				limit = { has_government = communism }
+				add_dynamic_modifier = { modifier = GER_airforce_communist_modifier }
+			}
+
+			else = {
+				add_dynamic_modifier = { modifier = GER_airforce_modifier }
+			}
+
+			hidden_effect = { activate_mission = GER_mefo_bills_mission }		
+		}
+
+		set_party_name = { 
+			ideology = neutrality 
+			long_name = GER_neutrality_party_civil_war 
+			name = GER_neutrality_party_civil_war 
+		}
+
+		set_cosmetic_tag = GER_provisional_gvt
+
+		GER_august_von_mackensen = {
+			add_country_leader_role = {
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = despotism
+					traits = {
+						great_war_hero
+					}
+				}
+				promote_leader = yes
+			}
+		}		
+
+		clr_country_flag = GER_AI_RANDOM_DEMOCRATIC
+		clr_country_flag = GER_AI_RANDOM_COMMUNIST_STALINIST
+		clr_country_flag = GER_AI_RANDOM_COMMUNIST_SPARTACUS
+		set_country_flag = GER_AI_RANDOM_KAISER
+	}
+}

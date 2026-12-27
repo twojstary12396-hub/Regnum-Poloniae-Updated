@@ -1,0 +1,855 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			POL = { add_ideas = POL_Synthetic_Rubber_hidden }
+			every_possible_country = { add_ideas = PNSD_hidden }
+		}
+	}
+
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						original_tag = GER
+						NOT = { has_government = neutrality }
+					}
+					POL = { has_completed_focus = POL_spisek_hohenzollernow }
+				}
+				GER = {
+					annex_country = {
+						target = GRF
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					ROOT = {
+						original_tag = GER
+						has_war_with = POL
+					}
+
+					POL = { has_completed_focus = POL_powstanie_elektorow }
+				}
+				every_country = {
+					limit = {
+						is_in_faction_with = GER
+						NOT = { is_on_same_continent_as = GER }
+						has_war_with = POL
+					}
+					leave_faction = yes
+					white_peace = POL
+				}
+			}			
+		}
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						tag = PCW
+					}
+					POL = { NOT = { has_global_flag = POL_civil_war_ended } }
+				}
+				POL = {
+					set_global_flag = POL_civil_war_end
+					news_event = { id = rp_poland.60 days = 2 }
+				}
+			}
+		}
+	}
+	
+	on_monthly_POL = {
+		effect = {
+			if = {
+				limit = {
+					ENG = {
+						has_completed_focus = ENG_the_kings_party
+						has_country_flag = POL_windsor_fation_true
+						is_in_faction = no
+					}
+					POL = { NOT = { has_country_flag = POL_english_alliance_reestablished } }
+				}
+				country_event = rp_poland.304
+			}
+			if = {
+				limit = {
+					owns_state = 763
+					owns_state = 5
+					owns_state = 63
+					owns_state = 68
+					owns_state = 66
+					owns_state = 67
+					owns_state = 1095
+					owns_state = 1093
+					owns_state = 1096
+					owns_state = 1184
+					owns_state = 1185
+					owns_state = 1186
+					owns_state = 11
+					owns_state = 198
+					owns_state = 199
+					owns_state = 194
+					owns_state = 201
+					owns_state = 204
+					owns_state = 206
+					owns_state = 207
+				}
+				country_event = rp_poland.301
+			}
+		}
+	}
+
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					tag = GER
+					FROM = { tag = POL }
+					NOT = { has_global_flag = POL_germany_attacked_event }
+				}
+				country_event = { id = rp_poland.317 days = 2 }
+			}
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = {
+					POL = {
+						owns_state = 58
+						owns_state = 59
+						owns_state = 60
+						owns_state = 61
+						owns_state = 62
+						owns_state = 64
+						owns_state = 65
+						owns_state = 909
+						owns_state = 1092
+						owns_state = 1091
+						owns_state = 1097
+						owns_state = 55
+						owns_state = 57
+						owns_state = 56
+						owns_state = 1094
+						owns_state = 1087
+						owns_state = 51
+						owns_state = 1086
+					}
+				}
+				country_event = { id = rp_poland.367 days = 4 }
+			}
+		}
+	}
+
+	on_before_peace_conference_start = {
+		effect = {
+			if = {
+				limit = {
+					FROM = { tag = CZE }
+					ROOT = { tag = POL has_completed_focus = POL_odzyskanie_ziem_korony_czeskiej }
+				}			
+				if = {
+					limit = { FROM = { owns_state = 70 } }
+					70 = { transfer_state_to = POL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 71 } }
+					71 = { transfer_state_to = POL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 72 } }
+					72 = { transfer_state_to = POL }
+				}							
+				if = {
+					limit = { FROM = { owns_state = 73 } }
+					73 = { transfer_state_to = POL }
+				}					
+				if = {
+					limit = { FROM = { owns_state = 664 } }
+					664 = { transfer_state_to = POL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 9 } }
+					9 = { transfer_state_to = CZE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 74 } }
+					74 = { transfer_state_to = CZE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 75 } }
+					75 = { transfer_state_to = CZE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 1116 } }
+					1116 = { transfer_state_to = CZE }
+				}			
+				if = {
+					limit = { FROM = { owns_state = 1117 } }
+					1117 = { transfer_state_to = CZE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 69 } }
+					69 = { transfer_state_to = CZE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 972 } }
+					972 = { transfer_state_to = CZE }
+				}	
+				POL = {
+					set_autonomy = {
+						target = CZE
+						autonomy_state = autonomy_personal_union_RP
+					}
+					country_event = { id = rp_poland.392 days = 365 }
+				}					
+				CZE = {
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_house_of_czartoryski
+						name = POL_house_of_czartoryski
+					}
+					create_country_leader = {
+						name = POL_augustyn_i_czartoryski
+						picture = GFX_portrait_POL_augustyn_czartoryski
+						ideology = monarchism
+					}	
+					load_focus_tree = generic_focus
+					inherit_technology = POL
+					remove_power_balance = { id = CZE_bop_army_readiness }
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					set_cosmetic_tag = CZE_kingdom_of_bohemia_and_moravia_personal_union					
+				}
+				if = {
+					limit = { any_country = { has_guaranteed = CZE } }
+					every_country = {
+						limit = { has_guaranteed = CZE }
+						diplomatic_relation = {
+							country = CZE
+							relation = guarantee
+							active = no
+						}
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { winning_country^v = 0 }
+					}
+					set_variable = { winning_country^v = POL }
+					set_variable = { losing_country^v = CZE }
+				}																																
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					ROOT = { tag = POL }
+					FROM = { tag = UKR }
+				}
+				POL = { news_event = { id = rp_poland.273 hours = 10 } }
+			}
+		}
+		
+		effect = {
+			if = {
+				limit = {
+					FROM = { tag = SOS }
+					ROOT = { has_country_flag = RP_intervened_in_soviet_civil_war_flag }
+				}
+
+				if = {
+					limit = { SOV = { has_completed_focus = SOV_beaten_but_not_defeated } }
+					if = {
+						limit = { LIT = { has_completed_focus = BALTIC_restore_workers_republic } }
+						SOV = { annex_country = { target = LIT } }
+						random_country_with_original_tag = {
+							original_tag_to_check = LIT
+							SOV = { annex_country = { target = PREV } }
+						}
+					}
+					if = {
+						limit = { LAT = { has_completed_focus = BALTIC_restore_workers_republic } }
+						SOV = { annex_country = { target = LAT } }
+						random_country_with_original_tag = {
+							original_tag_to_check = LAT
+							SOV = { annex_country = { target = PREV } }
+						}
+					}
+					if = {
+						limit = { EST = { has_completed_focus = BALTIC_restore_workers_republic } }
+						SOV = { annex_country = { target = EST } }
+						random_country_with_original_tag = {
+							original_tag_to_check = EST
+							SOV = { annex_country = { target = PREV } }
+						}
+					}
+
+				}
+
+				SOS = {
+					every_subject_country = {
+						SOV = {
+							set_autonomy = {
+								target = PREV
+								autonomous_state = autonomy_puppet
+							}							
+						}
+					}
+				}
+
+				SOV = { annex_country = { target = SOS } }
+
+				if = {
+					limit = {
+						check_variable = { winning_country^v = 0 }
+					}
+					set_variable = { winning_country^v = SOV }
+					set_variable = { losing_country^v = SOS }
+				}				
+			}
+		}	
+		
+		effect = {
+			if = {
+				limit = {
+					FROM = { original_tag = TUR }
+					ROOT = {
+						original_tag = POL
+						has_country_flag = POL_turkey_refused_ultimatum_flag
+					}
+				}
+
+				if = {
+					limit = { FROM = { owns_state = 339 } }
+					339 = { transfer_state_to = GRE add_core_of = GRE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 340 } }
+					340 = { transfer_state_to = GRE add_core_of = GRE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 341 } }
+					341 = { transfer_state_to = GRE add_core_of = GRE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 342 } }
+					342 = { transfer_state_to = GRE add_core_of = GRE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 347 } }
+					347 = { transfer_state_to = GRE add_core_of = GRE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 797 } }
+					797 = { transfer_state_to = GRE add_core_of = GRE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 1132 } }
+					1132 = { transfer_state_to = GRE add_core_of = GRE }
+				}
+				every_state = {
+					limit = {
+						is_owned_by = TUR
+						OR = {
+							is_core_of = TUR
+							state = 350
+							state = 352
+							state = 353
+							state = 800
+						}
+					}
+					transfer_state_to = TUR
+					add_core_of = TUR							
+				}		
+				GRE = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate	
+					set_party_name = {
+						ideology = neutrality
+						long_name = DEN_house_of_glucksburg
+						name = DEN_house_of_glucksburg
+					}
+					create_country_leader = {
+						name = "George II"
+						picture = "gfx/leaders/GRE/Portrait_GRE_George.dds"
+						ideology = monarchism
+					}
+					set_cosmetic_tag = GRE_military_protectorate
+				}	
+				TUR = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate	
+					set_party_name = {
+						ideology = neutrality
+						long_name = TUR_house_of_osman
+						name = TUR_house_of_osman
+					}
+					create_country_leader = {
+						name = "Abdülmecid II"
+						picture = "gfx/leaders/TUR/portrait_tur_abdulmejid_ii.dds"
+						ideology = monarchism
+					}
+					set_cosmetic_tag = TUR_military_protectorate
+				}
+				POL = {
+					set_autonomy = { target = GRE autonomy_state = autonomy_integrated_puppet }
+					set_autonomy = { target = TUR autonomy_state = autonomy_integrated_puppet }
+				}
+				if = {
+					limit = {
+						check_variable = { winning_country^v = 0 }
+					}
+					set_variable = { winning_country^v = POL }
+					set_variable = { losing_country^v = TUR }
+				}					
+			}			
+		}
+
+		effect = {
+			if = {
+				limit = {
+					FROM = { original_tag = ROM }
+					ROOT = {
+						original_tag = POL
+						has_completed_focus = POL_zabezpieczenie_terenow_transylwanii
+					}
+				}
+				if = {
+					limit = { FROM = { owns_state = 82 } }
+					82 = { transfer_state_to = YUG add_core_of = YUG }
+				}
+				if = {
+					limit = { FROM = { owns_state = 83 } }
+					83 = { transfer_state_to = YUG add_core_of = YUG }
+				}
+				if = {
+					limit = { FROM = { owns_state = 84 } }
+					84 = { transfer_state_to = YUG add_core_of = YUG }
+				}
+				if = {
+					limit = { FROM = { owns_state = 76 } }
+					76 = { transfer_state_to = YUG add_core_of = YUG }
+				}
+				if = {
+					limit = { FROM = { owns_state = 1120 } }
+					1120 = { transfer_state_to = YUG add_core_of = YUG }
+				}
+				ROM = {
+					every_core_state = {
+						limit = { is_owned_by = ROM }
+						transfer_state_to = ROM
+						add_core_of = ROM
+					}
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = ROM_house_of_hohenzollern_sigmaringen
+						name = ROM_house_of_hohenzollern_sigmaringen
+					}
+					create_country_leader = {
+						name = ROM_king_michael
+						picture = GFX_Portrait_romania_michael_i
+						ideology = monarchism
+					}					
+					set_cosmetic_tag = ROM_military_protectorate					
+				}
+				POL = {
+					set_autonomy = { target = ROM autonomous_state = autonomy_integrated_puppet }
+					custom_effect_tooltip = POL_multi_cultural_country_modify_tt
+					add_to_variable = {
+						POL_multi_cultural_country_stability_factor_var = -0.02
+						tooltip = stability_factor_tt
+					}
+					add_to_variable = {
+						POL_multi_cultural_country_industrial_capacity_factory_var = 0.03
+						tooltip = industrial_capacity_factory_tt
+					}
+				}	
+				if = {
+					limit = {
+						check_variable = { winning_country^v = 0 }
+					}
+					set_variable = { winning_country^v = POL }
+					set_variable = { losing_country^v = ROM }
+				}				
+			}			
+		}	
+		
+		effect = {
+			if = {
+				limit = {
+					FROM = { original_tag = CZE }
+					ROOT = {
+						original_tag = POL
+						has_country_flag = POL_czech_refused_handing_slovakia_flag
+					}
+				}		
+				if = {
+					limit = { FROM = { owns_state = 70 } }
+					70 = { transfer_state_to = POL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 71 } }
+					71 = { transfer_state_to = POL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 72 } }
+					72 = { transfer_state_to = POL }
+				}							
+				if = {
+					limit = { FROM = { owns_state = 73 } }
+					73 = { transfer_state_to = POL }
+				}					
+				if = {
+					limit = { FROM = { owns_state = 664 } }
+					664 = { transfer_state_to = POL }
+				}	
+				if = {
+					limit = { FROM = { owns_state = 9 } }
+					9 = { transfer_state_to = CZE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 74 } }
+					74 = { transfer_state_to = CZE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 75 } }
+					75 = { transfer_state_to = CZE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 1116 } }
+					1116 = { transfer_state_to = CZE }
+				}			
+				if = {
+					limit = { FROM = { owns_state = 1117 } }
+					1117 = { transfer_state_to = CZE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 69 } }
+					69 = { transfer_state_to = CZE }
+				}
+				if = {
+					limit = { FROM = { owns_state = 972 } }
+					972 = { transfer_state_to = CZE }
+				}								
+				CZE = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_power_balance = { id = CZE_bop_army_readiness }
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = CZE_house_of_schwarzenberg
+						name = CZE_house_of_schwarzenberg
+					}						
+					create_country_leader = {
+						name = CZE_karel_schwarzenberg
+						picture = GFX_portrait_CZE_karel_schwarzenberg_RP
+						ideology = monarchism
+					}
+					set_cosmetic_tag = CZE_duchy_of_bohemia
+				}		
+				POL = {
+					set_autonomy = { target = CZE autonomous_state = autonomy_integrated_puppet }
+					custom_effect_tooltip = POL_multi_cultural_country_modify_tt
+					add_to_variable = {
+						POL_multi_cultural_country_stability_factor_var = -0.02
+						tooltip = stability_factor_tt
+					}
+					add_to_variable = {
+						POL_multi_cultural_country_recruitable_population_factor_var = 0.03
+						tooltip = recruitable_population_factor_tt
+					}
+				}	
+				if = {
+					limit = { 72 = { NOT = { is_core_of = POL } } }
+					72 = { add_core_of = POL }
+				}
+				if = {
+					limit = {
+						check_variable = { winning_country^v = 0 }
+					}
+					set_variable = { winning_country^v = POL }
+					set_variable = { losing_country^v = CZE }
+				}								
+			}			
+		}
+
+		effect = {
+			if = {
+				limit = {
+					FROM = { original_tag = TUR }
+					ROOT = { original_tag = POL has_completed_focus = POL_nigdy_wiecej_islamskiej_niewoli }
+				}
+				if = {
+					limit = { FROM = { owns_state = 341 } }
+					341 = { transfer_state_to = BUL add_core_of = BUL }
+				}
+				every_state = {
+					limit = {
+						is_owned_by = TUR
+						OR = {
+							is_core_of = TUR
+							state = 350
+							state = 352
+							state = 353
+							state = 800
+						}
+					}
+					transfer_state_to = TUR
+					add_core_of = TUR							
+				}	
+				TUR = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate	
+					set_party_name = {
+						ideology = neutrality
+						long_name = TUR_house_of_osman
+						name = TUR_house_of_osman
+					}
+					create_country_leader = {
+						name = "Abdülmecid II"
+						picture = "gfx/leaders/TUR/portrait_tur_abdulmejid_ii.dds"
+						ideology = monarchism
+					}
+					set_cosmetic_tag = TUR_military_protectorate
+				}
+				POL = { set_autonomy = { target = TUR autonomy_state = autonomy_integrated_puppet } }
+				if = {
+					limit = {
+						check_variable = { winning_country^v = 0 }
+					}
+					set_variable = { winning_country^v = POL }
+					set_variable = { losing_country^v = TUR }
+				}
+			}			
+		}
+
+		effect = {
+			if = {
+				limit = {
+					FROM = { original_tag = GRE }
+					ROOT = { original_tag = POL has_completed_focus = POL_powrot_tracji_do_macierzy }
+				}
+				if = {
+					limit = { FROM = { owns_state = 184 } }
+					184 = { transfer_state_to = BUL add_core_of = BUL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 731 } }
+					731 = { transfer_state_to = BUL add_core_of = BUL }
+				}
+
+				GRE = {
+					every_core_state = {
+						limit = { is_owned_by = GRE }
+						transfer_state_to = GRE
+						add_core_of = GRE
+					}
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate	
+					set_party_name = {
+						ideology = neutrality
+						long_name = DEN_house_of_glucksburg
+						name = DEN_house_of_glucksburg
+					}
+					create_country_leader = {
+						name = "George II"
+						picture = "gfx/leaders/GRE/Portrait_GRE_George.dds"
+						ideology = monarchism
+					}
+					set_cosmetic_tag = GRE_military_protectorate
+				}	
+
+				POL = { set_autonomy = { target = GRE autonomy_state = autonomy_integrated_puppet } }
+				if = {
+					limit = {
+						check_variable = { winning_country^v = 0 }
+					}
+					set_variable = { winning_country^v = POL }
+					set_variable = { losing_country^v = GRE }
+				}				
+			}			
+		}
+
+		effect = {
+			if = {
+				limit = {
+					FROM = { original_tag = YUG }
+					ROOT = { original_tag = POL has_completed_focus = POL_zemsta_za_wojne_balkanska }
+				}
+				if = {
+					limit = { FROM = { owns_state = 106 } }
+					106 = { transfer_state_to = BUL add_core_of = BUL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 803 } }
+					803 = { transfer_state_to = BUL add_core_of = BUL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 970 } }
+					970 = { transfer_state_to = BUL add_core_of = BUL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 764 } }
+					764 = { transfer_state_to = POL add_core_of = POL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 45 } }
+					45 = { transfer_state_to = POL add_core_of = POL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 1124 } }
+					1124 = { transfer_state_to = POL add_core_of = POL }
+				}
+
+				YUG = {
+					every_core_state = {
+						limit = { is_owned_by = YUG }
+						transfer_state_to = YUG
+						add_core_of = YUG
+					}
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate	
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_house_of_karadordevic
+						name = POL_house_of_karadordevic
+					}
+					create_country_leader = {
+						name = YUG_peter_ii
+						picture = GFX_portrait_yugoslavia_peter_ii_young
+						ideology = monarchism
+					}	
+					set_cosmetic_tag = SER_military_protectorate
+				}	
+				POL = { set_autonomy = { target = YUG autonomy_state = autonomy_integrated_puppet } }
+				if = {
+					limit = {
+						check_variable = { winning_country^v = 0 }
+					}
+					set_variable = { winning_country^v = POL }
+					set_variable = { losing_country^v = YUG }
+				}
+			}			
+		}
+
+		effect = {
+			if = {
+				limit = {
+					FROM = { original_tag = ROM }
+					ROOT = { original_tag = POL has_completed_focus = POL_droga_do_ojczyzny }
+				}
+				if = {
+					limit = { FROM = { owns_state = 77 } }
+					77 = { transfer_state_to = BUL add_core_of = BUL }
+				}
+				if = {
+					limit = { FROM = { owns_state = 971 } }
+					971 = { transfer_state_to = BUL add_core_of = BUL }
+				}
+
+				POL = { annex_country = { target = ROM } }
+				if = {
+					limit = {
+						check_variable = { winning_country^v = 0 }
+					}
+					set_variable = { winning_country^v = POL }
+					set_variable = { losing_country^v = ROM }
+				}
+			}
+		}
+	}
+
+	#City Capture
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = { tag = POL }
+					FROM = { tag = PCW }
+					FROM.FROM = { is_owned_by = PCW }
+				}
+				# Warszawa
+				if = {
+					limit = { FROM.FROM = { state = 10 } }
+					news_event = { id = rp_poland.217 hours = 10 }
+				}
+				# Kraków
+				if = {
+					limit = { FROM.FROM = { state = 88 } }
+					news_event = { id = rp_poland.218 hours = 10 }
+				}
+				# Katowice
+				if = {
+					limit = { FROM.FROM = { state = 762 } }
+					news_event = { id = rp_poland.219 hours = 10 }
+				}
+				# Lublin
+				if = {
+					limit = { FROM.FROM = { state = 92 } }
+					news_event = { id = rp_poland.220 hours = 10 }
+				}
+			}
+			#Lwów
+			if = {
+				limit = {
+					ROOT = { tag = POL }
+					FROM = { tag = UKR }
+					FROM.FROM = { state = 91 }
+				}
+				POL = { news_event = { id = rp_poland.222 hours = 10 } }
+			}
+		}
+	}
+
+	on_daily_POL = {
+		effect = {
+			if = {
+				limit = {
+					has_war_with = PCW
+					controls_province = 6580
+				}
+				# Zamość
+				news_event = { id = rp_poland.221 }
+			}
+		}
+	}	
+
+	on_monthly_GER = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = GER_upgraded_enigma_3_flag
+					has_war = yes
+				}
+				country_event = { id = rp_poland.312 random_days = 30 }
+			}
+		}
+	}
+}
