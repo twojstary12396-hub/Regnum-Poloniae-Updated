@@ -1,0 +1,12 @@
+﻿l_english:
+  RULE_GROUP_RP_GAME_RULES:0 "Regnum Poloniae - Game Rules"
+  RULE_PLAYER_LED_CONFERENCES:0 "Player Led Conferences"
+  RULE_OPTION_PLAYER_LEAD_ENABLED:0 "Enabled"
+  RULE_PLAYER_LEAD_EABLED_DESC:0 "Player will lead peace conferences"
+  RULE_OPTION_PLAYER_LEAD_DISABLED:0 "Disabled"
+  RULE_OPTION_PLAYER_LEAD_DISABLED_DESC:0 "Peace conferences will continue as normal"
+  RULE_ENABLE_TOOLPACK:0 "Toolpack"
+  RULE_OPTION_TOOLPACK_ENABLED:0 "Enabled"
+  RULE_TOOLPACK_ENABLED_DESC:0 "Toolpack will be enabled"
+  RULE_OPTION_TOOLPACK_DISABLED:0 "Disabled"
+  RULE_TOOLPACK_DISABLED_DESC:0 "Toolpack will be disabled"

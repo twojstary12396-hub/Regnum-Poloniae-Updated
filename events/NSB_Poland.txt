@@ -1,0 +1,209 @@
+﻿add_namespace = NSB_poland_monarchist_events
+
+# Romania/Lithuania made aware of Poland claiming them
+country_event = {
+	id = NSB_poland_monarchist_events.1
+	title = NSB_poland_monarchist_events.1.t
+	desc = NSB_poland_monarchist_events.1.desc
+	picture = GFX_report_event_generic_riot
+
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = NSB_poland_monarchist_events.1.a
+		ai_chance = {
+			base = 10
+		}
+		unlock_decision_category_tooltip = POL_fight_against_monarchy_in_LIT_cat
+	}
+}
+
+country_event = {
+	id = NSB_poland_monarchist_events.2
+	title = NSB_poland_monarchist_events.2.t
+	desc = NSB_poland_monarchist_events.2.desc
+	picture = GFX_report_event_generic_rally2
+
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = NSB_poland_monarchist_events.2.a
+		ai_chance = {
+			base = 10
+		}
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FROM
+		}
+	}
+}
+
+#Romania/Lithuania/Czechoslovakia given the option to refuse the coup
+country_event = {
+	id = NSB_poland_monarchist_events.5
+	title = NSB_poland_monarchist_events.5.t
+	desc = NSB_poland_monarchist_events.5.desc
+	picture = GFX_report_event_generic_riot
+
+	is_triggered_only = yes
+
+	option = {
+		name = NSB_poland_monarchist_events.5.a
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = -25
+				FROM = { has_army_size = { size < 40 } }
+			}
+			modifier = {
+				add = 100
+				FROM = { has_army_size = { size > 39 } }
+			}
+			modifier = {
+				add = 20
+				is_in_faction_with = FROM
+			}
+			modifier = {
+				factor = 0.1
+				is_in_faction = yes
+			}
+			modifier = {
+				factor = 0.5
+				check_variable = { monarchist_support > 50 }
+			}
+		}
+		FROM = {
+			set_autonomy = {
+				target = ROOT
+				autonomy_state = autonomy_personal_union
+			}
+		}
+
+		hidden_effect = {
+			POL_set_attempted_royal_takeover_flag = yes
+			set_country_flag = POL_banned_monarchy_flag
+			if = {
+				limit = {
+					original_tag = ROM
+				}
+				set_cosmetic_tag = ROM_polish_loyalists
+			}
+			else_if = {
+				limit = {
+					original_tag = LIT
+				}
+				set_cosmetic_tag = LIT_KINGDOM
+			}
+			else_if = {
+				limit = {
+					original_tag = CZE
+				}
+				CZE_karl_albrecht = {
+					add_country_leader_role = {
+						
+						country_leader = {
+							ideology=despotism
+							traits = {  } # Patriot king doesn't fit when king of Bohemia. 
+							expire="1965.1.1.1"
+							id=-1
+						}
+						promote_leader = yes
+					}
+				}
+				
+			}
+			news_event = { id = nsb_news.7 }
+		}
+	}
+	
+	option = {
+		name = NSB_poland_monarchist_events.5.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				FROM = { has_army_size = { size > 39 } }
+				factor = 0.5
+			}
+			modifier = {
+				add = 20
+				FROM = { has_army_size = { size < 30 } }
+			}
+			modifier = {
+				factor = 2
+				is_in_faction = yes
+				NOT = { is_in_faction_with = FROM }
+			}
+			modifier = {
+				any_other_country = {
+					has_guaranteed = PREV
+				}
+				factor = 5 #i've got friends
+			}
+			modifier = {
+				any_other_country = {
+					is_major = yes
+					has_guaranteed = LIT
+				}
+				factor = 5 #i've got big friends
+			}
+			modifier = {
+				factor = 10
+				check_variable = { monarchist_support < 40 }
+			}
+		}
+		hidden_effect = {
+			set_country_flag = POL_banned_monarchy_flag
+			POL_set_attempted_royal_takeover_flag = yes
+		}
+		POL_monarchist_civil_war_effect = yes
+	}
+}
+
+#Romania/Lithuania made aware that they are now a subject of Poland
+country_event = {
+	id = NSB_poland_monarchist_events.3
+	title = NSB_poland_monarchist_events.3.t
+	desc = NSB_poland_monarchist_events.3.desc
+	picture = GFX_report_event_generic_peaceful_annexation
+
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = NSB_poland_monarchist_events.3.a
+		ai_chance = {
+			base = 10
+		}
+		effect_tooltip = {
+			if = {
+				limit = { original_tag = LIT }
+				set_cosmetic_tag = LIT_MONARCHY
+			}
+			if = {
+				limit = { original_tag = ROM }
+				set_cosmetic_tag = ROM_polish_loyalists
+			}
+		}
+	}
+}
+
+#Romania/Lithuania made aware of their civil war
+country_event = {
+	id = NSB_poland_monarchist_events.4
+	title = NSB_poland_monarchist_events.4.t
+	desc = NSB_poland_monarchist_events.4.desc
+	picture = GFX_report_event_polish_tanks_01
+
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = NSB_poland_monarchist_events.4.a
+		ai_chance = {
+			base = 10
+		}
+		custom_effect_tooltip = monarchist_civil_war_tt
+	}
+}

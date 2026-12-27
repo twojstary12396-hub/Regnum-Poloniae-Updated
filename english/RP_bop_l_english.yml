@@ -1,0 +1,13 @@
+﻿l_english:
+  POL_the_rule_political_balance:0 "King's Control Over Government"
+  POL_consitutional_monarchy:0 "Constitutional Monarchy"
+  POL_absolute_monarchy:0 "Absolute Monarchy"
+  POL_no_leanings:0 "King's Neutrality"
+  POL_low_consitutional_monarchy_leanings:0 "Minor Power Sharing"
+  POL_major_consitutional_monarchy_leanings:0 "Major Power Sharing"
+  POL_full_consitutional_monarchy:0 "Full Constitutional Monarchy"
+  POL_low_absolute_monarchy_leanings:0 "Minor Direct Control"
+  POL_major_absolute_monarchy_leanings:0 "Major Direct Control"
+  POL_full_absolute_monarchy:0 "Full Absolute Monarchy"
+  POL_bop_modifier_absolute_monarchy:0 "Absolute Monarchy Leanings"
+  POL_bop_modifier_constitutional_monarchy:0 "Constitutional Monarchy Leanings"
