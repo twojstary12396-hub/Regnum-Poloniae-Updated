@@ -1,0 +1,20 @@
+POL_fight_against_monarchy_in_LIT_cat = {
+	
+	icon = GFX_decision_category_generic_propaganda
+
+	visible = {
+		original_tag = POL
+		LIT = {
+			has_completed_focus = LIT_support_monarchism_in_POL
+			NOT = { has_country_flag = attempted_royal_takeover_in_POL }
+		}
+		NOT = { 
+			has_country_flag = achievement_POL_elected_monarch
+			has_country_flag = POL_banned_monarchy_flag 
+		}
+		exists = yes
+		is_subject = no
+	}
+
+	priority = 10
+}

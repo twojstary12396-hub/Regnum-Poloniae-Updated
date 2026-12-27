@@ -1,0 +1,153 @@
+focus_tree = {
+	id = poland_civil_war_focus
+	
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 10
+			tag = POL
+		}
+	}
+
+
+	initial_show_position = {
+		x = 10
+		y = 0
+	}	
+
+	focus = {
+		id = POL_zlekcewazenie_opozycji
+		icon = GFX_focus_POL_april_constitution_RP
+		x = 10
+		y = 0
+		cost = 2.9
+
+		completion_reward = {
+			add_political_power = 30
+			custom_effect_tooltip =  POL_disregard_the_opposition_tt
+			hidden_effect = {
+				country_event = { id = rp_poland.2 hours = 12 }
+			}
+		}
+	}
+
+	focus = {
+		id = POL_protesty_przeciwko_sanacji
+		icon = GFX_focus_POL_protests_agains_sanation_RP
+		prerequisite = { focus = POL_zlekcewazenie_opozycji }
+		relative_position_id = POL_zlekcewazenie_opozycji
+		x = 0
+		y = 1
+		cost = 1.5
+
+		completion_reward = {
+			news_event = { id = rp_poland.3 hours = 12 }	
+		}
+	}
+	
+	focus = {
+		id = POL_nowa_sila
+		icon = GFX_focus_POL_new_power_RP
+		prerequisite = { focus = POL_protesty_przeciwko_sanacji }
+		relative_position_id = POL_protesty_przeciwko_sanacji
+		x = 0
+		y = 1
+		cost = 2.9
+
+		completion_reward = {
+			country_event = { id = rp_poland.6 hours = 12 }
+		}
+	}
+
+	focus = {
+		id = POL_legalizacja_lk
+		icon = GFX_focus_POL_legalization_of_cl_RP
+		prerequisite = { focus = POL_nowa_sila }
+		relative_position_id = POL_nowa_sila
+		x = 0
+		y = 1
+		cost = 2.2
+
+		completion_reward = {
+			add_political_power = 120
+			hidden_effect = { country_event = { id = rp_poland.4 hours = 12 } }		
+		}
+	}
+
+	focus = {
+		id = POL_forsowanie_ustaw_gospodarczych
+		icon = GFX_focus_POL_forcing_economic_reforms_RP
+		prerequisite = { focus = POL_legalizacja_lk }
+		relative_position_id = POL_legalizacja_lk
+		x = 0
+		y = 1
+		cost = 2.2
+
+		completion_reward = {
+			add_timed_idea = {
+			    idea = POL_idea_ii_grabski_reform
+			    days = 180
+		    }
+			hidden_effect = { country_event = { id = rp_poland.5 hours = 12 } }
+		}
+	}
+	
+	focus = {
+		id = POL_wezwanie_dla_opozycji
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = { focus = POL_forsowanie_ustaw_gospodarczych }
+		relative_position_id = POL_forsowanie_ustaw_gospodarczych
+		x = -1
+		y = 1
+		cost = 2.2
+
+		completion_reward = {
+			country_event = { id = rp_poland.7 hours = 12 }
+		}
+	}
+
+	focus = {
+		id = POL_wsparcie_oddzialow_wojskowych
+		icon = GFX_focus_POL_support_of_military_RP
+		prerequisite = { focus = POL_forsowanie_ustaw_gospodarczych }
+		relative_position_id = POL_forsowanie_ustaw_gospodarczych
+		x = 1
+		y = 1
+		cost = 2.2
+
+		completion_reward = {
+			country_event = { id = rp_poland.12 hours = 12 }
+		}
+	}
+
+	focus = {
+		id = POL_marsz_na_warszawe
+		icon = GFX_focus_POL_brest_litovsk_pact_RP
+		prerequisite = { focus = POL_wezwanie_dla_opozycji }
+		prerequisite = { focus = POL_wsparcie_oddzialow_wojskowych }
+		relative_position_id = POL_forsowanie_ustaw_gospodarczych
+		x = 0
+		y = 2
+		cost = 5.8
+		
+		completion_reward = {
+			country_event = { id = rp_poland.22 }	
+            custom_effect_tooltip = POL_civil_war_information_tt					
+		}
+	}
+	
+	focus = {
+		id = POL_Powrot_krolestwa
+		icon = GFX_focus_POL_return_of_kingdom_RP
+		prerequisite = { focus = POL_marsz_na_warszawe }
+		relative_position_id = POL_marsz_na_warszawe
+		x = 0
+		y = 1
+		cost = 1.5
+
+		completion_reward = {
+			load_focus_tree = poland_monarchy_focus
+		}
+	}
+}

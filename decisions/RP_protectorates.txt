@@ -1,0 +1,7099 @@
+POL_zachodnie_protektoraty = {
+	POL_hungary_protectorate = {
+		icon = decision_generic_decision
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_hungary_tt
+				owns_state = 155
+				owns_state = 973
+				owns_state = 974
+				owns_state = 43
+				owns_state = 154
+			}
+		}
+ 
+		fire_only_once = yes
+
+		visible = {
+			NOT = {
+				has_completed_focus = POL_koburg_na_tronie
+				has_completed_focus = POL_rozwiazanie_kwestii_wegierskiej
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 155
+							state = 973
+							state = 974
+							state = 43
+							state = 154
+							state = 73
+							state = 71
+							state = 664
+							state = 70
+							state = 45
+							state = 764
+							state = 82
+							state = 83
+							state = 1120
+							state = 1124
+						}
+					}
+					transfer_state_to = HUN
+				}
+				every_state = {	
+					limit = {
+						OR = {
+							state = 155
+							state = 973
+							state = 974
+							state = 43
+							state = 154
+							state = 73
+							state = 71
+							state = 664
+							state = 70
+							state = 45
+							state = 764
+							state = 82
+							state = 83
+							state = 1120
+							state = 1124
+							state = 76
+							state = 84
+						}
+					}
+					add_core_of = HUN
+				}
+				if = {
+					limit = {
+						YUG = {
+							is_subject_of = POL
+							owns_state = 1124
+							owns_state = 45
+							owns_state = 764
+						}
+					}
+					YUG = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 1124
+									state = 45
+									state = 764
+								}
+							}
+							transfer_state_to = HUN
+							add_core_of = HUN
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							76 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+									NOT = { tag = HUN }
+								}
+							}
+							84 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+									NOT = { tag = HUN }
+								}
+							}
+						}
+					}
+					country_event = rp_poland.318
+				}
+				set_autonomy = { target = HUN autonomy_state = autonomy_integrated_puppet }
+				HUN = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = HUN_house_habsburg_lorraine
+						name = HUN_house_habsburg_lorraine
+					}						
+					create_country_leader = {
+						name = HUN_joseph_august_von_habsburg
+						picture = GFX_portrait_HUN_joseph_august_von_habsburg_RP
+						ideology = monarchism
+						traits = { HUN_the_old_warden }
+					}							
+					set_cosmetic_tag = HUN_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_czech_protectorate = {
+		icon = decision_generic_decision
+
+		available = {
+			if = {
+				limit = { CZE = { exists = yes } }
+				CZE = { exists = no }
+			}
+			owns_state = 69
+			owns_state = 1117
+			owns_state = 972
+			owns_state = 1116
+			owns_state = 9
+			owns_state = 75
+			owns_state = 74
+		}
+ 
+		visible = {
+			NOT = {
+				has_completed_focus = POL_romanow_na_tronie
+				has_country_flag = POL_czech_refused_handing_slovakia_flag
+				has_completed_focus = POL_prawdziwy_rzymski_nastepca
+			}
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			if = {
+				limit = { has_completed_focus = POL_odzyskanie_ziem_korony_czeskiej }
+				hidden_effect = {
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 9
+								state = 69
+								state = 74
+								state = 75
+								state = 972
+								state = 1116
+								state = 1117
+							}
+						}
+						transfer_state_to = CZE
+						add_core_of = CZE
+					}
+					set_autonomy = { target = CZE autonomy_state = autonomy_integrated_puppet }
+					CZE = {
+						inherit_technology = POL
+						load_focus_tree = generic_focus
+						remove_power_balance = { id = CZE_bop_army_readiness }
+						remove_all_ideas = yes
+						remove_all_dynamic_modifiers = yes
+						add_ideas = idea_POL_polish_protectorate						
+						set_party_name = {
+							ideology = neutrality
+							long_name = POL_house_of_czartoryski
+							name = POL_house_of_czartoryski
+						}
+						create_country_leader = {
+							name = POL_augustyn_i_czartoryski
+							picture = GFX_portrait_POL_augustyn_czartoryski
+							ideology = monarchism
+						}
+						set_cosmetic_tag = CZE_kingdom_of_bohemia_and_moravia_personal_union					
+					}					
+				}
+			}
+			else = {
+				hidden_effect = {
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 69
+								state = 1117
+								state = 972
+								state = 1116
+								state = 9
+								state = 75
+								state = 74
+							}
+						}
+						transfer_state_to = CZE
+						add_core_of = CZE
+					}
+					set_autonomy = { target = CZE autonomy_state = autonomy_integrated_puppet }
+					CZE = {
+						inherit_technology = POL
+						load_focus_tree = generic_focus
+						remove_power_balance = { id = CZE_bop_army_readiness }
+						remove_all_ideas = yes
+						remove_all_dynamic_modifiers = yes
+						add_ideas = idea_POL_polish_protectorate
+						set_party_name = {
+							ideology = neutrality
+							long_name = CZE_house_of_schwarzenberg
+							name = CZE_house_of_schwarzenberg
+						}						
+						create_country_leader = {
+							name = CZE_karel_schwarzenberg
+							picture = GFX_portrait_CZE_karel_schwarzenberg_RP
+							ideology = monarchism
+						}					
+						if = {
+							limit = {
+								72 = {
+									NOT = {
+										is_core_of = POL
+									}
+								}
+							}
+							72 = { add_core_of = POL }
+						}
+						set_cosmetic_tag = CZE_duchy_of_bohemia
+					}					
+				}				
+			}
+		}
+	}
+
+	POL_austria_protectorate = {
+		icon = decision_generic_decision
+
+		available = {
+			owns_state = 4
+			owns_state = 1115
+			owns_state = 975
+			owns_state = 976
+			owns_state = 152
+			owns_state = 153
+			owns_state = 848
+		}
+ 
+		fire_only_once = yes
+
+		visible = {
+			NOT = {
+				has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow
+				has_completed_focus = POL_prawdziwy_rzymski_nastepca
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 4
+							state = 1115
+							state = 975
+							state = 976
+							state = 152
+							state = 153
+							state = 848
+						}
+					}
+					transfer_state_to = AUS
+					add_core_of = AUS
+				}
+				set_autonomy = { target = AUS autonomy_state = autonomy_integrated_puppet }
+				AUS = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_boleslaw_bronislaw_duch
+						picture = GFX_portrait_POL_boleslaw_bronislaw_duch
+						ideology = despotism
+					}				
+					set_cosmetic_tag = AUS_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_switzerland_protectorate = {
+		icon = decision_generic_decision
+
+		available = {
+			owns_state = 151
+			owns_state = 846
+			owns_state = 3
+			owns_state = 847
+			owns_state = 845
+		}
+ 
+		visible = {
+			NOT = { has_completed_focus = POL_prawdziwy_rzymski_nastepca }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 151
+							state = 846
+							state = 3
+							state = 847
+							state = 845
+						}
+					}
+					transfer_state_to = SWI
+					add_core_of = SWI
+				}
+				set_autonomy = { target = SWI autonomy_state = autonomy_integrated_puppet }
+				
+				SWI = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_kazimierz_dzierzanowski
+						picture = GFX_portrait_POL_kazimierz_dzierzanowski
+						ideology = despotism
+					}
+					set_cosmetic_tag = SWI_military_protectorate
+				}	
+			}
+		}
+	}
+
+	POL_italy_protectorate = {
+		icon = decision_generic_decision
+
+		available = {
+			owns_state = 1114
+			owns_state = 158
+			owns_state = 159
+			owns_state = 850
+			owns_state = 39
+			owns_state = 160
+			owns_state = 161
+			owns_state = 162
+			owns_state = 157
+			owns_state = 2
+			owns_state = 117
+			owns_state = 849
+			owns_state = 156
+			owns_state = 115
+			owns_state = 114
+		}
+ 
+		visible = {
+			NOT = {
+				has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow
+				has_completed_focus = POL_prawdziwy_rzymski_nastepca
+			}
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 1114
+							state = 158
+							state = 159
+							state = 850
+							state = 39
+							state = 160
+							state = 161
+							state = 162
+							state = 157
+							state = 2
+							state = 117
+							state = 849
+							state = 156
+							state = 115
+							state = 114
+							state = 1
+						}
+					}
+					transfer_state_to = ITA
+					add_core_of = ITA
+				}
+				if = {
+					limit = {
+						YUG = {
+							NOT = { is_subject_of = POL } 
+						}
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 736
+								state = 852
+								state = 163
+							}
+						}
+						transfer_state_to = ITA
+						add_core_of = ITA
+					}
+				}
+				set_autonomy = { target = ITA autonomy_state = autonomy_integrated_puppet }
+				ITA = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = ITA_house_of_savoy
+						name = ITA_house_of_savoy
+					}					
+					create_country_leader = {
+						name = ITA_vittorio_emanuele_iii
+						picture = GFX_portrait_ITA_vittorio_emanuele_III
+						ideology = monarchism
+						traits = { the_soldier_king }
+					}
+					set_cosmetic_tag = ITA_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_united_lowlands_protectorate = {
+		icon = decision_generic_decision
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_united_lowlands_protectorate_netherlands_tt
+				owns_state = 1098
+				owns_state = 36
+				owns_state = 7
+				owns_state = 1099
+				owns_state = 35
+			}
+			custom_trigger_tooltip = {
+				tooltip = POL_united_lowlands_protectorate_belgium_tt
+				owns_state = 35
+				owns_state = 6
+				owns_state = 34
+				owns_state = 977
+				owns_state = 980
+				owns_state = 1100
+				owns_state = 1101
+			}
+			custom_trigger_tooltip = {
+				tooltip = POL_united_lowlands_protectorate_luxembourg_tt
+				owns_state = 8
+			}
+		}
+ 
+		visible = {
+			NOT = { has_completed_focus = POL_prawdziwy_rzymski_nastepca }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 1098
+							state = 36
+							state = 7
+							state = 1099
+							state = 35
+							state = 35
+							state = 6
+							state = 34
+							state = 977
+							state = 980
+							state = 1100
+							state = 1101
+							state = 8
+						}
+					}
+					transfer_state_to = LOW
+					add_core_of = LOW
+				}
+				set_autonomy = { target = LOW autonomy_state = autonomy_integrated_puppet }
+				LOW = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_wladyslaw_jung
+						picture = GFX_portrait_POL_wladyslaw_jung
+						ideology = despotism
+					}
+				}					
+			}
+		}
+	}
+
+	POL_france_protectorate = {
+		icon = decision_generic_decision
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_france_tt
+				owns_state = 29
+				owns_state = 785
+				owns_state = 15
+				owns_state = 14
+				owns_state = 30
+				owns_state = 24
+				owns_state = 16
+				owns_state = 18
+				owns_state = 28
+				owns_state = 17
+				owns_state = 27
+				owns_state = 33
+				owns_state = 23
+				owns_state = 25
+				owns_state = 19
+				owns_state = 806
+				owns_state = 31
+				owns_state = 22	
+				owns_state = 26
+				owns_state = 20
+				owns_state = 32
+				owns_state = 21
+				owns_state = 735
+				owns_state = 851
+				owns_state = 1103
+				owns_state = 1104
+				owns_state = 1105
+				owns_state = 1106
+				owns_state = 1107
+				owns_state = 1108
+				owns_state = 1109
+				owns_state = 1110
+			}
+		}
+ 
+		visible = {
+			NOT = { has_completed_focus = POL_prawdziwy_rzymski_nastepca }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 29
+							state = 785
+							state = 15
+							state = 14
+							state = 30
+							state = 24
+							state = 16
+							state = 18
+							state = 28
+							state = 17
+							state = 27
+							state = 33
+							state = 23
+							state = 25
+							state = 19
+							state = 806
+							state = 31
+							state = 22
+							state = 26
+							state = 20
+							state = 32
+							state = 21
+							state = 735
+							state = 851
+							state = 1103
+							state = 1104
+							state = 1105
+							state = 1106
+							state = 1107
+							state = 1108
+							state = 1109
+							state = 1110
+						}
+					}
+					transfer_state_to = FRA
+					add_core_of = FRA
+				}
+				set_autonomy = { target = FRA autonomy_state = autonomy_integrated_puppet }
+				FRA = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = FRA_house_of_orleans
+						name = FRA_house_of_orleans
+					}						
+					create_country_leader = {
+						name = "Jean III"
+						picture = "gfx/leaders/FRA/portrait_fra_jean_duke_of_guise.dds"
+						ideology = monarchism
+					}								
+					set_cosmetic_tag = FRA_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_spain_protectorate = {
+		icon = decision_generic_decision
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_spain_tt
+				owns_state = 165
+				owns_state = 794
+				owns_state = 167
+				owns_state = 166
+				owns_state = 172
+				owns_state = 792
+				owns_state = 790
+				owns_state = 171
+				owns_state = 174
+				owns_state = 791
+				owns_state = 788
+				owns_state = 41
+				owns_state = 793
+				owns_state = 168
+				owns_state = 175
+				owns_state = 170
+				owns_state = 169
+				owns_state = 173
+				owns_state = 177
+				owns_state = 176
+				owns_state = 789
+			}
+		}
+ 
+		visible = {
+			NOT = {
+				has_completed_focus = POL_bonaparte_na_tronie
+			}
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 165
+							state = 794
+							state = 167
+							state = 166
+							state = 172
+							state = 792
+							state = 790
+							state = 171
+							state = 174
+							state = 791
+							state = 788
+							state = 41
+							state = 793
+							state = 168
+							state = 175
+							state = 170
+							state = 169
+							state = 173
+							state = 177
+							state = 176
+							state = 118
+							state = 789
+						}
+					}
+					transfer_state_to = SPP
+					add_core_of = SPP
+				}
+				if = {
+					limit = { NOT = { has_completed_focus = POL_koburg_na_tronie } }
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 180
+								state = 181
+								state = 112
+								state = 795
+								state = 179
+							}
+						}
+						transfer_state_to = SPP
+						add_core_of = SPP
+					}
+				}
+				set_autonomy = { target = SPP autonomy_state = autonomy_integrated_puppet }
+				SPP = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = SPA_house_of_bourbon
+						name = SPA_house_of_bourbon
+					}						
+					create_country_leader = {
+						name = "Alfonso XIII"
+						picture = GFX_portrait_SPP_alfonso_xiii
+						ideology = monarchism
+					}	
+					set_cosmetic_tag = SPR_military_protectorate
+				}	
+			}
+		}
+	}
+
+	POL_england_protectorate = {
+		icon = decision_generic_decision
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_england_tt
+				owns_state = 123
+				owns_state = 338
+				owns_state = 127
+				owns_state = 126
+				owns_state = 125
+				owns_state = 129
+				owns_state = 128
+				owns_state = 122
+				owns_state = 132
+				owns_state = 130
+				owns_state = 931
+				owns_state = 131
+				owns_state = 121
+				owns_state = 133
+				owns_state = 136
+				owns_state = 120
+			}
+		}
+ 
+		visible = {
+			NOT = { has_completed_focus = POL_bonaparte_na_tronie }
+			NOT = { has_completed_focus = POL_dynastia_mazowiecka }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 123
+							state = 338
+							state = 127
+							state = 126
+							state = 125
+							state = 129
+							state = 128
+							state = 122
+							state = 132
+							state = 130
+							state = 931
+							state = 131
+							state = 121
+							state = 133
+							state = 136
+							state = 120
+							state = 119
+							state = 134
+							state = 113
+							state = 135
+							state = 932
+						}
+					}
+					transfer_state_to = ENG
+					add_core_of = ENG
+				}
+				set_autonomy = { target = ENG autonomy_state = autonomy_integrated_puppet }
+				ENG = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate			
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_house_of_windsor
+						name = POL_house_of_windsor
+					}
+					create_country_leader = {
+						name = "Edward VIII"
+						picture = GFX_portrait_Edward_VIII
+						expire = "1965.1.1"
+						ideology = monarchism
+					}
+					set_cosmetic_tag = ENG_military_protectorate
+				}				
+			}
+		}
+	}
+}
+
+POL_protectorates_german = {
+	POL_establish_german_protectorates = {
+
+		icon = oppression
+
+		available = {
+			owns_state = 58
+			owns_state = 59
+			owns_state = 60
+			owns_state = 61
+			owns_state = 62
+			owns_state = 64
+			owns_state = 65
+			owns_state = 909
+			owns_state = 1092
+			owns_state = 1091
+			owns_state = 1097
+			owns_state = 55
+			owns_state = 57
+			owns_state = 56
+			owns_state = 1094
+			owns_state = 1087
+			owns_state = 51
+			owns_state = 1086
+		}
+
+		visible = {
+			NOT = {
+				has_completed_focus = POL_bonaparte_na_tronie
+			}
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorates_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 62
+							state = 1092
+							state = 1091
+						}
+					}
+					transfer_state_to = PRE
+				}
+				set_autonomy = { target = PRE autonomy_state = autonomy_integrated_puppet }
+				PRE = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_cosmetic_tag =  PRE_military_protectorate
+				}
+
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 65
+							state = 1097
+						}
+					}
+					transfer_state_to = SAX
+				}
+				set_autonomy = { target = SAX autonomy_state = autonomy_integrated_puppet }
+				SAX = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_cosmetic_tag =  SAX_military_protectorate
+				}
+
+				61 = { transfer_state_to = MEK }
+				set_autonomy = { target = MEK autonomy_state = autonomy_integrated_puppet }
+				MEK = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_cosmetic_tag =  MEK_military_protectorate
+				}
+
+				60 = { transfer_state_to = THU }
+				set_autonomy = { target = THU autonomy_state = autonomy_integrated_puppet }
+				THU = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}			
+					create_country_leader = {
+						name = POL_franciszek_latinik
+						picture = GFX_portrait_POL_franciszek_latinik
+						ideology = despotism
+					}					
+					set_cosmetic_tag =  THU_military_protectorate
+				}
+
+				55 = { transfer_state_to = HES }
+				set_autonomy = { target = HES autonomy_state = autonomy_integrated_puppet }
+				HES = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_cosmetic_tag =  HES_military_protectorate
+				}
+
+				1094 = {
+					transfer_state_to = ZWR
+					add_core_of = ZWR
+				}
+				set_autonomy = { target = ZWR autonomy_state = autonomy_integrated_puppet }
+				ZWR = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_jerzy_swirski
+						picture = GFX_portrait_POL_jerzy_swirski
+						ideology = despotism
+					}
+					set_technology = {
+						marines = 1
+						unlock_pioneer_support_tech = 1
+						popup = no
+					}
+					load_oob = POL_crown_navy_base_oob
+					set_cosmetic_tag =  ZWR_royal_navy_base_emden
+				}
+				1094 = { set_state_name = "Stan Królewski Fryzji Wschodniej" }
+
+				64 = {
+					transfer_state_to = PRA
+					add_core_of = PRA
+				}
+				set_autonomy = { target = PRA autonomy_state = autonomy_integrated_puppet }
+				PRA = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					create_country_leader = {
+						name = PRA_stanislaw_sierakowski
+						picture = GFX_portrait_PRA_stanislaw_sierakowski
+						ideology = despotism
+					}		
+					set_cosmetic_tag =  PRA_military_protectorate		
+				}
+
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 58
+							state = 909
+						}
+					}
+					transfer_state_to = SHL
+				}
+				set_autonomy = { target = SHL autonomy_state = autonomy_integrated_puppet }
+				SHL = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = GER_house_of_hohenzollern
+						name = GER_house_of_hohenzollern
+					}						
+					create_country_leader = {
+						name = "Victoria Louise I"
+						picture = GFX_POL_wiktoria_luiza_wettyn_i
+						ideology = monarchism
+					}
+					set_cosmetic_tag = SHL_military_protectorate
+				}
+
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 56
+							state = 57
+							state = 59
+						}
+					}
+					transfer_state_to = HAN
+				}
+				set_autonomy = { target = HAN autonomy_state = autonomy_integrated_puppet }
+				HAN = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_cosmetic_tag =  HAN_military_protectorate
+				}
+
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 42
+							state = 51
+							state = 1086
+							state = 1087
+							state = 1088
+							state = 1089
+						}
+					}
+					transfer_state_to = RHI
+				}
+				set_autonomy = { target = RHI autonomy_state = autonomy_integrated_puppet }
+				RHI = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_franciszek_wlad
+						picture = GFX_portrait_POL_franciszek_wlad
+						ideology = despotism
+					}
+					set_cosmetic_tag =  RHI_military_protectorate
+				}
+
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 50
+							state = 978
+						}
+					}
+					transfer_state_to = WUR
+				}
+				set_autonomy = { target = WUR autonomy_state = autonomy_integrated_puppet }
+				WUR = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_cosmetic_tag =  WUR_military_protectorate
+				}
+
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 52
+							state = 53
+							state = 54
+							state = 1090
+						}
+					}
+					transfer_state_to = BAY
+				}
+				set_autonomy = { target = BAY autonomy_state = autonomy_integrated_puppet }
+				BAY = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_cosmetic_tag =  BAY_military_protectorate
+				}
+				if = {
+					limit = {
+						POL = {
+							has_completed_focus = POL_rozbior_czechoslowacji
+							owns_state = 69
+							owns_state = 1117
+						}
+					}
+					HUN = {
+						transfer_state = 69
+						transfer_state = 1117
+					}
+				}	
+			}
+		}
+	}
+
+	POL_integrate_western_borderland = {
+		icon = generic_form_nation
+
+		available = {
+			67 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			66 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1095 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			68 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1096 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			63 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			5 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			763 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1093 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1184 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1185 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1186 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+		}
+
+		visible = {
+			NOT = {
+				has_completed_focus = POL_kontynuacja_wspolpracy_z_rzesza
+				has_completed_focus = POL_romanow_na_tronie
+			}
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		complete_effect = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 67
+						state = 68
+						state = 66
+						state = 1095
+						state = 1096
+						state = 63
+						state = 5
+						state = 763
+						state = 1093
+						state = 1184
+						state = 1185
+						state = 1186
+					}
+				}
+				add_core_of = POL
+			}
+		}
+	}
+}
+
+POL_protectorates_northern_and_southern = {
+	POL_denmark_protectorate = {
+		icon = eng_ally_imperialist_coup
+
+		available = {
+			owns_state = 912
+			owns_state = 99
+			owns_state = 911
+			owns_state = 37
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 912
+							state = 99
+							state = 911
+							state = 37
+							state = 100
+							state = 101
+						}
+					}
+					transfer_state_to = DEN
+					add_core_of = DEN
+				}
+				set_autonomy = { target = DEN autonomy_state = autonomy_integrated_puppet }
+				DEN = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate				
+					set_party_name = {
+						ideology = neutrality
+						long_name = DEN_house_of_glucksburg
+						name = DEN_house_of_glucksburg
+					}					
+					create_country_leader = {
+						name = "Christian X"
+						picture = "gfx/leaders/DEN/portrait_DEN_christian_x.dds"
+						ideology = monarchism
+					}
+					set_cosmetic_tag = DEN_military_protectorate
+				}	
+				if = {
+					limit = { has_completed_focus = POL_wettyn_na_tronie }
+					910 = {
+						add_core_of = ZWR
+						transfer_state_to = ZWR
+					}
+					set_autonomy = { target = ZWR autonomy_state = autonomy_integrated_puppet }
+					ZWR = {
+						inherit_technology = POL
+						add_ideas = idea_POL_polish_protectorate
+						set_party_name = {
+							ideology = neutrality
+							long_name = POL_krw_party_long
+							name = POL_krw_party
+						}	
+						create_country_leader = {
+							name = POL_jerzy_swirski
+							picture = GFX_portrait_POL_jerzy_swirski
+							ideology = despotism
+						}
+						set_cosmetic_tag =  ZWR_royal_navy_base_bornholm
+					}
+					910 = { set_state_name = "Stan Królewski Bornholmu" }					
+				}					
+			}
+		}
+	}
+
+	POL_sweden_protectorate = {
+		icon = eng_ally_imperialist_coup
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_sweden_tt
+				owns_state = 138
+				owns_state = 139
+				owns_state = 913
+				owns_state = 140
+				owns_state = 915
+				owns_state = 919
+				owns_state = 141
+				owns_state = 916
+				owns_state = 38
+				owns_state = 917
+				owns_state = 918
+				owns_state = 666
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 138
+							state = 139
+							state = 913
+							state = 140
+							state = 915
+							state = 919
+							state = 141
+							state = 916
+							state = 38
+							state = 917
+							state = 918
+							state = 666
+						}
+					}
+					transfer_state_to = SWE
+					add_core_of = SWE
+				}
+				set_autonomy = { target = SWE autonomy_state = autonomy_integrated_puppet }
+				SWE = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate					
+					set_party_name = {
+						ideology = neutrality
+						long_name = SWE_house_of_bernadotte
+						name = SWE_house_of_bernadotte
+					}	
+					create_country_leader = {
+						name = "Gustaf V"
+						picture = "gfx/leaders/SWE/portrait_SWE_gustaf_v.dds"
+						ideology = despotism
+					}
+					set_cosmetic_tag = SWE_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_norway_protectorate = {
+		icon = eng_ally_imperialist_coup
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_norway_tt
+				owns_state = 110
+				owns_state = 920
+				owns_state = 921
+				owns_state = 922
+				owns_state = 142
+				owns_state = 143
+				owns_state = 923
+				owns_state = 144
+				owns_state = 924
+				owns_state = 925
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 110
+							state = 920
+							state = 921
+							state = 922
+							state = 142
+							state = 143
+							state = 923
+							state = 144
+							state = 924
+							state = 925
+						}
+					}
+					transfer_state_to = NOR
+					add_core_of = NOR
+				}
+				set_autonomy = { target = NOR autonomy_state = autonomy_integrated_puppet }
+				NOR = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate				
+					set_party_name = {
+						ideology = neutrality
+						long_name = NOR_house_of_saxe_coburg
+						name = NOR_house_of_saxe_coburg
+					}
+					create_country_leader = {
+						name = "Mathilde I"
+						picture = "gfx/leaders/NOR/portrait_NOR_queen_mathilde_i.dds"
+						ideology = monarchism
+					}
+					set_cosmetic_tag = NOR_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_finland_protectorate = {
+		icon = eng_ally_imperialist_coup
+
+		available = {
+			owns_state = 928
+			owns_state = 150
+			owns_state = 930
+			owns_state = 111
+			owns_state = 927
+			owns_state = 926
+			owns_state = 149
+			owns_state = 929
+			owns_state = 148
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 928
+							state = 150
+							state = 930
+							state = 111
+							state = 927
+							state = 926
+							state = 149
+							state = 929
+							state = 148
+							state = 722
+							state = 146
+							state = 147
+						}
+					}
+					transfer_state_to = FIN
+					add_core_of = FIN
+				}
+				set_autonomy = { target = FIN autonomy_state = autonomy_integrated_puppet }
+				FIN = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_franciszek_alter
+						picture = GFX_portrait_POL_franciszek_alter
+						ideology = despotism
+					}
+					set_cosmetic_tag = FIN_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_romania_protectorate = {
+		icon = eng_ally_imperialist_coup
+
+		available = {
+			owns_state = 80
+			owns_state = 1118
+			owns_state = 79
+			owns_state = 971
+			owns_state = 46
+			owns_state = 81
+		}
+ 
+		fire_only_once = yes
+
+		visible = {
+			NOT = { has_completed_focus = POL_koburg_na_tronie }
+			NOT = { has_completed_focus = POL_zabezpieczenie_terenow_transylwanii }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 80
+							state = 1118
+							state = 79
+							state = 971
+							state = 46
+							state = 81
+							state = 766
+							state = 78
+							state = 1119
+							state = 84
+							state = 76
+							state = 82	
+							state = 83
+							state = 1120
+						}
+					}
+					transfer_state_to = ROM
+					add_core_of = ROM
+				}
+				if = {
+					limit = {
+						BUL = {
+							NOT = { is_subject_of = POL } 
+						}
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 77
+							}
+						}
+						transfer_state_to = ROM
+						add_core_of = ROM
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							76 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+									NOT = { tag = ROM }
+								}
+							}
+							84 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+									NOT = { tag = ROM }
+								}
+							}
+						}
+					}
+					country_event = rp_poland.318
+				}
+				set_autonomy = { target = ROM autonomy_state = autonomy_integrated_puppet }
+				ROM = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = ROM_house_of_hohenzollern_sigmaringen
+						name = ROM_house_of_hohenzollern_sigmaringen
+					}
+					create_country_leader = {
+						name = ROM_king_michael
+						picture = GFX_Portrait_romania_michael_i
+						ideology = monarchism
+					}					
+					set_cosmetic_tag = ROM_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_bulgaria_protectorate = {
+		icon = eng_ally_imperialist_coup
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_bulgaria_tt
+				owns_state = 211
+				owns_state = 1129
+				owns_state = 1128
+				owns_state = 212
+				owns_state = 801
+				owns_state = 48
+			}
+		}
+ 
+		fire_only_once = yes
+
+		visible = {
+			NOT = { has_completed_focus = POL_koburg_na_tronie }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 211
+							state = 1129
+							state = 1128
+							state = 212
+							state = 801
+							state = 48
+							state = 77
+							state = 106
+							state = 970
+							state = 803
+							state = 77
+						}
+					}
+					transfer_state_to = BUL
+					add_core_of = BUL
+				}
+				if = {
+					limit = {
+						YUG = {
+							is_subject_of = POL
+							owns_state = 803
+							owns_state = 106
+							owns_state = 970
+						}
+					}
+					YUG = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 803
+									state = 106
+									state = 970
+								}
+							}
+							transfer_state_to = BUL
+							add_core_of = BUL
+						}
+					}
+				}
+				if = {
+					limit = {
+						ROM = {
+							is_subject_of = POL
+							owns_state = 77
+						}
+					}
+					ROM = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 77
+								}
+							}
+							transfer_state_to = BUL
+							add_core_of = BUL
+						}
+					}
+				}
+				set_autonomy = { target = BUL autonomy_state = autonomy_integrated_puppet }
+				BUL = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = BUL_house_of_saxe_coburg_and_gotha_kohary
+						name = BUL_house_of_saxe_coburg_and_gotha_kohary
+					}
+					create_country_leader = {
+						name = BUL_boris_iii
+						picture = GFX_portrait_BUL_boris_iii
+						ideology = monarchism
+					}	
+					set_cosmetic_tag = BUL_military_protectorate
+				}				
+			}
+		}
+	}
+	
+	POL_serbia_protectorate = {
+		icon = eng_ally_imperialist_coup
+
+		available = {
+			owns_state = 102
+			owns_state = 853
+			owns_state = 109
+			owns_state = 103
+			owns_state = 804
+			owns_state = 104
+			owns_state = 107
+			owns_state = 108
+			owns_state = 802
+			owns_state = 105
+			owns_state = 1121
+			owns_state = 1122
+			owns_state = 1123
+			owns_state = 1125
+			owns_state = 1126
+			owns_state = 1127
+		}
+ 
+		fire_only_once = yes
+
+		visible = {
+			NOT = {
+				has_completed_focus = POL_koburg_na_tronie
+				has_completed_focus = POL_karadordevic_na_tronie
+				has_completed_focus = POL_prawdziwy_rzymski_nastepca
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 102
+							state = 853
+							state = 109
+							state = 103
+							state = 804
+							state = 104
+							state = 107
+							state = 108
+							state = 802
+							state = 105
+							state = 934
+							state = 163
+							state = 852
+							state = 736
+							state = 1121
+							state = 1122
+							state = 1123
+							state = 1125
+							state = 1126
+							state = 1127
+						}
+					}
+					transfer_state_to = YUG
+					add_core_of = YUG
+				}
+				if = {
+					limit = {
+						ITA = {
+							is_subject_of = POL
+							owns_state = 736
+							owns_state = 852
+							owns_state = 163
+						}
+					}
+					ITA = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 736
+									state = 852
+									state = 163
+								}
+							}
+							transfer_state_to = YUG
+							add_core_of = YUG
+						}
+					}
+				}
+				if = {
+					limit = {
+						HUN = {
+							NOT = { is_subject_of = POL } 
+						}
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 1124
+								state = 45
+								state = 764
+							}
+						}
+						transfer_state_to = YUG
+						add_core_of = YUG
+					}
+				}
+				if = {
+					limit = {
+						BUL = {
+							NOT = { is_subject_of = POL } 
+						}
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 803
+								state = 106
+								state = 970
+							}
+						}
+						transfer_state_to = YUG
+						add_core_of = YUG
+					}
+				}
+				set_autonomy = { target = YUG autonomy_state = autonomy_integrated_puppet }
+				YUG = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate	
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_house_of_karadordevic
+						name = POL_house_of_karadordevic
+					}
+					create_country_leader = {
+						name = YUG_peter_ii
+						picture = GFX_portrait_yugoslavia_peter_ii_young
+						ideology = monarchism
+					}	
+					set_cosmetic_tag = SER_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_greece_protectorate = {
+		icon = eng_ally_imperialist_coup
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_greece_tt
+				owns_state = 184
+				owns_state = 731
+				owns_state = 1131
+				owns_state = 47
+				owns_state = 185
+				owns_state = 186
+				owns_state = 187
+				owns_state = 185
+				owns_state = 182
+			}
+		}
+ 
+		fire_only_once = yes
+
+		visible = {
+			NOT = { has_completed_focus = POL_pakt_ribbentrop_radziwill }
+			NOT = { has_completed_focus = POL_wettyn_na_tronie }
+			NOT = { has_completed_focus = POL_koburg_na_tronie }
+			NOT = { has_completed_focus = POL_kwestia_grecji_i_turcji }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 184
+							state = 731
+							state = 1131
+							state = 47
+							state = 185
+							state = 186
+							state = 187
+							state = 185
+							state = 182
+							state = 805
+							state = 44
+						}
+					}
+					transfer_state_to = GRE
+					add_core_of = GRE
+				}
+				set_autonomy = { target = GRE autonomy_state = autonomy_integrated_puppet }
+				GRE = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate	
+					set_party_name = {
+						ideology = neutrality
+						long_name = DEN_house_of_glucksburg
+						name = DEN_house_of_glucksburg
+					}
+					create_country_leader = {
+						name = "George II"
+						picture = "gfx/leaders/GRE/Portrait_GRE_George.dds"
+						ideology = monarchism
+					}
+					set_cosmetic_tag = GRE_military_protectorate
+				}					
+			}
+		}
+	}
+	
+	POL_turkey_protectorate = {
+		icon = eng_ally_imperialist_coup
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_turkey_tt
+				owns_state = 341
+				owns_state = 797
+				owns_state = 1132
+				owns_state = 340
+				owns_state = 339
+				owns_state = 342
+				owns_state = 343
+				owns_state = 49
+				owns_state = 347
+				owns_state = 356
+				owns_state = 798
+				owns_state = 346
+				owns_state = 345
+				owns_state = 344
+				owns_state = 348
+				owns_state = 349
+				owns_state = 355
+				owns_state = 354
+				owns_state = 800
+				owns_state = 353
+				owns_state = 350
+				owns_state = 352
+			}
+		}
+ 
+		fire_only_once = yes
+
+		visible = {
+			NOT = { has_completed_focus = POL_pakt_ribbentrop_radziwill }
+			NOT = { has_completed_focus = POL_wettyn_na_tronie }
+			NOT = { has_completed_focus = POL_koburg_na_tronie }
+			NOT = { has_completed_focus = POL_kwestia_grecji_i_turcji }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 341
+							state = 797
+							state = 1132
+							state = 340
+							state = 339
+							state = 342
+							state = 343
+							state = 49
+							state = 347
+							state = 356
+							state = 798
+							state = 346
+							state = 345
+							state = 344
+							state = 348
+							state = 349
+							state = 355
+							state = 354
+							state = 800
+							state = 353
+							state = 350
+							state = 352
+							state = 799
+							state = 164
+							state = 1130
+						}
+					}
+					transfer_state_to = TUR
+					add_core_of = TUR
+				}
+				set_autonomy = { target = TUR autonomy_state = autonomy_integrated_puppet }
+				TUR = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate	
+					set_party_name = {
+						ideology = neutrality
+						long_name = TUR_house_of_osman
+						name = TUR_house_of_osman
+					}
+					create_country_leader = {
+						name = "Abdülmecid II"
+						picture = "gfx/leaders/TUR/portrait_tur_abdulmejid_ii.dds"
+						ideology = monarchism
+					}
+					set_cosmetic_tag = TUR_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_cyprus_naval_base = {
+		icon = SWE_set_navy_budget
+
+		available = {
+			owns_state = 183
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				183 = { transfer_state_to = CYP }
+				set_autonomy = { target = CYP autonomy_state = autonomy_integrated_puppet }
+				CYP = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_adam_mohuczy
+						picture = GFX_portrait_POL_adam_mohuczy
+						ideology = despotism
+					}					
+					set_cosmetic_tag = CYP_royal_naval_base	
+					set_province_name = { id = 11984 name = POL_VICTORY_POINTS_11984 }
+					183 = { set_state_name = "Stan Królewski Cypru" }
+				}					
+			}
+		}
+	}
+	
+	POL_malta_naval_base = {
+		icon = SWE_set_navy_budget
+
+		available = {
+			owns_state = 116
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				116 = { transfer_state_to = MLT }
+				set_autonomy = { target = MLT autonomy_state = autonomy_integrated_puppet }
+				MLT = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_jan_grudzinski
+						picture = GFX_portrait_POL_jan_grudzinski
+						ideology = despotism
+					}					
+					set_cosmetic_tag = MLT_royal_naval_base
+					116 = { set_state_name = "Stan Królewski Malty" }
+				}					
+			}
+		}
+	}	
+}
+
+POL_protektoraty_wschodnie_decision = {
+
+	POL_protektorat_kozacki = {
+
+		icon = generic_operation
+
+		available = {
+			any_owned_state = {
+				OR = {
+					state = 834
+					state = 192
+					state = 193
+					state = 202
+					state = 1135
+					state = 203
+					state = 225
+					state = 259
+					state = 1133
+					state = 197
+					state = 226
+					state = 196
+					state = 200
+					state = 1134
+					state = 221
+					state = 227
+					state = 228
+					state = 218
+				}
+			}
+		}
+		
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorates_tt
+			hidden_effect = {
+				if = {
+					limit = { has_completed_focus = POL_karadordevic_na_tronie }
+					every_state = {
+						limit = {
+							OR = {
+								state = 196
+								state = 200
+								state = 1134
+								state = 221
+								state = 228
+								state = 227
+							}
+						}
+						add_core_of = DCU
+					}	
+
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 196
+								state = 200
+								state = 1134
+								state = 221
+								state = 228
+								state = 227
+							}
+						}
+						transfer_state_to = DCU
+					}									
+				}
+
+				else = {
+					every_state = {
+						limit = {
+							OR = {
+								state = 834
+								state = 192
+								state = 193
+								state = 202
+								state = 1135
+								state = 203
+								state = 225
+								state = 259
+								state = 1133
+								state = 197
+								state = 226
+								state = 196
+								state = 200
+								state = 1134
+								state = 221
+								state = 227
+								state = 228
+								state = 218
+							}
+						}
+						add_core_of = DCU
+					}
+
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 834
+								state = 192
+								state = 193
+								state = 202
+								state = 1135
+								state = 203
+								state = 225
+								state = 259
+								state = 1133
+								state = 197
+								state = 226
+								state = 196
+								state = 200
+								state = 1134
+								state = 221
+								state = 227
+								state = 228
+								state = 218
+							}
+						}
+						transfer_state_to = DCU
+					}
+				}
+
+				set_autonomy = { target = DCU autonomy_state = autonomy_integrated_puppet }
+
+				DCU = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_stanislaw_sosabowski
+						picture = GFX_portrait_POL_stanislaw_sosabowski_RP
+						ideology = despotism
+					}
+				}
+
+				if = {
+					limit = {
+						owns_state = 137
+					}
+					CRP = {
+						137 = { add_core_of = CRP transfer_state_to = CRP }
+						inherit_technology = POL
+						add_ideas = idea_POL_polish_protectorate
+						set_party_name = {
+							ideology = neutrality
+							long_name = POL_krw_party_long
+							name = POL_krw_party
+						}	
+						create_country_leader = {
+							name = POL_kazimierz_fabrycy
+							picture = GFX_portrait_POL_kazimierz_fabrycy
+							ideology = despotism
+						}
+					}	
+					set_autonomy = { target = CRP autonomy_state = autonomy_integrated_puppet }				
+				}				
+			}
+		}
+	}
+
+	POL_protektorat_moskiewski = {
+
+		icon = generic_operation
+
+		available = {
+			any_owned_state = {
+				OR = {
+					state = 219
+					state = 242
+					state = 243
+					state = 241
+					state = 224
+					state = 210
+					state = 209
+					state = 208
+					state = 263
+					state = 246
+					state = 205
+					state = 222
+					state = 220
+					state = 240
+					state = 260
+					state = 265
+					state = 829
+					state = 407
+					state = 406
+					state = 652
+					state = 582
+					state = 573
+					state = 398
+					state = 581
+					state = 825
+					state = 214
+					state = 879
+					state = 351
+					state = 264
+					state = 244
+					state = 247
+					state = 248
+					state = 253
+					state = 223
+					state = 254
+					state = 258
+					state = 257
+					state = 239
+					state = 401
+					state = 251
+					state = 651
+					state = 249
+					state = 399
+					state = 400
+					state = 880
+					state = 397
+					state = 262
+					state = 250
+					state = 255
+					state = 252
+					state = 256
+					state = 833
+					state = 1136	#Changed
+					state = 1139	#Changed
+					state = 1150	#Changed
+					state = 1152	#Changed
+					state = 1153	#Changed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				if = {
+					limit = { has_completed_focus = POL_karadordevic_na_tronie }
+					every_state = {
+						limit = {
+							OR = {
+								state = 240
+								state = 260
+								state = 265
+								state = 829
+								state = 407
+								state = 406
+								state = 652
+								state = 582
+								state = 573
+								state = 398
+								state = 581
+								state = 825
+								state = 214
+								state = 879
+								state = 351
+								state = 248
+								state = 253
+								state = 254
+								state = 258
+								state = 257
+								state = 239
+								state = 401
+								state = 251
+								state = 651
+								state = 249
+								state = 399
+								state = 400
+								state = 880
+								state = 397
+								state = 262
+								state = 250
+								state = 255
+								state = 252
+								state = 256
+								state = 833
+								state = 245
+								state = 217
+								state = 236
+								state = 1139	#Changed
+								state = 1150	#Changed
+								state = 1152	#Changed
+								state = 1153	#Changed
+							}
+						}
+						add_core_of = MOP
+					}	
+
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 240
+								state = 260
+								state = 265
+								state = 829
+								state = 407
+								state = 406
+								state = 652
+								state = 582
+								state = 573
+								state = 398
+								state = 581
+								state = 825
+								state = 214
+								state = 879
+								state = 351
+								state = 248
+								state = 253
+								state = 254
+								state = 258
+								state = 257
+								state = 239
+								state = 401
+								state = 251
+								state = 651
+								state = 249
+								state = 399
+								state = 400
+								state = 880
+								state = 397
+								state = 262
+								state = 250
+								state = 255
+								state = 252
+								state = 256
+								state = 833
+								state = 245
+								state = 217
+								state = 236
+								state = 1139	#Changed
+								state = 1150	#Changed
+								state = 1152	#Changed
+								state = 1153	#Changed
+							}
+						}
+						transfer_state_to = MOP
+					}
+				}
+				else = {
+					every_state = {
+						limit = {
+							OR = {
+								state = 220
+								state = 223
+								state = 219
+								state = 242
+								state = 243
+								state = 241
+								state = 224
+								state = 210
+								state = 209
+								state = 222
+								state = 208
+								state = 263
+								state = 246
+								state = 205
+								state = 240
+								state = 260
+								state = 265
+								state = 829
+								state = 407
+								state = 406
+								state = 652
+								state = 582
+								state = 573
+								state = 398
+								state = 581
+								state = 825
+								state = 214
+								state = 879
+								state = 351
+								state = 264
+								state = 247
+								state = 248
+								state = 253
+								state = 254
+								state = 258
+								state = 257
+								state = 239
+								state = 401
+								state = 251
+								state = 244
+								state = 651
+								state = 249
+								state = 399
+								state = 400
+								state = 880
+								state = 397
+								state = 262
+								state = 250
+								state = 255
+								state = 252
+								state = 256
+								state = 833
+								state = 245
+								state = 217
+								state = 236
+								state = 1136	#Changed
+								state = 1139	#Changed
+								state = 1150	#Changed
+								state = 1152	#Changed
+								state = 1153	#Changed
+							}
+						}
+						add_core_of = MOP
+					}	
+
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 220
+								state = 223
+								state = 219
+								state = 242
+								state = 243
+								state = 241
+								state = 224
+								state = 210
+								state = 209
+								state = 222
+								state = 208
+								state = 263
+								state = 246
+								state = 205
+								state = 240
+								state = 260
+								state = 265
+								state = 829
+								state = 407
+								state = 406
+								state = 652
+								state = 582
+								state = 573
+								state = 398
+								state = 581
+								state = 825
+								state = 214
+								state = 879
+								state = 351
+								state = 264
+								state = 247
+								state = 248
+								state = 253
+								state = 254
+								state = 258
+								state = 257
+								state = 239
+								state = 401
+								state = 251
+								state = 244
+								state = 651
+								state = 249
+								state = 399
+								state = 400
+								state = 880
+								state = 397
+								state = 262
+								state = 250
+								state = 255
+								state = 252
+								state = 256
+								state = 833
+								state = 245
+								state = 217
+								state = 236
+								state = 1136	#Changed
+								state = 1139	#Changed
+								state = 1150	#Changed
+								state = 1152	#Changed
+								state = 1153	#Changed
+							}
+						}
+						transfer_state_to = MOP
+						add_core_of = MOP
+					}
+				}
+				set_autonomy = { target = MOP autonomy_state = autonomy_integrated_puppet }
+				
+				if = {
+					limit = {
+						FIN = {
+							exists = yes
+							is_in_faction_with = POL
+						}
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 195
+								state = 216
+								state = 215
+								state = 213
+								state = 146
+								state = 147
+								state = 722
+								state = 1137
+								state = 1138
+							}
+						}
+						transfer_state_to = FIN
+						add_core_of = FIN
+					}
+					else = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 216
+									state = 215
+									state = 213
+									state = 146
+									state = 147
+									state = 722
+									state = 1137
+									state = 1138
+								}
+							}
+							transfer_state_to = MOP
+							add_core_of = MOP
+						}
+						if = {
+							limit = { NOT = { has_completed_focus = POL_karadordevic_na_tronie } }
+							every_owned_state = {
+								limit = {
+									state = 195
+								}
+								transfer_state_to = MOP
+								add_core_of = MOP
+							}
+						}
+					}
+				}
+				MOP = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_house_of_romanov
+						name = POL_house_of_romanov
+					}	
+					create_country_leader = {
+						name = POL_kiril_romanov
+						picture = GFX_portrait_MOP_kiril_romanov
+						ideology = monarchism
+						traits = { POL_charismatic_leader }
+					}
+					if = {
+						limit = {
+							POL = { has_completed_focus = POL_karadordevic_na_tronie }
+						}
+						set_cosmetic_tag = MOP_military_protectorate_volgograd
+					}
+				}					
+			}							
+		}
+	}
+
+	POL_protektorat_kaukazki = {
+
+		icon = generic_operation
+
+		available = {
+			any_owned_state = {
+				OR = {
+					state = 234
+					state = 235
+					state = 232
+					state = 821
+					state = 828
+					state = 827
+					state = 233
+					state = 826
+					state = 231
+					state = 229
+					state = 230
+					state = 238
+					state = 237
+					state = 1140
+					state = 1141
+					state = 1144
+					state = 1145
+					state = 1146
+					state = 1148
+					state = 1149
+					state = 1151
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 234
+							state = 235
+							state = 232
+							state = 821
+							state = 828
+							state = 827
+							state = 233
+							state = 826
+							state = 231
+							state = 229
+							state = 230
+							state = 238
+							state = 237
+							state = 1140
+							state = 1141
+							state = 1144
+							state = 1145
+							state = 1146
+							state = 1148
+							state = 1149
+							state = 1151
+						}
+					}
+					add_core_of = TCU
+				}
+
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 234
+							state = 235
+							state = 232
+							state = 821
+							state = 828
+							state = 827
+							state = 233
+							state = 826
+							state = 231
+							state = 229
+							state = 230
+							state = 238
+							state = 237
+							state = 1140
+							state = 1141
+							state = 1144
+							state = 1145
+							state = 1146
+							state = 1148
+							state = 1149
+							state = 1151
+						}
+					}
+					transfer_state_to = TCU
+				}
+
+				set_autonomy = { target = TCU autonomy_state = autonomy_integrated_puppet }								
+				TCU = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_tadeusz_kutrzeba
+						picture = GFX_portrait_POL_tadeusz_kutrzeba_RP
+						ideology = despotism
+					}
+				}				
+			}
+		}
+	}
+
+	POL_protektorat_azji_srodkowej = {
+
+		icon = generic_operation
+
+		available = {
+			any_owned_state = {
+				OR = {
+					state = 589
+					state = 586
+					state = 732
+					state = 742
+					state = 405
+					state = 881
+					state = 404
+					state = 585
+					state = 830
+					state = 584
+					state = 832
+					state = 831
+					state = 823
+					state = 402
+					state = 587
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 589
+							state = 586
+							state = 732
+							state = 742
+							state = 405
+							state = 881
+							state = 404
+							state = 585
+							state = 830
+							state = 584
+							state = 832
+							state = 831
+							state = 823
+							state = 402
+							state = 587
+						}
+					}
+					add_core_of = CAP
+				}
+
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 589
+							state = 586
+							state = 732
+							state = 742
+							state = 405
+							state = 881
+							state = 404
+							state = 585
+							state = 830
+							state = 584
+							state = 832
+							state = 831
+							state = 823
+							state = 402
+							state = 587
+						}
+					}
+					transfer_state_to = CAP
+				}
+				set_autonomy = { target = CAP autonomy_state = autonomy_integrated_puppet }					
+				CAP = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_boleslaw_roja
+						picture = GFX_portrait_POL_boleslaw_roja
+						ideology = despotism
+					}	
+				}				
+			}
+		}
+	}
+
+	POL_protektorat_syberii = {
+
+		icon = generic_operation
+
+		available = {
+			any_owned_state = {
+				OR = {
+					state = 572
+					state = 653
+					state = 580
+					state = 579
+					state = 403
+					state = 577
+					state = 824
+					state = 571
+					state = 882
+					state = 570
+					state = 40
+					state = 654
+					state = 569
+					state = 578
+					state = 568
+					state = 576
+					state = 516
+					state = 878
+					state = 575
+					state = 876
+					state = 574
+					state = 877
+					state = 562
+					state = 644
+					state = 874
+					state = 822
+					state = 637
+					state = 561
+					state = 560
+					state = 657
+					state = 409
+					state = 408
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorates_tt
+			hidden_effect = {
+				set_country_flag = POL_irkuck_revolt_started
+				if = {
+					limit = {
+						655 = {
+							is_owned_by = POL
+							JAP = {
+								exists = yes
+								is_in_faction_with = POL
+							}
+						}
+					}
+
+					655 = {
+						transfer_state_to = JAP
+						add_core_of = JAP
+					}
+
+					else = {
+						655 = {
+							transfer_state_to = IFE
+							add_core_of = IFE
+						}
+					}
+				}			
+				every_state = {
+					limit = {
+						OR = {
+							state = 588
+							state = 654
+							state = 40
+							state = 570
+							state = 882
+							state = 571
+							state = 403
+							state = 590
+							state = 583
+							state = 572
+							state = 653
+							state = 569
+							state = 578
+							state = 577
+							state = 580
+							state = 579
+							state = 824
+							state = 516
+							state = 568
+							state = 878
+							state = 576
+							state = 567
+							state = 575
+							state = 566
+							state = 565
+							state = 564
+							state = 563
+							state = 1143
+						}
+					}
+					add_core_of = SYB
+				}
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 588
+							state = 654
+							state = 40
+							state = 570
+							state = 882
+							state = 571
+							state = 403
+							state = 590
+							state = 583
+							state = 572
+							state = 653
+							state = 569
+							state = 578
+							state = 577
+							state = 580
+							state = 579
+							state = 824
+							state = 516
+							state = 568
+							state = 878
+							state = 576
+							state = 567
+							state = 575
+							state = 566
+							state = 565
+							state = 564
+							state = 563
+							state = 1143
+						}
+					}
+					transfer_state_to = SYB
+				}				
+				if = {
+					limit = { NOT = { SYB = { is_subject_of = POL } } }
+					set_autonomy = { target = SYB autonomy_state = autonomy_integrated_puppet }
+				}
+				SYB = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					SYB_grigory_semyonov = { set_nationality = POL }
+					SYB_anton_denikin = { set_nationality = POL }			
+					set_cosmetic_tag = SYB_polish_protectorate	
+				}			
+				every_state = {
+					limit = {
+						OR = {
+							state = 875
+							state = 637
+							state = 822
+							state = 874
+							state = 644
+							state = 562
+							state = 877
+							state = 876
+							state = 574
+							state = 561
+							state = 1142
+							state = 1147
+						}
+					}
+					add_core_of = IFE
+				}
+
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 875
+							state = 637
+							state = 822
+							state = 874
+							state = 644
+							state = 562
+							state = 877
+							state = 876
+							state = 574
+							state = 561
+							state = 1142
+							state = 1147
+						}
+					}
+					transfer_state_to = IFE
+				}
+				if = {
+					limit = {
+						JAP = {
+							exists = yes
+							is_in_faction_with = POL
+						}
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 408
+								state = 409
+								state = 560
+								state = 657
+								state = 1142
+							}
+						}
+						transfer_state_to = JAP
+						add_core_of = JAP
+					}
+					JAP = { set_autonomy = { target = IFE autonomy_state = autonomy_wtt_imperial_protectorate } }
+					IFE = {
+						kill_ideology_leader = fascism
+						create_country_leader = {
+							name = IFE_pavel_chatilov
+							picture = GFX_portrait_IFE_pavel_shatilov
+							ideology = fascism_ideology
+						}
+					}
+					else = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 408
+									state = 409
+									state = 560
+									state = 657
+								}
+							}
+							transfer_state_to = IFE
+							add_core_of = IFE
+						}
+						set_autonomy = { target = IFE autonomy_state = autonomy_wtt_imperial_protectorate }					
+						IFE = { 
+							inherit_technology = POL
+							add_ideas = idea_POL_polish_protectorate
+							set_party_name = {
+								ideology = neutrality
+								long_name = POL_krw_party_long
+								name = POL_krw_party
+							}
+							create_country_leader = {
+								name = POL_wincenty_kowalski
+								picture = GFX_portrait_POL_wincenty_kowalski_RP
+								ideology = despotism
+							}
+							set_cosmetic_tag = IFE_polish_protectorate 
+						}
+					}
+				}
+
+				if = {
+					limit = {
+						MON = { exists = no }
+						any_owned_state = {
+							OR = {
+								state = 820
+								state = 818
+								state = 330
+								state = 817
+								state = 819
+								state = 1154
+								state = 1155
+							}
+						}
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 329
+								state = 820
+								state = 818
+								state = 330
+								state = 817
+								state = 819
+								state = 1154
+								state = 1155
+							}
+						}
+						add_core_of = MON
+					}
+
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 329
+								state = 820
+								state = 818
+								state = 330
+								state = 817
+								state = 819
+								state = 1154
+								state = 1155
+							}
+						}
+						transfer_state_to = MON
+					}
+
+					set_autonomy = { target = MON autonomy_state = autonomy_integrated_puppet }
+					
+					MON = { 
+						inherit_technology = POL
+						add_ideas = idea_POL_polish_protectorate
+						set_party_name = {
+							ideology = neutrality
+							long_name = POL_krw_party_long
+							name = POL_krw_party
+						}				
+						create_country_leader = {
+							name = POL_zygmunt_podhorski
+							picture = GFX_portrait_POL_zygmunt_podhorski
+							ideology = despotism
+						}
+						set_cosmetic_tag = MON_polish_protectorate
+					}
+				}					
+			}							
+		}
+	}
+}
+
+POL_protectorates_america = {
+	POL_south_america_protectorate = {
+		icon = oppression
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_south_america_tt
+				OR = {
+					owns_state = 953
+					owns_state = 507
+					owns_state = 954
+					owns_state = 949
+					owns_state = 955
+					owns_state = 512
+					owns_state = 950
+					owns_state = 278
+					owns_state = 958
+					owns_state = 511
+					owns_state = 279
+					owns_state = 510
+					owns_state = 956
+					owns_state = 509
+					owns_state = 957
+					owns_state = 960
+					owns_state = 508
+					owns_state = 959
+					owns_state = 952
+					owns_state = 506
+					owns_state = 951
+					owns_state = 300
+					owns_state = 945
+					owns_state = 946
+					owns_state = 301
+					owns_state = 688
+					owns_state = 302
+					owns_state = 487
+					owns_state = 947
+					owns_state = 492
+					owns_state = 494
+					owns_state = 303
+					owns_state = 491
+					owns_state = 490
+					owns_state = 305
+					owns_state = 486
+					owns_state = 306
+					owns_state = 493
+					owns_state = 489
+					owns_state = 307
+					owns_state = 488
+					owns_state = 502
+					owns_state = 503
+					owns_state = 944
+					owns_state = 504
+					owns_state = 280
+					owns_state = 501
+					owns_state = 496
+					owns_state = 500
+					owns_state = 505
+					owns_state = 943
+					owns_state = 499
+					owns_state = 936
+					owns_state = 498
+					owns_state = 935
+					owns_state = 937
+					owns_state = 497
+					owns_state = 941
+					owns_state = 938
+					owns_state = 966
+					owns_state = 965
+					owns_state = 942
+					owns_state = 939
+					owns_state = 968
+					owns_state = 495
+					owns_state = 940
+					owns_state = 964
+					owns_state = 961
+					owns_state = 967
+					owns_state = 969
+					owns_state = 963
+					owns_state = 962
+				}
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 953
+							state = 507
+							state = 954
+							state = 949
+							state = 955
+							state = 512
+							state = 950
+							state = 278
+							state = 958
+							state = 511
+							state = 279
+							state = 510
+							state = 956
+							state = 509
+							state = 957
+							state = 960
+							state = 508
+							state = 959
+							state = 952
+							state = 506
+							state = 951
+							state = 300
+							state = 945
+							state = 946
+							state = 301
+							state = 688
+							state = 302
+							state = 487
+							state = 947
+							state = 492
+							state = 494
+							state = 303
+							state = 491
+							state = 490
+							state = 305
+							state = 486
+							state = 306
+							state = 493
+							state = 489
+							state = 307
+							state = 488
+							state = 502
+							state = 503
+							state = 944
+							state = 504
+							state = 280
+							state = 501
+							state = 496
+							state = 500
+							state = 505
+							state = 943
+							state = 499
+							state = 936
+							state = 498
+							state = 935
+							state = 937
+							state = 497
+							state = 941
+							state = 938
+							state = 966
+							state = 965
+							state = 942
+							state = 939
+							state = 968
+							state = 495
+							state = 940
+							state = 964
+							state = 961
+							state = 967
+							state = 969
+							state = 963
+							state = 962
+							state = 948
+							state = 270
+							state = 649
+							state = 695
+							state = 691
+							state = 687
+							state = 309
+							state = 310
+							state = 299
+							state = 720
+						}
+					}
+					transfer_state_to = SOA
+					add_core_of = SOA
+				}
+				set_autonomy = { target = SOA autonomy_state = autonomy_integrated_puppet }
+				SOA = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_boleslaw_romanowski
+						picture = GFX_portrait_POL_boleslaw_romanowski
+						ideology = despotism
+					}
+				}				
+			}
+		}
+	}
+
+	POL_central_america_protectorate = {
+		icon = oppression
+
+		available = {
+			owns_state = 304
+			owns_state = 316
+			owns_state = 317
+			owns_state = 312
+			owns_state = 314
+			owns_state = 313
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 304
+							state = 316
+							state = 317
+							state = 312
+							state = 314
+							state = 313
+							state = 685
+							state = 311
+							state = 474
+							state = 475
+							state = 685
+						}
+					}
+					transfer_state_to = COS
+					add_core_of = COS
+				}
+				set_autonomy = { target = COS autonomy_state = autonomy_integrated_puppet }
+				COS = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_franciszek_kleeberg
+						picture = GFX_portrait_POL_franciszek_kleeberg
+						ideology = despotism
+					}
+					set_cosmetic_tag = COS_military_protectorate
+				}				
+			}
+		}
+	}
+
+	POL_caribbean_protectorate = {
+		icon = oppression
+
+		available = {
+			owns_state = 319
+			owns_state = 318
+			owns_state = 315
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 319
+							state = 318
+							state = 315
+							state = 689
+							state = 690
+							state = 693
+							state = 686
+							state = 1183
+							state = 694
+							state = 308
+							state = 692
+						}
+					}
+					transfer_state_to = CUB
+					add_core_of = CUB
+				}
+				set_autonomy = { target = CUB autonomy_state = autonomy_integrated_puppet }
+				CUB = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_wladyslaw_bortnowski
+						picture = GFX_portrait_POL_wladyslaw_bortnowski_RP
+						ideology = despotism
+					}
+					set_cosmetic_tag = CUB_military_protectorate
+				}				
+			}
+		}
+	}
+
+	POL_mexico_protectorate = {
+		icon = oppression
+
+		available = {
+			owns_state = 476
+			owns_state = 477
+			owns_state = 485
+			owns_state = 277
+			owns_state = 478
+			owns_state = 479
+			owns_state = 480
+			owns_state = 481
+			owns_state = 482
+			owns_state = 483
+			owns_state = 484
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 476
+							state = 477
+							state = 485
+							state = 277
+							state = 478
+							state = 479
+							state = 480
+							state = 481
+							state = 482
+							state = 483
+							state = 484
+						}
+					}
+					transfer_state_to = MEX
+					add_core_of = MEX
+				}
+				set_autonomy = { target = MEX autonomy_state = autonomy_integrated_puppet }
+				MEX = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_mikolaj_boltuc
+						picture = GFX_portrait_POL_mikolaj_boltuc
+						ideology = despotism
+					}
+					set_cosmetic_tag = MEX_military_protectorate
+				}				
+			}
+		}
+	}
+
+	POL_canada_protectorate = {
+		icon = oppression
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_canada_tt
+				owns_state = 464
+				owns_state = 465
+				owns_state = 468
+				owns_state = 276
+				owns_state = 862
+				owns_state = 863
+				owns_state = 466
+				owns_state = 861
+				owns_state = 860
+				owns_state = 682
+				owns_state = 866
+				owns_state = 467
+				owns_state = 867
+				owns_state = 683
+				owns_state = 472
+				owns_state = 865
+				owns_state = 469
+				owns_state = 470
+				owns_state = 473
+				owns_state = 740
+				owns_state = 471
+				owns_state = 864
+				owns_state = 739
+			}
+		}
+
+		visible = {
+			NOT = { has_completed_focus = POL_dynastia_mazowiecka }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 464
+							state = 465
+							state = 468
+							state = 276
+							state = 862
+							state = 863
+							state = 466
+							state = 861
+							state = 860
+							state = 682
+							state = 866
+							state = 467
+							state = 867
+							state = 683
+							state = 472
+							state = 865
+							state = 469
+							state = 470
+							state = 473
+							state = 740
+							state = 471
+							state = 864
+							state = 739
+							state = 463
+							state = 332
+							state = 331
+						}
+					}
+					transfer_state_to = CAN
+					add_core_of = CAN
+				}
+				set_autonomy = { target = CAN autonomy_state = autonomy_integrated_puppet }
+				CAN = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}					
+					set_cosmetic_tag = CAN_military_protectorate
+				}				
+			}
+		}
+	}
+}
+
+POL_protectorates_usa = {
+    POL_protektorat_providence = {
+
+		icon = generic_army_support
+
+		available = {
+			owns_state = 360
+			owns_state = 359
+			owns_state = 358
+			owns_state = 357
+			owns_state = 1176
+			owns_state = 1177
+			owns_state = 1178
+			owns_state = 1179
+			owns_state = 1180
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 360
+							state = 359
+							state = 358
+							state = 357
+							state = 1176
+							state = 1177
+							state = 1178
+							state = 1179
+							state = 1180
+						}
+					}
+					transfer_state_to = PRO
+					add_core_of = PRO
+				}
+				set_autonomy = { target = PRO autonomy_state = autonomy_integrated_puppet }
+				PRO = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_waclaw_stachiewicz
+						picture = GFX_portrait_POL_waclaw_stachiewicz
+						ideology = despotism
+					}
+				}
+				set_province_name = { id = 3878 name = "Prowidencja"}	
+				358 = { set_state_name = "Gubernatorstwo Prowidencji" }					
+			}
+		}
+	}
+
+	POL_protektorat_usa = {
+
+		icon = eng_puppet_usa
+
+		available = {
+			owns_state = 261
+			owns_state = 361
+			owns_state = 362
+			owns_state = 363
+			owns_state = 368
+			owns_state = 369
+			owns_state = 393
+			owns_state = 396
+			owns_state = 816
+			owns_state = 1181
+			owns_state = 1182
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 261
+							state = 361
+							state = 362
+							state = 363
+							state = 368
+							state = 369
+							state = 393
+							state = 396
+							state = 816
+							state = 1181
+							state = 1182
+						}
+					}
+					transfer_state_to = USP
+					add_core_of = USP
+				}
+				set_autonomy = { target = USP autonomy_state = autonomy_integrated_puppet }
+				USP = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_george_marshall
+						picture = GFX_portrait_POL_george_marshall
+						ideology = despotism
+					}
+				}
+				set_province_name = { id = 3957 name = "Kościuszków"}	
+				361 = { set_state_name = "Kościuszków" }				
+			}
+		}
+	}
+
+	POL_protektorat_chicago = {
+
+		icon = generic_army_support
+
+		available = {
+			owns_state = 373
+			owns_state = 381
+			owns_state = 384
+			owns_state = 388
+			owns_state = 389
+			owns_state = 390
+			owns_state = 391
+			owns_state = 392
+			owns_state = 394
+			owns_state = 395
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 373
+							state = 381
+							state = 384
+							state = 388
+							state = 389
+							state = 390
+							state = 391
+							state = 392
+							state = 394
+							state = 395
+						}
+					}
+					transfer_state_to = ILI
+					add_core_of = ILI
+				}
+				set_autonomy = { target = ILI autonomy_state = autonomy_integrated_puppet }
+				ILI = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_eustachy_sapieha
+						picture = GFX_portrait_POL_eustachy_sapieha
+						ideology = despotism
+					}
+				}
+				set_province_name = { id = 9450 name = "Nowa Warszawa"}	
+				395 = { set_state_name = "Nowa Warszawa" }				
+			}
+		}
+	}
+
+	POL_protektorat_texas = {
+
+		icon = generic_army_support
+
+		available = {
+			owns_state = 374
+			owns_state = 375
+			owns_state = 376
+			owns_state = 382
+			owns_state = 383
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 374
+							state = 375
+							state = 376
+							state = 382
+							state = 383
+						}
+					}
+					transfer_state_to = TEX
+					add_core_of = TEX
+				}
+				set_autonomy = { target = TEX autonomy_state = autonomy_integrated_puppet }			
+				TEX = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_dwight_eisenhower
+						picture = GFX_portrait_POL_dwight_eisenhower
+						ideology = despotism
+					}
+				}					
+			}		
+		}
+	}
+
+	POL_protektorat_luizajna = {
+
+		icon = generic_army_support
+
+		available = {
+			owns_state = 364
+			owns_state = 365
+			owns_state = 366
+			owns_state = 367
+			owns_state = 370
+			owns_state = 371
+			owns_state = 372
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 364
+							state = 365
+							state = 366
+							state = 367
+							state = 370
+							state = 371
+							state = 372
+						}
+					}
+					transfer_state_to = LOU
+					add_core_of = LOU
+				}
+				set_autonomy = { target = LOU autonomy_state = autonomy_integrated_puppet }									
+				LOU = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_arthur_blaskowicz
+						picture = GFX_portrait_POL_arthur_blaskowicz
+						ideology = despotism
+					}
+				}
+				set_province_name = { id = 7552 name = "Pułasków"}	
+				371 = { set_state_name = "Pułaskow" }				
+			}
+		}
+	}
+
+	POL_protektorat_california = {
+
+		icon = generic_army_support
+
+		available = {
+			owns_state = 377
+			owns_state = 378
+			owns_state = 379
+			owns_state = 380
+			owns_state = 385
+			owns_state = 386
+			owns_state = 387
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 377
+							state = 378
+							state = 379
+							state = 380
+							state = 385
+							state = 386
+							state = 387
+						}
+					}
+					transfer_state_to = CAL
+					add_core_of = CAL
+				}
+				set_autonomy = { target = CAL autonomy_state = autonomy_integrated_puppet }								
+				CAL = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_harry_truman
+						picture = GFX_portrait_POL_harry_truman
+						ideology = despotism
+					}
+				}				
+			}
+		}
+	}
+}
+
+POL_protectorates_middle_east_and_asia = {
+	POL_middle_east_protectorate = {
+		icon = generic_army_support
+
+		available = {
+			owns_state = 854
+			owns_state = 855
+			owns_state = 679
+			owns_state = 857
+			owns_state = 859
+			owns_state = 292
+			owns_state = 856
+			owns_state = 858
+			owns_state = 678
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 854
+							state = 855
+							state = 679
+							state = 857
+							state = 859
+							state = 292
+							state = 856
+							state = 858
+							state = 678
+							state = 293
+							state = 659
+							state = 294
+							state = 658
+							state = 765
+							state = 656
+							state = 675
+							state = 291
+							state = 676
+							state = 680
+							state = 677
+							state = 554
+							state = 553
+							state = 1010
+							state = 1011
+							state = 1013
+							state = 1014
+							state = 1015
+							state = 1016
+							state = 992
+						}
+					}
+					transfer_state_to = SAU
+					add_core_of = SAU
+				}
+				set_autonomy = { target = SAU autonomy_state = autonomy_integrated_puppet }
+				SAU = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_jozef_kustron
+						picture = GFX_portrait_POL_jozef_kustron
+						ideology = despotism
+					}
+					set_cosmetic_tag = SAU_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_holy_land_protectorate = {
+		icon = generic_army_support
+
+		available = {
+			owns_state = 453
+			owns_state = 454
+			owns_state = 455
+			owns_state = 1174
+			owns_state = 1175
+			if = {
+				limit = { ISR = { exists = yes } }
+				ISR = { exists = no }
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 453
+							state = 454
+							state = 455
+							state = 1174
+							state = 1175
+						}
+					}
+					add_core_of = ISR
+					transfer_state_to = ISR
+				}
+
+				453 = { set_state_name = POL_STATE_453 }		
+				set_province_name = { id = 10099 name = POL_VICTORY_POINTS_10099 }	
+				set_province_name = { id = 4161 name = POL_VICTORY_POINTS_4161 }	
+				454 = { set_state_name = POL_STATE_454 }	
+				set_province_name = { id = 4206 name = POL_VICTORY_POINTS_4206 }	
+				set_province_name = { id = 1065 name = POL_VICTORY_POINTS_1065 }	
+				1175 = { set_state_name = POL_STATE_1175 }		
+				set_province_name = { id = 1121 name = POL_VICTORY_POINTS_1086 }	
+				455 = { set_state_name = POL_STATE_455 }
+				1174 = { set_state_name = POL_STATE_1174 }
+
+				set_autonomy = { target = ISR autonomy_state = autonomy_integrated_puppet }
+				ISR = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = ISR_military_administrative_council
+						picture = GFX_portrait_ISR_military_administrative_council
+						ideology = despotism
+					}					
+					set_cosmetic_tag = ISR_military_protectorate
+				}		
+			}
+		}
+	}	
+
+	POL_persia_protectorate = {
+		icon = generic_army_support
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_persia_protectorate_tt
+				#Iran
+				owns_state = 419
+				owns_state = 1000
+				owns_state = 420
+				owns_state = 1001
+				owns_state = 417
+				owns_state = 421
+				owns_state = 413
+				owns_state = 411
+				owns_state = 266
+				owns_state = 418
+				owns_state = 1004
+				owns_state = 416
+				owns_state = 1003
+				owns_state = 1002
+				owns_state = 412
+				owns_state = 414
+				owns_state = 410
+
+				#Afghanistan
+				owns_state = 415
+				owns_state = 1009
+				owns_state = 1008
+				owns_state = 1006
+				owns_state = 267
+				owns_state = 1007
+				owns_state = 1005
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							#Iran
+							state = 419
+							state = 1000
+							state = 420
+							state = 1001
+							state = 417
+							state = 421
+							state = 413
+							state = 411
+							state = 266
+							state = 418
+							state = 1004
+							state = 416
+							state = 1003
+							state = 444
+							state = 1002
+							state = 412
+							state = 414
+							state = 410
+
+							#Afghanistan
+							state = 415
+							state = 1009
+							state = 1008
+							state = 1006
+							state = 267
+							state = 1007
+							state = 1005
+
+							#Pakistan
+							state = 444
+							state = 445
+							state = 442
+							state = 1170
+							state = 1012
+							state = 988
+							state = 987
+						}
+					}
+					transfer_state_to = PER
+					add_core_of = PER
+				}
+				set_autonomy = { target = PER autonomy_state = autonomy_integrated_puppet }
+				PER = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_zygmunt_bohusz_szysko
+						picture = GFX_portrait_POL_zygmunt_bohusz_szyszko
+						ideology = despotism
+					}
+					set_cosmetic_tag = PER_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_india_protectorate = {
+		icon = generic_army_support
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_india_tt
+				owns_state = 787
+				owns_state = 441
+				owns_state = 440
+				owns_state = 439
+				owns_state = 433
+				owns_state = 443
+				owns_state = 428
+				owns_state = 437
+				owns_state = 438
+				owns_state = 787
+				owns_state = 436
+				owns_state = 429
+				owns_state = 426
+				owns_state = 427
+				owns_state = 425
+				owns_state = 424
+				owns_state = 423
+				owns_state = 435
+				owns_state = 431
+				owns_state = 430
+				owns_state = 432
+				owns_state = 434
+				owns_state = 985
+				owns_state = 1171
+				owns_state = 1172
+				owns_state = 986
+				owns_state = 989
+				owns_state = 991
+				owns_state = 984
+				owns_state = 983
+				owns_state = 982
+				owns_state = 990
+			}
+		}
+ 
+		visible = {
+			NOT = { has_completed_focus = POL_bonaparte_na_tronie }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 787
+							state = 985
+							state = 441
+							state = 440
+							state = 439
+							state = 433
+							state = 443
+							state = 428
+							state = 437
+							state = 438
+							state = 787
+							state = 436
+							state = 429
+							state = 426
+							state = 427
+							state = 425
+							state = 424
+							state = 423
+							state = 435
+							state = 431
+							state = 430
+							state = 432
+							state = 434
+							state = 321
+							state = 320
+							state = 323
+							state = 324
+							state = 422
+							state = 985
+							state = 1171
+							state = 1172
+							state = 986
+							state = 989
+							state = 991
+							state = 984
+							state = 983
+							state = 982
+							state = 990
+
+							#Burma
+							state = 998
+							state = 288
+							state = 997
+							state = 996
+							state = 995
+							state = 640
+							state = 1173
+							state = 999
+							state = 993
+						}
+					}
+					transfer_state_to = RAJ
+					add_core_of = RAJ
+				}
+				if = {
+					limit = {
+						PER = { NOT = { is_subject_of = POL } }
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 1170
+								state = 444
+								state = 445
+								state = 442
+								state = 987
+								state = 1012
+								state = 988
+							}
+						}
+						transfer_state_to = RAJ
+						add_core_of = RAJ
+					}
+					else = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 1170
+									state = 444
+									state = 445
+									state = 442
+									state = 987
+									state = 1012
+									state = 988
+								}
+							}
+							transfer_state_to = PER
+							add_core_of = PER
+						}
+					}
+				}
+				if = {
+					limit = {
+						SIA = { NOT = { is_subject_of = POL } }
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 994
+							}
+						}
+						transfer_state_to = RAJ
+						add_core_of = RAJ
+					}
+					else = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 994
+								}
+							}
+							transfer_state_to = SIA
+							add_core_of = SIA
+						}
+					}
+				}
+				set_autonomy = { target = RAJ autonomy_state = autonomy_integrated_puppet }
+				RAJ = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_ludwik_kmicic_skrzynski
+						picture = GFX_portrait_POL_ludwik_kmicic_skrzynski
+						ideology = despotism
+					}
+					set_cosmetic_tag = RAJ_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_siam_protectorate = {
+		icon = generic_army_support
+
+		available = {
+			owns_state = 869
+			owns_state = 868
+			owns_state = 289
+			owns_state = 724
+			owns_state = 1076
+			owns_state = 1077
+			owns_state = 1078
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 869
+							state = 868
+							state = 289
+							state = 724
+							state = 671
+							state = 670
+							state = 286
+							state = 741
+							state = 336
+							state = 1017
+							state = 1021
+							state = 1060
+							state = 1061
+							state = 1062
+							state = 1063
+							state = 1064
+							state = 1065
+							state = 1066
+							state = 1067
+							state = 1068
+							state = 1069
+							state = 1076
+							state = 1077
+							state = 1078			
+						}
+					}
+					transfer_state_to = SIA
+					add_core_of = SIA
+				}
+				set_autonomy = { target = SIA autonomy_state = autonomy_integrated_puppet }
+				SIA = {
+					inherit_technology = POL
+					remove_all_ideas = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_stefan_rowecki
+						picture = GFX_portrait_POL_stefan_rowecki
+						ideology = despotism
+					}
+					set_cosmetic_tag = SIA_military_protectorate
+				}					
+			}
+		}
+	}
+
+	POL_china_protectorate = {
+		icon = generic_army_support
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_china_tt
+				owns_state = 601
+				owns_state = 752
+				owns_state = 751
+				owns_state = 605
+				owns_state = 748
+				owns_state = 603
+				owns_state = 744
+				owns_state = 620
+				owns_state = 750
+				owns_state = 602
+				owns_state = 600
+				owns_state = 607
+				owns_state = 595
+				owns_state = 596
+				owns_state = 613
+				owns_state = 598
+				owns_state = 597
+				owns_state = 743
+				owns_state = 614
+				owns_state = 608
+				owns_state = 749
+				owns_state = 606
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							is_core_of = CHI
+							is_core_of = GXC
+							is_core_of = YUN	
+							is_core_of = MAN
+							is_core_of = MEN
+							is_core_of = SHX
+							is_core_of = PRC
+							is_core_of = XSM
+							is_core_of = SIK
+							is_core_of = TIB
+							state = 609
+							state = 745
+						}
+						NOT = { state = 1169 }
+						NOT = { state = 434 }
+					}
+					transfer_state_to = CMP
+					add_core_of = CMP
+				}
+				set_autonomy = { target = CMP autonomy_state = autonomy_integrated_puppet }
+				CMP = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_juliusz_rommel
+						picture = GFX_portrait_POL_juliusz_rommel
+						ideology = despotism
+					}
+				}					
+			}
+		}
+	}
+
+	POL_japan_protectorate = {
+		icon = generic_army_support
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_japan_tt
+				owns_state = 528
+				owns_state = 530
+				owns_state = 529
+				owns_state = 531
+				owns_state = 532
+				owns_state = 535
+				owns_state = 282
+				owns_state = 534
+				owns_state = 533
+				owns_state = 536
+				owns_state = 1018
+				owns_state = 1019
+				owns_state = 1020
+				owns_state = 1164
+				owns_state = 1165
+				owns_state = 1166
+				owns_state = 1167
+				owns_state = 1168
+				owns_state = 1169
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorates_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 528
+							state = 530
+							state = 529
+							state = 531
+							state = 532
+							state = 535
+							state = 282
+							state = 534
+							state = 533
+							state = 536
+							state = 537
+							state = 655
+							state = 555
+							state = 526
+							state = 645
+							state = 1018
+							state = 1019
+							state = 1020							
+							state = 1164
+							state = 1165
+							state = 1166
+							state = 1167
+							state = 1168
+							state = 1169
+						}
+					}
+					transfer_state_to = JAP
+					if = {
+						limit = { NOT = { is_core_of = JAP } }
+						add_core_of = JAP
+					}
+				}
+				set_autonomy = { target = JAP autonomy_state = autonomy_integrated_puppet }
+				JAP = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_marian_kukiel
+						picture = GFX_portrait_POL_marian_kukiel_RP
+						ideology = despotism
+					}
+					set_cosmetic_tag = JAP_military_protectorate
+				}
+				if = {	
+					limit = {
+						owns_state = 525
+						owns_state = 527
+						owns_state = 1028
+						owns_state = 1029
+						owns_state = 1030
+						owns_state = 1031
+						owns_state = 1161
+						owns_state = 1162
+						owns_state = 1163
+					}	
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 525
+								state = 527
+								state = 1028
+								state = 1029
+								state = 1030
+								state = 1031
+								state = 1161
+								state = 1162
+								state = 1163
+							}
+						}
+						transfer_state_to = KOR
+						add_core_of = KOR
+					}
+					set_autonomy = { target = KOR autonomy_state = autonomy_integrated_puppet }
+					KOR = {
+						inherit_technology = POL
+						add_ideas = idea_POL_polish_protectorate
+						set_party_name = {
+							ideology = neutrality
+							long_name = POL_krw_party_long
+							name = POL_krw_party
+						}	
+						create_country_leader = {
+							name = POL_waclaw_jan_przezdziecki
+							picture = GFX_portrait_POL_waclaw_przezdziecki
+							ideology = despotism
+						}
+						set_cosmetic_tag = KOR_military_protectorate
+					}
+				}					
+			}
+		}
+	}
+
+	POL_oceania_protectorate = {
+		icon = generic_army_support
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_oceania_new_zeland_tt
+				owns_state = 723
+				owns_state = 284
+				owns_state = 1081
+				owns_state = 1080
+				owns_state = 1079
+			}
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_oceania_australia_tt
+				owns_state = 518
+				owns_state = 285
+				owns_state = 517
+				owns_state = 519
+				owns_state = 871
+				owns_state = 522
+				owns_state = 870
+				owns_state = 520
+				owns_state = 872
+				owns_state = 521
+				owns_state = 873
+				owns_state = 674
+				owns_state = 523
+				owns_state = 737
+				owns_state = 979
+				owns_state = 1075
+				owns_state = 1074
+				owns_state = 1070
+				owns_state = 1073
+			}
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_oceania_duch_east_indies_tt
+				owns_state = 669
+				owns_state = 738
+				owns_state = 668
+				owns_state = 667
+				owns_state = 673
+				owns_state = 335
+				owns_state = 334
+				owns_state = 672
+				owns_state = 1022
+				owns_state = 1057
+				owns_state = 1054
+				owns_state = 1053
+				owns_state = 1052
+				owns_state = 1051
+				owns_state = 1058
+				owns_state = 1047
+				owns_state = 1048
+				owns_state = 1049
+				owns_state = 1050
+				owns_state = 1056
+				owns_state = 1055
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 723
+							state = 284
+							state = 518
+							state = 285
+							state = 517
+							state = 519
+							state = 871
+							state = 522
+							state = 870
+							state = 520
+							state = 872
+							state = 521
+							state = 873
+							state = 674
+							state = 523
+							state = 737
+							state = 634
+							state = 669
+							state = 738
+							state = 668
+							state = 667
+							state = 673
+							state = 335
+							state = 334
+							state = 672
+							state = 333
+							is_core_of = PHI
+							state = 647
+							state = 684
+							state = 638
+							state = 646
+							state = 648
+							state = 633
+							state = 632
+							state = 631
+							state = 629
+							state = 630
+							state = 727
+							state = 630
+							state = 642
+							state = 641
+							state = 726
+							state = 636
+							state = 635
+							state = 734
+							state = 643
+							state = 725
+							state = 639
+							state = 721
+							state = 711
+							state = 712
+							state = 733
+							state = 979
+							state = 1022
+							state = 1023
+							state = 1024
+							state = 1071
+							state = 1072
+							state = 1057
+							state = 1059
+							state = 1054
+							state = 1053
+							state = 1052
+							state = 1051
+							state = 1058
+							state = 1047
+							state = 1048
+							state = 1049
+							state = 1050
+							state = 1056
+							state = 1055				
+							state = 1075
+							state = 1074
+							state = 1070
+							state = 1073		
+							state = 1081
+							state = 1080
+							state = 1079	
+						}
+					}
+					transfer_state_to = OCE
+					add_core_of = OCE
+				}
+				set_autonomy = { target = OCE autonomy_state = autonomy_integrated_puppet }	
+				OCE = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_jozef_unrug
+						picture = GFX_portrait_POL_jozef_unrug
+						ideology = despotism
+					}
+				}					
+			}
+		}
+	}
+}
+
+POL_protectorates_africa = {
+	POL_north_africa_protectorate = {
+		icon = oppression
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_north_africa_tt
+				OR = {
+					owns_state = 699
+					owns_state = 178
+					owns_state = 462
+					owns_state = 783
+					owns_state = 461
+					owns_state = 290
+					owns_state = 513
+					owns_state = 514
+					owns_state = 459
+					owns_state = 460
+					owns_state = 458
+					owns_state = 665
+					owns_state = 448
+					owns_state = 661
+					owns_state = 273
+					owns_state = 662
+					owns_state = 449
+					owns_state = 663
+					owns_state = 450
+					owns_state = 451
+					owns_state = 552
+					owns_state = 452
+					owns_state = 447
+					owns_state = 907
+					owns_state = 457
+					owns_state = 456
+					owns_state = 697
+				}
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 699
+							state = 178
+							state = 462
+							state = 783
+							state = 461
+							state = 290
+							state = 513
+							state = 514
+							state = 459
+							state = 460
+							state = 458
+							state = 665
+							state = 697
+							state = 446
+						}
+					}
+					transfer_state_to = NTA
+					add_core_of = NTA
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow }
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 273
+								state = 448
+								state = 449
+								state = 450
+								state = 451
+								state = 661
+								state = 662
+								state = 663
+								state = 452
+								state = 552
+								state = 447
+								state = 907
+								state = 456
+								state = 457
+							}
+						}
+						transfer_state_to = NTA
+						add_core_of = NTA
+					}
+				}
+				set_autonomy = { target = NTA autonomy_state = autonomy_integrated_puppet }
+				NTA = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_tadeusz_piskor
+						picture = GFX_portrait_POL_tadeusz_piskor
+						ideology = despotism
+					}
+				}				
+			}
+		}
+	}
+
+	POL_central_africa_protectorate = {
+		icon = oppression
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_central_africa_tt
+				OR = {
+					owns_state = 786
+					owns_state = 782
+					owns_state = 557
+					owns_state = 899
+					owns_state = 272
+					owns_state = 701
+					owns_state = 296
+					owns_state = 780
+					owns_state = 700
+					owns_state = 298
+					owns_state = 779
+					owns_state = 556
+					owns_state = 778
+					owns_state = 898
+					owns_state = 274
+					owns_state = 777
+					owns_state = 776
+					owns_state = 558
+					owns_state = 781
+					owns_state = 902
+					owns_state = 900
+					owns_state = 515
+					owns_state = 773
+					owns_state = 297
+					owns_state = 539
+					owns_state = 772
+					owns_state = 796
+					owns_state = 295
+					owns_state = 888
+					owns_state = 538
+					owns_state = 1111	#Changed
+					owns_state = 1113	#Changed
+					owns_state = 1112	#Changed
+					owns_state = 1102	#Changed
+					owns_state = 775
+					owns_state = 774
+					owns_state = 660
+					owns_state = 718
+					owns_state = 890
+					owns_state = 546
+					owns_state = 769
+					owns_state = 768
+					owns_state = 548
+					owns_state = 904
+					owns_state = 905
+					owns_state = 547
+					owns_state = 903
+					owns_state = 844
+					owns_state = 559
+					owns_state = 709
+					owns_state = 906
+					owns_state = 836
+					owns_state = 296
+					owns_state = 837
+					owns_state = 884
+					owns_state = 838
+					owns_state = 839
+					owns_state = 271
+					owns_state = 908
+					owns_state = 843
+					owns_state = 268
+					owns_state = 550
+					owns_state = 842
+					owns_state = 886
+					owns_state = 883
+					owns_state = 551
+					owns_state = 767
+					owns_state = 901
+					owns_state = 885
+					owns_state = 549
+					owns_state = 887
+					owns_state = 841
+					owns_state = 835
+					owns_state = 269
+					owns_state = 840
+					owns_state = 702
+					owns_state = 703
+					owns_state = 705
+				}
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 786
+							state = 782
+							state = 557
+							state = 899
+							state = 272
+							state = 701
+							state = 296
+							state = 780
+							state = 700
+							state = 298
+							state = 779
+							state = 556
+							state = 778
+							state = 898
+							state = 274
+							state = 777
+							state = 776
+							state = 558
+							state = 781
+							state = 902
+							state = 900
+							state = 515
+							state = 773
+							state = 297
+							state = 539
+							state = 772
+							state = 796
+							state = 295
+							state = 888
+							state = 538
+							state = 1102	#Changed
+							state = 1111	#Changed
+							state = 1113	#Changed
+							state = 1112	#Changed
+							state = 775
+							state = 774
+							state = 660
+							state = 718
+							state = 890
+							state = 546
+							state = 769
+							state = 768
+							state = 548
+							state = 904
+							state = 905
+							state = 547
+							state = 903
+							state = 709
+							state = 906
+							state = 296
+							state = 884
+							state = 886
+							state = 883
+							state = 551
+							state = 767
+							state = 901
+							state = 885
+							state = 549
+							state = 887
+							state = 702
+							state = 703
+							state = 705
+						}
+					}
+					transfer_state_to = CTA
+					add_core_of = CTA
+				}
+				if = {
+					limit = { NOT = { has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow } }
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 550	
+								state = 559
+								state = 844
+								state = 839
+								state = 271
+								state = 837
+								state = 836
+								state = 835
+								state = 840
+								state = 841
+								state = 842
+								state = 843
+								state = 908
+								state = 268
+								state = 269
+								state = 838
+							}
+						}
+						transfer_state_to = CTA
+						add_core_of = CTA
+					}
+				}
+				set_autonomy = { target = CTA autonomy_state = autonomy_integrated_puppet }
+				CTA = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_juliusz_zulauf
+						picture = GFX_portrait_POL_juliusz_zulauf
+						ideology = despotism
+					}
+				}				
+			}
+		}
+	}
+
+	POL_south_africa_protectorate = {
+		icon = oppression
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_south_africa_tt
+				OR = {
+					owns_state = 681
+					owns_state = 719
+					owns_state = 275
+					owns_state = 893
+					owns_state = 544
+					owns_state = 545
+					owns_state = 542
+					owns_state = 541
+					owns_state = 894
+					owns_state = 895
+					owns_state = 892
+					owns_state = 891
+					owns_state = 540
+					owns_state = 889
+					owns_state = 771
+					owns_state = 896
+					owns_state = 770
+					owns_state = 897
+					owns_state = 543
+					owns_state = 706
+					owns_state = 707
+					owns_state = 704
+					owns_state = 981
+				}
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 681
+							state = 719
+							state = 275
+							state = 893
+							state = 544
+							state = 545
+							state = 542
+							state = 541
+							state = 894
+							state = 895
+							state = 892
+							state = 891
+							state = 540
+							state = 889
+							state = 771
+							state = 896
+							state = 770
+							state = 897
+							state = 543
+							state = 706
+							state = 707
+							state = 704
+							state = 708
+							state = 981
+						}
+					}
+					transfer_state_to = SAP
+					add_core_of = SAP
+				}
+				set_autonomy = { target = SAP autonomy_state = autonomy_integrated_puppet }
+				SAP = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_antoni_szylling
+						picture = GFX_portrait_POL_antoni_szylling
+						ideology = despotism
+					}
+				}				
+			}
+		}
+	}
+}	
+
+POL_germanskie_protektoraty = {
+    POL_protektorat_prus = {
+
+		icon = generic_operation
+
+		available = {
+			owns_state = 58
+			owns_state = 59
+			owns_state = 60
+			owns_state = 61
+			owns_state = 62
+			owns_state = 64
+			owns_state = 65
+			owns_state = 909
+			owns_state = 1091
+			owns_state = 1092
+			owns_state = 1097
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 58
+							state = 59
+							state = 60
+							state = 61
+							state = 62
+							state = 64
+							state = 65
+							state = 909
+							state = 1091
+							state = 1092
+							state = 1097
+						}
+					}
+					transfer_state_to = PRA
+					add_core_of = PRA
+				}
+				set_autonomy = { target = PRA autonomy_state = autonomy_integrated_puppet }
+				PRA = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = GER_house_of_hohenzollern
+						name = GER_house_of_hohenzollern
+					}	
+					create_country_leader = {
+						name = GER_wilhelm_iii
+						picture = GFX_portrait_ger_wilhelm_iii
+						ideology = monarchism
+					}
+					set_cosmetic_tag = PRA_kingdom
+				}
+				if = {
+					limit = {
+						POL = {
+							has_completed_focus = POL_rozbior_czechoslowacji
+							owns_state = 69
+							owns_state = 1117
+						}
+					}
+					HUN = {
+						transfer_state = 69
+						transfer_state = 1117
+					}
+				}				
+			}			
+		}
+	}
+
+	POL_protektorat_ren = {
+
+		icon = generic_operation
+
+		available = {
+			owns_state = 42
+			owns_state = 51
+			owns_state = 55
+			owns_state = 56
+			owns_state = 57
+			owns_state = 1086
+			owns_state = 1087
+			owns_state = 1088
+			owns_state = 1089
+			owns_state = 1094
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 42
+							state = 51
+							state = 55
+							state = 56
+							state = 57
+							state = 1086
+							state = 1087
+							state = 1088
+							state = 1089
+							state = 1094
+						}
+					}
+					transfer_state_to = ZWR
+					add_core_of = ZWR
+				}
+				set_autonomy = { target = ZWR autonomy_state = autonomy_integrated_puppet }
+				ZWR = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = GER_house_of_hohenzollern
+						name = GER_house_of_hohenzollern
+					}	
+					create_country_leader = {
+						name = "Victoria Louise I"
+						picture = GFX_POL_wiktoria_luiza_wettyn_i
+						ideology = monarchism
+					}				
+				}					
+			}									
+		}
+	}
+
+	POL_protektorat_bavaria = {
+
+		icon = generic_operation
+
+		available = {
+			owns_state = 50
+			owns_state = 52
+			owns_state = 53
+			owns_state = 54
+			owns_state = 978
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 50
+							state = 52
+							state = 53
+							state = 54
+							state = 978
+						}
+					}
+					transfer_state_to = BIV
+					add_core_of = BIV
+				}
+				if = {
+					limit = {
+						AUS = {
+							NOT = { is_subject_of = POL } 
+						}
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 1090
+							}
+						}
+						transfer_state_to = BIV
+						add_core_of = BIV
+					}
+					else = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 1090
+								}
+							}
+							transfer_state_to = AUS
+							add_core_of = AUS
+						}
+					}
+				}
+				set_autonomy = { target = BIV autonomy_state = autonomy_integrated_puppet }
+				BIV = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = BIV_house_of_wittelsbach
+						name = BIV_house_of_wittelsbach
+					}						
+					create_country_leader = {
+						name = "Rupprecht von Bayern"
+						picture = GFX_portrait_BIV_rupprecht_von_bayern
+						ideology = monarchism
+					}	
+					set_cosmetic_tag = BIV_kingdom
+				}					
+			}			
+		}
+	}
+
+	POL_integrate_western_borderland_1 = {
+		icon = generic_form_nation
+
+		available = {
+			67 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			66 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1095 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			68 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1096 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			63 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			5 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			763 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1093 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1184 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1185 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+			1186 = {
+				is_owned_by = POL
+				compliance > 25
+			}
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		complete_effect = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 67
+						state = 68
+						state = 66
+						state = 1095
+						state = 1096
+						state = 63
+						state = 5
+						state = 763
+						state = 1093
+						state = 1184
+						state = 1185
+						state = 1186
+					}
+				}
+				add_core_of = POL
+			}
+		}
+	}
+}
+
+POL_protektorat_wojny_napoleona = {
+    POL_protektorat_spain = {
+
+		icon = generic_operation
+
+		available = {
+			owns_state = 165
+			owns_state = 794
+			owns_state = 167
+			owns_state = 166
+			owns_state = 172
+			owns_state = 792
+			owns_state = 790
+			owns_state = 171
+			owns_state = 174
+			owns_state = 791
+			owns_state = 788
+			owns_state = 41
+			owns_state = 793
+			owns_state = 168
+			owns_state = 175
+			owns_state = 170
+			owns_state = 169
+			owns_state = 173
+			owns_state = 177
+			owns_state = 176
+			owns_state = 789
+		}
+
+		visible = { has_country_flag = RP_spanish_protectorate_napoleon_flag }
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 165
+							state = 794
+							state = 167
+							state = 166
+							state = 172
+							state = 792
+							state = 790
+							state = 171
+							state = 174
+							state = 791
+							state = 788
+							state = 41
+							state = 793
+							state = 168
+							state = 175
+							state = 170
+							state = 169
+							state = 173
+							state = 177
+							state = 118
+							state = 180
+							state = 177
+							state = 181
+							state = 112
+							state = 795
+							state = 179
+							state = 176
+							state = 789
+						}
+					}	
+					transfer_state_to = SPP
+					add_core_of = SPP
+				}
+				set_autonomy = { target = SPP autonomy_state = autonomy_integrated_puppet }
+				SPP = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = SPA_house_of_bourbon
+						name = SPA_house_of_bourbon
+					}						
+					create_country_leader = {
+						name = "Alfonso XIII"
+						picture = GFX_portrait_SPP_alfonso_xiii
+						ideology = monarchism
+					}
+				}				
+			}
+		}
+	}
+
+	POL_protektorat_indie = {
+
+		icon = generic_operation
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_india_tt
+				owns_state = 787
+				owns_state = 441
+				owns_state = 440
+				owns_state = 439
+				owns_state = 433
+				owns_state = 443
+				owns_state = 428
+				owns_state = 437
+				owns_state = 438
+				owns_state = 787
+				owns_state = 436
+				owns_state = 429
+				owns_state = 426
+				owns_state = 427
+				owns_state = 425
+				owns_state = 424
+				owns_state = 423
+				owns_state = 435
+				owns_state = 431
+				owns_state = 430
+				owns_state = 432
+				owns_state = 434
+				owns_state = 985
+				owns_state = 1171
+				owns_state = 1172
+				owns_state = 986
+				owns_state = 989
+				owns_state = 991
+				owns_state = 984
+				owns_state = 983
+				owns_state = 982
+				owns_state = 990
+			}
+		}
+
+		visible = { has_country_flag = RP_india_protectorate_napoleon_flag }
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 787
+							state = 985
+							state = 441
+							state = 440
+							state = 439
+							state = 433
+							state = 443
+							state = 428
+							state = 437
+							state = 438
+							state = 787
+							state = 436
+							state = 429
+							state = 426
+							state = 427
+							state = 425
+							state = 424
+							state = 423
+							state = 435
+							state = 431
+							state = 430
+							state = 432
+							state = 434
+							state = 321
+							state = 320
+							state = 323
+							state = 324
+							state = 422
+							state = 985
+							state = 1171
+							state = 1172
+							state = 986
+							state = 989
+							state = 991
+							state = 984
+							state = 983
+							state = 982
+							state = 990
+
+							#Burma
+							state = 998
+							state = 288
+							state = 997
+							state = 996
+							state = 995
+							state = 640
+							state = 1173
+							state = 999
+							state = 993
+						}
+					}
+					transfer_state_to = IDN
+					add_core_of = IDN
+				}
+				if = {
+					limit = {
+						PER = { NOT = { is_subject_of = POL } }
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 1170
+								state = 444
+								state = 445
+								state = 442
+								state = 987
+								state = 1012
+								state = 988
+							}
+						}
+						transfer_state_to = IDN
+						add_core_of = IDN
+					}
+					else = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 1170
+									state = 444
+									state = 445
+									state = 442
+									state = 987
+									state = 1012
+									state = 988
+								}
+							}
+							transfer_state_to = PER
+							add_core_of = PER
+						}
+					}
+				}
+				if = {
+					limit = {
+						SIA = { NOT = { is_subject_of = POL } }
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 994
+							}
+						}
+						transfer_state_to = IDN
+						add_core_of = IDN
+					}
+					else = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 994
+								}
+							}
+							transfer_state_to = SIA
+							add_core_of = SIA
+						}
+					}
+				}
+				set_autonomy = { target = IDN autonomy_state = autonomy_integrated_puppet }
+				IDN = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					create_country_leader = {
+						name = "William Birdwood"
+						picture = GFX_portrait_IDN_William_birdwood
+						ideology = despotism
+					}
+				}				
+			}
+		}
+	}
+
+	POL_protektorat_british = {
+		icon = generic_operation
+
+		available = {
+			owns_state = 123
+			owns_state = 338
+			owns_state = 127
+			owns_state = 126
+			owns_state = 125
+			owns_state = 129
+			owns_state = 128
+			owns_state = 122
+			owns_state = 132
+			owns_state = 130
+			owns_state = 931
+			owns_state = 131
+			owns_state = 121
+			owns_state = 133
+			owns_state = 136
+			owns_state = 120
+		}
+
+		visible = { has_country_flag = RP_england_protectorate_napoleon_flag }
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 123
+							state = 338
+							state = 127
+							state = 126
+							state = 125
+							state = 129
+							state = 128
+							state = 122
+							state = 132
+							state = 130
+							state = 931
+							state = 131
+							state = 121
+							state = 133
+							state = 136
+							state = 120
+							state = 119
+							state = 134
+							state = 113
+							state = 135
+							state = 932
+						}
+					}
+					transfer_state_to = ENR
+					add_core_of = ENR
+				}
+				set_autonomy = { target = ENR autonomy_state = autonomy_integrated_puppet }
+				ENR = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_house_of_windsor
+						name = POL_house_of_windsor
+					}					
+					create_country_leader = {
+						name = "Elizabeth II"
+						picture = "gfx/leaders/ENG/Portrait_eng_elizabeth.dds"
+						ideology = monarchism
+					}
+				}					
+			}					
+		}
+	}
+}
+
+POL_protektorat_stany_zjednoczone = {
+    POL_protektorat_providence_2 = {
+
+		icon = generic_army_support
+
+		available = {
+			owns_state = 360
+			owns_state = 359
+			owns_state = 358
+			owns_state = 357
+			owns_state = 1176
+			owns_state = 1177
+			owns_state = 1178
+			owns_state = 1179
+			owns_state = 1180
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 360
+							state = 359
+							state = 358
+							state = 357
+							state = 1176
+							state = 1177
+							state = 1178
+							state = 1179
+							state = 1180
+						}
+					}
+					transfer_state_to = PRO
+					add_core_of = PRO
+				}
+				set_autonomy = { target = PRO autonomy_state = autonomy_integrated_puppet }
+				PRO = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_waclaw_stachiewicz
+						picture = GFX_portrait_POL_waclaw_stachiewicz
+						ideology = despotism
+					}
+				}
+				set_province_name = { id = 3878 name = "Prowidencja"}	
+				358 = { set_state_name = "Gubernatorstwo Prowidencji" }				
+			}
+		}
+	}
+
+	POL_protektorat_usa_2 = {
+
+		icon = eng_puppet_usa
+
+		available = {
+			owns_state = 261
+			owns_state = 361
+			owns_state = 362
+			owns_state = 363
+			owns_state = 368
+			owns_state = 369
+			owns_state = 393
+			owns_state = 396
+			owns_state = 816
+			owns_state = 1181
+			owns_state = 1182
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 261
+							state = 361
+							state = 362
+							state = 363
+							state = 368
+							state = 369
+							state = 393
+							state = 396
+							state = 816
+							state = 1181
+							state = 1182
+						}
+					}
+					transfer_state_to = USP
+					add_core_of = USP
+				}
+				set_autonomy = { target = USP autonomy_state = autonomy_integrated_puppet }
+				USP = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_george_marshall
+						picture = GFX_portrait_POL_george_marshall
+						ideology = despotism
+					}
+				}
+				set_province_name = { id = 3957 name = "Kościuszków"}	
+				361 = { set_state_name = "Kościuszków" }							
+			}
+		}
+	}
+
+	POL_protektorat_chicago_2 = {
+
+		icon = generic_army_support
+
+		available = {
+			owns_state = 373
+			owns_state = 381
+			owns_state = 384
+			owns_state = 388
+			owns_state = 389
+			owns_state = 390
+			owns_state = 391
+			owns_state = 392
+			owns_state = 394
+			owns_state = 395
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 373
+							state = 381
+							state = 384
+							state = 388
+							state = 389
+							state = 390
+							state = 391
+							state = 392
+							state = 394
+							state = 395
+						}
+					}
+					transfer_state_to = ILI
+					add_core_of = ILI
+				}
+				set_autonomy = { target = ILI autonomy_state = autonomy_integrated_puppet }
+				ILI = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_eustachy_sapieha
+						picture = GFX_portrait_POL_eustachy_sapieha
+						ideology = despotism
+					}
+				}
+				set_province_name = { id = 9450 name = "Nowa Warszawa"}	
+				395 = { set_state_name = "Nowa Warszawa" }				
+			}
+		}
+	}
+
+	POL_protektorat_texas_2 = {
+
+		icon = generic_army_support
+
+		available = {
+			owns_state = 374
+			owns_state = 375
+			owns_state = 376
+			owns_state = 382
+			owns_state = 383
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 374
+							state = 375
+							state = 376
+							state = 382
+							state = 383
+						}
+					}
+					transfer_state_to = TEX
+					add_core_of = TEX
+				}
+				set_autonomy = { target = TEX autonomy_state = autonomy_integrated_puppet }			
+				TEX = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_dwight_eisenhower
+						picture = GFX_portrait_POL_dwight_eisenhower
+						ideology = despotism
+					}
+				}				
+			}					
+		}
+	}
+
+	POL_protektorat_luizajna_2 = {
+
+		icon = generic_army_support
+
+		available = {
+			owns_state = 364
+			owns_state = 365
+			owns_state = 366
+			owns_state = 367
+			owns_state = 370
+			owns_state = 371
+			owns_state = 372
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 364
+							state = 365
+							state = 366
+							state = 367
+							state = 370
+							state = 371
+							state = 372
+						}
+					}
+					transfer_state_to = LOU
+					add_core_of = LOU
+				}
+				set_autonomy = { target = LOU autonomy_state = autonomy_integrated_puppet }								
+				LOU = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_arthur_blaskowicz
+						picture = GFX_portrait_POL_arthur_blaskowicz
+						ideology = despotism
+					}
+				}
+				set_province_name = { id = 7552 name = "Pułasków"}	
+				371 = { set_state_name = "Pułaskow" }				
+			}
+		}
+	}
+
+	POL_protektorat_california_2 = {
+
+		icon = generic_army_support
+
+		available = {
+			owns_state = 377
+			owns_state = 378
+			owns_state = 379
+			owns_state = 380
+			owns_state = 385
+			owns_state = 386
+			owns_state = 387
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 377
+							state = 378
+							state = 379
+							state = 380
+							state = 385
+							state = 386
+							state = 387
+						}
+					}
+					transfer_state_to = CAL
+					add_core_of = CAL
+				}
+				set_autonomy = { target = CAL autonomy_state = autonomy_integrated_puppet }								
+				CAL = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}
+					create_country_leader = {
+						name = POL_harry_truman
+						picture = GFX_portrait_POL_harry_truman
+						ideology = despotism
+					}
+				}				
+			}
+		}
+	}
+}
+
+POL_uk_under_windsor = {
+	POL_British_under_British = {
+		icon = generic_operation
+
+		available = {
+			owns_state = 123
+			owns_state = 338
+			owns_state = 127
+			owns_state = 126
+			owns_state = 125
+			owns_state = 129
+			owns_state = 128
+			owns_state = 122
+			owns_state = 132
+			owns_state = 130
+			owns_state = 931
+			owns_state = 131
+			owns_state = 121
+			owns_state = 133
+			owns_state = 136
+			owns_state = 120
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 123
+							state = 338
+							state = 127
+							state = 126
+							state = 125
+							state = 129
+							state = 128
+							state = 122
+							state = 132
+							state = 130
+							state = 931
+							state = 131
+							state = 121
+							state = 133
+							state = 136
+							state = 120
+							state = 119
+							state = 134
+							state = 113
+							state = 135
+							state = 932
+						}
+					}
+					transfer_state_to = ENR
+					add_core_of = ENR
+				}
+				set_autonomy = { target = ENR autonomy_state = autonomy_integrated_puppet }
+				ENR = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_house_of_windsor
+						name = POL_house_of_windsor
+					}
+					create_country_leader = {
+						name = "George VI"
+						picture = GFX_portrait_George_VI
+						ideology = despotism
+					}
+				}					
+			}					
+		}
+	}
+
+	POL_Canada_under_British = {
+
+		icon = generic_operation
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_protectorate_canada_tt
+				owns_state = 464
+				owns_state = 465
+				owns_state = 468
+				owns_state = 276
+				owns_state = 862
+				owns_state = 863
+				owns_state = 466
+				owns_state = 861
+				owns_state = 860
+				owns_state = 682
+				owns_state = 866
+				owns_state = 467
+				owns_state = 867
+				owns_state = 683
+				owns_state = 472
+				owns_state = 865
+				owns_state = 469
+				owns_state = 470
+				owns_state = 473
+				owns_state = 740
+				owns_state = 471
+				owns_state = 864
+				owns_state = 739
+			}
+		}
+
+		visible = {
+			NOT = { has_completed_focus = POL_dynastia_mazowiecka }
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 464
+							state = 465
+							state = 468
+							state = 276
+							state = 862
+							state = 863
+							state = 466
+							state = 861
+							state = 860
+							state = 682
+							state = 866
+							state = 467
+							state = 867
+							state = 683
+							state = 472
+							state = 865
+							state = 469
+							state = 470
+							state = 473
+							state = 740
+							state = 471
+							state = 864
+							state = 739
+							state = 463
+							state = 332
+							state = 331
+						}
+					}
+					transfer_state_to = CAN
+					add_core_of = CAN
+				}
+				set_autonomy = { target = CAN autonomy_state = autonomy_integrated_puppet }
+				CAN = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_house_of_windsor
+						name = POL_house_of_windsor
+					}
+					create_country_leader = {
+						name = "Edward VIII"
+						picture = GFX_portrait_Edward_VIII
+						ideology = despotism
+					}
+					set_cosmetic_tag = CAN_POL				
+				}				
+			}
+		}
+	}
+}
+
+POL_ita_under_pol = {
+	POL_ita_under_pol1 = {
+
+		icon = generic_operation
+
+		available = {
+			has_completed_focus = POL_zmiana_wladzy_we_wloszech
+			owns_state = 115
+			owns_state = 156
+			owns_state = 117
+			owns_state = 849
+			owns_state = 157
+			owns_state = 2
+			owns_state = 162
+			owns_state = 161
+			owns_state = 158
+			owns_state = 159
+			owns_state = 160
+			owns_state = 736
+			owns_state = 852
+			owns_state = 850
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorates_tt	
+			hidden_effect = {
+				set_autonomy = { target = TTS autonomy_state = autonomy_integrated_puppet }
+				set_autonomy = { target = PAP autonomy_state = autonomy_integrated_puppet }
+				set_autonomy = { target = LBV autonomy_state = autonomy_integrated_puppet }					
+				TTS = {
+					transfer_state = 115
+					transfer_state = 156
+					transfer_state = 117
+					transfer_state = 849
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}					
+					create_country_leader = {
+						name = POL_bronislaw_prugar_ketling
+						picture = GFX_portrait_POL_bronislaw_prugar_ketling
+						ideology = despotism
+					}
+					set_cosmetic_tag = TTS_polishprotectorate
+				}
+				PAP = {
+					transfer_state = 157
+					transfer_state = 2
+					transfer_state = 162
+					add_state_core = 162
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					create_country_leader = {
+						name = PAP_pius_xii
+						picture = GFX_portrait_POL_pius_XII
+						ideology = despotism
+					}
+					set_cosmetic_tag = PAP_polishprotectorate
+				}
+				LBV = {
+					transfer_state = 158
+					transfer_state = 159
+					transfer_state = 160
+					transfer_state = 736
+					transfer_state = 852
+					transfer_state = 850
+					add_state_core = 158
+					transfer_state = 161
+					add_state_core = 161
+					transfer_state = 1114
+					add_state_core = 1114
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}	
+					create_country_leader = {
+						name = POL_leonard_skierski
+						picture = GFX_portrait_POL_leonard_skierski
+						ideology = despotism
+					}
+					set_cosmetic_tag = LBV_polishprotectorate
+				}		
+			}
+		}
+	}
+
+	POL_ita_under_pol12 = {
+
+		icon = generic_operation
+
+		available = {
+			has_completed_focus = POL_protekcja_kolonii_wloskich
+			owns_state = 273
+			owns_state = 448
+			owns_state = 449
+			owns_state = 450
+			owns_state = 451
+			owns_state = 550
+			owns_state = 559
+			owns_state = 661
+			owns_state = 662
+			owns_state = 663
+			owns_state = 844
+			owns_state = 838
+			owns_state = 839
+			owns_state = 271
+			owns_state = 837
+			owns_state = 836
+			owns_state = 835
+			owns_state = 840
+			owns_state = 841
+			owns_state = 842
+			owns_state = 843
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorates_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 273
+							state = 448
+							state = 449
+							state = 450
+							state = 451
+							state = 661
+							state = 662
+							state = 663
+						}
+					}
+					transfer_state_to = LBA
+					add_core_of = LBA
+				}
+				if = {
+					limit = {
+						OR = {
+							owns_state = 452
+							owns_state = 552
+							owns_state = 447
+							owns_state = 907
+							owns_state = 456
+							owns_state = 457
+						}
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 452
+								state = 552
+								state = 447
+								state = 907
+								state = 456
+								state = 457
+							}
+						}
+						transfer_state_to = LBA
+						add_core_of = LBA
+					}
+				}
+				set_autonomy = { target = LBA autonomy_state = autonomy_integrated_puppet }
+				LBA = {
+					inherit_technology = POL
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_krw_party_long
+						name = POL_krw_party
+					}					
+					create_country_leader = {
+						name = POL_wladyslaw_anders
+						picture = GFX_portrait_POL_wladyslaw_anders
+						ideology = despotism
+					}
+					set_cosmetic_tag = LBA_polishprotectorate
+				}
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 838
+							state = 839
+							state = 271
+							state = 837
+							state = 836
+							state = 835
+							state = 840
+							state = 841
+							state = 842
+							state = 843
+							state = 908
+							state = 268
+							state = 559
+							state = 844
+							state = 550
+							state = 268
+							state = 269
+						}
+					}
+					transfer_state_to = ETH
+					add_core_of = ETH
+				}
+				set_autonomy = { target = ETH autonomy_state = autonomy_integrated_puppet }
+				ETH = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = ETH_house_of_solomon
+						name = ETH_house_of_solomon
+					}						
+					if = {
+						limit = {
+							has_character = ETH_haile_selassie
+							ETH_haile_selassie = { is_country_leader = no }
+						}
+						ETH_haile_selassie = { promote_character = yes }
+					}
+					else_if = {
+						limit = { NOT = { has_character = ETH_haile_selassie } }
+						create_country_leader = {
+							name = ETH_haile_selassie
+							picture = GFX_portrait_ETH_haile_selassie
+							ideology = despotism
+						}
+					}		
+					set_cosmetic_tag = ETH_polishprotectorate
+				}				
+			}
+		}
+	}
+}
+
+POL_romanow_under_pol = {
+	POL_cze_under_pol = {
+
+		icon = generic_operation
+
+		available = {
+			owns_state = 9
+			owns_state = 69
+			owns_state = 75
+			owns_state = 74
+			owns_state = 972
+			owns_state = 1116
+			owns_state = 1117
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 9
+							state = 69
+							state = 75
+							state = 74
+							state = 972
+							state = 1116
+							state = 1117
+						}
+					}
+					transfer_state_to = CZE
+					add_core_of = CZE
+				}
+				set_autonomy = { target = CZE autonomy_state = autonomy_integrated_puppet }
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 70
+							state = 71
+							state = 72
+						}
+					}
+					add_core_of = POL
+				}
+				CZE = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_power_balance = { id = CZE_bop_army_readiness }
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes		
+					add_ideas = idea_POL_polish_protectorate		
+					set_party_name = {
+						ideology = neutrality
+						long_name = POL_house_of_romanov
+						name = POL_house_of_romanov
+					}					
+					create_country_leader = {
+						name = POL_stanislaw_i_romanow
+						picture = GFX_portrait_POL_stanislaw_romanow
+						ideology = monarchism
+					}				
+					set_cosmetic_tag = CZE_duchy_of_bohemia
+				}
+				if = {
+					limit = {
+						HUN = {
+							exists = yes
+							is_in_faction_with = POL
+						}
+					}
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 73
+								state = 664
+							}
+						}
+						transfer_state_to = HUN
+						add_core_of = HUN
+					}
+					else = {
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 73
+									state = 664
+								}
+							}
+							add_core_of = POL
+						}
+					}
+				}				
+			}
+		}
+	}
+}
+
+POL_protectorate_portugal_RP = {
+	POL_protectorate_portugal = {
+		
+		icon = eng_ally_imperialist_coup
+
+		available = {
+			owns_state = 179
+			owns_state = 795
+			owns_state = 112
+			owns_state = 181
+			owns_state = 180
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 179
+							state = 795
+							state = 112
+							state = 181
+							state = 180
+						}
+					}
+					transfer_state_to = POR
+					add_core_of = POR
+				}
+				set_autonomy = { target = POR autonomy_state = autonomy_integrated_puppet }
+				POR = {
+					inherit_technology = POL
+					load_focus_tree = generic_focus
+					remove_all_ideas = yes
+					remove_all_dynamic_modifiers = yes
+					add_ideas = idea_POL_polish_protectorate
+					set_party_name = {
+						ideology = neutrality
+						long_name = POR_house_of_braganza
+						name = POR_house_of_braganza
+					}						
+					create_country_leader = {
+						name = "Dom Duarte Nuno"
+						picture = "gfx/leaders/POR/Portrait_Por_Duarte_Nuno.dds"
+						ideology = monarchism
+					}
+					set_cosmetic_tag = POR_military_protectorate
+				}				
+			}
+		}
+	}
+}
+
+RP_POL_neu_africa_category = {
+	POL_neu_africa_protectorates = {
+		icon = oppression
+
+		available = {
+			any_state_in = {
+				continent = africa
+				OR = {
+					is_owned_by = POL
+					is_owned_by = GER
+				}
+			}
+		}
+ 
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = POL_create_protectorate_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							is_owned_by = POL
+							is_owned_by = GER
+						}
+						OR = {
+							state = 719
+							state = 275
+							state = 544
+							state = 542
+							state = 545
+							state = 896
+							state = 981
+							state = 889
+							state = 771
+							state = 770
+							state = 897
+							state = 546
+							state = 890
+							state = 768
+							state = 548
+							state = 718
+							state = 904
+							state = 547
+							state = 905
+							state = 903
+							state = 844
+							state = 559
+							state = 269
+							state = 835
+							state = 836
+							state = 837
+							state = 838
+							state = 271
+							state = 268
+							state = 908
+							state = 550
+							state = 843
+							state = 841
+							state = 840
+							state = 839
+							state = 884
+							state = 885
+							state = 549
+							state = 886
+							state = 883
+							state = 551
+							state = 767
+							state = 457
+							state = 456
+							state = 552
+							state = 907
+							state = 447
+							state = 452
+							state = 543
+							state = 708
+							state = 706
+							state = 707
+							state = 709
+							state = 906
+							state = 769
+							state = 842
+						}
+					}
+					transfer_state_to = CTA
+					add_core_of = CTA
+				}
+				every_state = {
+					limit = {
+						OR = {
+							is_owned_by = POL
+							is_owned_by = GER
+						}
+						OR = {
+							state = 681
+							state = 893
+							state = 541
+							state = 894
+							state = 895
+							state = 891
+							state = 892
+							state = 540
+							state = 888
+							state = 295
+							state = 538
+							state = 772
+							state = 539
+							state = 1112
+							state = 1113
+							state = 773
+							state = 1111
+							state = 660
+							state = 887
+							state = 774
+							state = 901
+							state = 902
+							state = 558
+							state = 776
+							state = 781
+							state = 778
+							state = 777
+							state = 274
+							state = 779
+							state = 298
+							state = 700
+							state = 780
+							state = 296
+							state = 272
+							state = 701
+							state = 899
+							state = 898
+							state = 775
+							state = 273
+							state = 515
+							state = 514
+							state = 782
+							state = 786
+							state = 557
+							state = 699
+							state = 178
+							state = 462
+							state = 783
+							state = 461
+							state = 290
+							state = 513
+							state = 459
+							state = 460
+							state = 458
+							state = 665
+							state = 448
+							state = 661
+							state = 449
+							state = 662
+							state = 705
+							state = 704
+							state = 703
+							state = 663
+							state = 450
+							state = 451
+							state = 702
+							state = 796
+							state = 297
+							state = 1102
+							state = 900
+							state = 556
+						}
+					}
+					transfer_state_to = RKA
+					add_core_of = RKA
+				}				
+				if = {
+					limit = {
+						any_state = {
+							is_owned_by = CTA
+						}
+					}
+					set_autonomy = { target = CTA autonomy_state = autonomy_integrated_puppet }
+					CTA = {
+						inherit_technology = POL
+						add_ideas = idea_POL_polish_protectorate
+						set_party_name = {
+							ideology = neutrality
+							long_name = POL_krw_party_long
+							name = POL_krw_party
+						}	
+						create_country_leader = {
+							name = POL_juliusz_zulauf
+							picture = GFX_portrait_POL_juliusz_zulauf
+							ideology = despotism
+						}
+					}							
+				}
+				if = {
+					limit = {
+						any_state = {
+							is_owned_by = RKA
+						}
+					}	
+					GER = { set_autonomy = { target = RKA autonomy_state = autonomy_integrated_puppet } }
+					RKA = {
+						inherit_technology = GER
+						set_cosmetic_tag = RKA_mittelafrika
+						add_country_leader_role = {
+							character = RKA_heinrich_schnee
+							promote_leader = yes
+							country_leader = {
+								ideology = despotism
+								expire = "1965.1.1.1"
+								traits = { GER_reichskommissar_trait }
+							}
+						}						
+					}						
+				}						
+			}
+		}
+	}	
+}

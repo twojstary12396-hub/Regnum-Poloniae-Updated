@@ -1,0 +1,8454 @@
+POL_disable_sfastika_category = {
+	POL_disable_sfastika_decision = {
+
+		icon = GFX_decision_ger_reichskommissariats
+
+		days_mission_timeout = 30
+		fire_only_once = yes
+		selectable_mission = yes
+		is_good = yes
+
+		activation = {
+			always = no
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				GER = {
+					set_cosmetic_tag = GER_remove_sfastikas_flag
+				}
+				set_global_flag = sfastika_removed_flag
+			}
+		}
+	}
+}
+
+POL_prepare_coup_in_bulgaria_RP = {
+	POL_propagandise_monarchist_sentiment = {
+
+		icon = eng_propaganda_campaigns
+
+		targets = {
+			BUL
+		}
+		
+		fire_only_once = no
+		days_remove = 20
+
+		cost = 50
+
+		remove_effect = {
+			FROM = {
+				add_to_variable = {
+					var = monarchist_support
+					value = 10
+				}
+				clamp_variable = {
+					var = monarchist_support
+					min = 0
+					max = 100
+				}
+				custom_effect_tooltip = add_10_monarchy_tt
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+
+	}
+
+	POL_double_propagandise_monarchist_sentiment = {
+
+		icon = decision_generic_nationalism
+
+		available = {
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = has_monarchy_support_25_tt
+					check_variable = {
+						monarchist_support > 24
+					}
+				}
+			}
+		}
+		targets = {
+			BUL
+		}
+		
+		fire_only_once = no
+		days_remove = 25
+
+		cost = 100
+
+		remove_effect = {
+			FROM = {
+				add_to_variable = {
+					var = monarchist_support
+					value = 15
+				}
+				clamp_variable = {
+					var = monarchist_support
+					min = 0
+					max = 100
+				}
+				custom_effect_tooltip = add_15_monarchy_tt
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+
+	}
+
+	POL_sway_lithuanian_generals = {
+
+		icon = generic_army_support
+
+		available = {
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = has_monarchy_support_25_tt
+					check_variable = {
+						monarchist_support > 24
+					}
+				}
+			}
+		}
+
+		targets = {
+			BUL
+		}
+		
+		fire_only_once = no
+		days_remove = 25
+
+		custom_cost_trigger = {
+			command_power > 24
+			has_political_power > 24
+		}
+		custom_cost_text = decision_cost_CP_25_pp_25
+		
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+				add_political_power = -25
+			}
+		}
+
+		remove_effect = {
+			FROM = {
+				add_to_variable = {
+					var = monarchist_support
+					value = 10
+				}
+				clamp_variable = {
+					var = monarchist_support
+					min = 0
+					max = 100
+				}
+			}
+
+			custom_effect_tooltip = add_10_monarchy_tt
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+
+	}
+
+	POL_invest_in_lithuania = {
+
+		icon = generic_construction
+
+		available = {
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = has_monarchy_support_25_tt
+					check_variable = {
+						monarchist_support > 24
+					}
+				}
+			}
+		}
+		targets = {
+			BUL
+		}
+
+		cancel_effect = {
+			FROM = { remove_ideas = POL_investments_monarchist }
+		}
+				
+		fire_only_once = no
+		days_remove = 30
+
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		custom_cost_text = decision_cost_civ_factory_3
+		
+		modifier = {
+			civilian_factory_use = 3
+		}
+		
+		complete_effect = {
+			FROM = { add_ideas = POL_investments_monarchist }
+		}
+
+		remove_effect = {
+			FROM = {
+				add_to_variable = {
+					var = monarchist_support
+					value = 10
+				}
+				clamp_variable = {
+					var = monarchist_support
+					min = 0
+					max = 100
+				}
+			}
+			custom_effect_tooltip = add_10_monarchy_tt
+			FROM = { remove_ideas = POL_investments_monarchist }
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+
+	}
+
+	POL_arm_monarchist_militants = {
+
+		icon = generic_prepare_civil_war
+
+		available = {
+			has_completed_focus = POL_zakup_bronii_dla_powstancow
+		}
+		targets = {
+			BUL
+		}
+		
+		fire_only_once = no
+		days_remove = 30
+
+		custom_cost_trigger = {
+			has_equipment = { infantry_equipment > 999 }
+		}
+		custom_cost_text = decision_cost_ie_1000
+		
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+		}
+
+		remove_effect = {
+			FROM = {
+				add_to_variable = {
+					var = monarchist_support
+					value = 15
+				}
+				clamp_variable = {
+					var = monarchist_support
+					min = 0
+					max = 100
+				}
+			}
+			custom_effect_tooltip = add_15_monarchy_tt
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+
+	}
+}
+
+POL_integrate_conquered_teritories_RP = {
+	POL_integrate_romanian_teritories = {
+		icon = generic_form_nation
+
+		available = {
+			hidden_trigger = {
+				
+			}
+			ROM = {
+				all_core_state = {
+					is_owned_by = POL
+					OR = {
+						compliance > 49
+						is_core_of = POL
+					}
+				}
+			}
+		}
+
+		cost = 100
+
+		fire_only_once = yes
+
+		complete_effect = {
+			ROM = {
+				every_core_state = {
+					add_core_of = POL
+				}
+			}
+		}
+	}
+
+	POL_integrate_yugoslavian_teritories = {
+		icon = generic_form_nation
+
+		available = {
+			1124 = {
+				is_owned_by = POL
+				compliance > 24
+			}
+
+			45 = {
+				is_owned_by = POL
+				compliance > 24
+			}
+
+			764 = {
+				is_owned_by = POL
+				compliance > 24
+			}
+		}
+
+		cost = 20
+
+		fire_only_once = yes
+
+		complete_effect = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 1124
+						state = 45
+						state = 764
+					}
+				}
+				add_core_of = POL
+			}
+		}
+	}
+
+	POL_integrate_hungarian_teritories = {
+		icon = generic_form_nation
+
+		available = {
+			154 = {
+				is_owned_by = POL
+				compliance > 49
+			}
+
+			43 = {
+				is_owned_by = POL
+				compliance > 49
+			}
+
+			973 = {
+				is_owned_by = POL
+				compliance > 49
+			}
+
+			155 = {
+				is_owned_by = POL
+				compliance > 49
+			}
+
+			974 = {
+				is_owned_by = POL
+				compliance > 49
+			}
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		complete_effect = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 154
+						state = 43
+						state = 973
+						state = 155
+						state = 974
+					}
+				}
+				add_core_of = POL
+			}
+		}
+	}
+}
+
+POL_secure_austria_hungary_borders = {
+    
+	POL_construct_praga_forts = {
+
+		icon = GFX_decision_generic_construction
+
+		cost = 80
+
+		fire_only_once = yes
+
+		complete_effect = {
+			HUN = {
+				if = {
+					limit = { NOT = { has_tech = basic_fortification_tech } }
+					set_technology = { basic_fortification_tech = 1 popup = no }
+				}
+				972 = {
+					add_building_construction = {
+					    type = anti_air_building
+					    level = 2
+					    instant_build = yes
+				    }
+				    add_building_construction = {
+					    type = radar_station
+					    level = 1
+					    instant_build = yes
+				    }
+					add_building_construction = {
+					    type = bunker
+					    province = 5283
+					    level = 6
+					    instant_build = yes
+				    }
+					add_building_construction = {
+					    type = bunker
+					    province = 7857
+					    level = 6
+					    instant_build = yes
+				    }
+				}
+				9 = {
+				    add_building_construction = {
+					    type = anti_air_building
+					    level = 2
+					    instant_build = yes
+				    }
+				    add_building_construction = {
+					    type = radar_station
+					    level = 1
+					    instant_build = yes
+				    }
+				    add_building_construction = {
+					    type = bunker
+					    province = 6592
+					    level = 6
+					    instant_build = yes
+				    }
+				    add_building_construction = {
+					    type = bunker
+					    province = 6418
+					    level = 5
+					    instant_build = yes
+				    }
+				    add_building_construction = {
+					    type = bunker
+					    province = 6440
+					    level = 6
+					    instant_build = yes
+					}
+					add_building_construction = {
+					    type = bunker
+					    province = 9414
+					    level = 6
+					    instant_build = yes
+					}
+					add_building_construction = {
+					    type = bunker
+					    province = 3462
+					    level = 6
+					    instant_build = yes
+					}
+					add_building_construction = {
+					    type = bunker
+					    province = 494
+					    level = 6
+					    instant_build = yes
+					}
+					add_building_construction = {
+					    type = bunker
+					    province = 445
+					    level = 6
+					    instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	
+	POL_construct_hradec_forts = {
+
+		icon = GFX_decision_generic_construction
+
+		cost = 30
+
+		fire_only_once = yes
+
+		complete_effect = {
+		        HUN = {
+					if = {
+						limit = { NOT = { has_tech = basic_fortification_tech } }
+						set_technology = { basic_fortification_tech = 1 popup = no }
+					}
+				    74 = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							province = 421
+							level = 5
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							province = 6485
+							level = 5
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							province = 3414
+							level = 6
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							province = 3583
+							level = 6
+							instant_build = yes
+						}
+				}
+			}
+		}
+	}
+
+	POL_secure_austrian_borders = {
+
+		icon = GFX_decision_generic_construction
+
+		cost = 120
+
+		fire_only_once = yes
+
+		complete_effect = {
+			HUN = {
+				if = {
+					limit = { NOT = { has_tech = basic_fortification_tech } }
+					set_technology = { basic_fortification_tech = 1 popup = no }
+				}
+				1115 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						province = 732
+						level = 5
+						instant_build = yes
+					}
+				}
+				152 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						province = 3703
+						level = 6
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						province = 6708
+						level = 6
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						province = 688
+						level = 5
+						instant_build = yes
+					}
+				}
+				153 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						province = 3675
+						level = 5
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						province = 11634
+						level = 5
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						province = 673
+						level = 5
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						province = 9636
+						level = 5
+						instant_build = yes
+					}					
+				}
+				152 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						province = 6678
+						level = 5
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						province = 6680
+						level = 5
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+POL_Slovakian_Problem_category = {
+
+    POL_Slovakian_Problem1 = {
+
+		icon = decision_generic_army_support
+		
+		available = {
+			70 = {
+				OWNER = {
+					OR = {
+						tag = POL
+						is_subject_of = POL
+						is_in_faction_with = POL
+					}
+				}
+			}
+		}
+        
+		cost = 120
+		
+		fire_only_once = yes
+
+		visible = {
+			OR = {
+				has_completed_focus = POL_porzucenie_gdanska
+				has_completed_focus = POL_ostatnia_przeszkoda
+			}
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					SLO = {
+						exists = yes
+						is_subject = yes
+						NOT = { is_subject_of = POL }
+					}
+				}
+				SLO = {
+					OVERLORD = {
+						country_event = rp_poland.206
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					SLO = {
+						exists = yes
+					}
+				}
+				annex_country = { target = SLO transfer_troops = no }
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 70
+							state = 71
+							state = 664
+						}
+					}
+					add_core_of = POL
+				}
+				add_political_power = 20
+				add_stability = 0.02
+			}
+			else_if = {
+				limit = {
+					70 = {
+						OWNER = {
+							NOT = { tag = POL }
+						}							
+					}
+				}
+				70 = {
+					OWNER = {
+						country_event = rp_poland.206
+					}
+				}
+			}
+			else = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 70
+							state = 71
+							state = 664
+						}
+					}
+					add_core_of = POL
+				}				
+			}
+		}
+	}
+}
+
+POL_Autonomy_category = {
+
+    POL_Latvian_Main_Railway_Station = {
+
+		icon = generic_construction
+
+		allowed = { original_tag = POL }
+		
+		available = {
+			808 = { infrastructure > 4 }
+		}
+
+		fire_only_once = yes
+		
+		days_mission_timeout = 300
+
+		is_good = no
+
+		activation = {
+			808 = {
+				owner = { tag = ROOT }
+				controller = { tag = ROOT }
+			}
+		}
+
+		complete_effect = {
+			808 = { add_extra_state_shared_building_slots = 2 }
+			add_political_power = 100
+		}
+
+		timeout_effect = {
+			add_political_power = -200
+			add_stability = -0.10
+			add_war_support = -0.10
+		}
+	}
+
+    POL_Estonian_Main_Railway_Station = {
+
+		icon = generic_construction
+
+		allowed = { original_tag = POL }
+		
+		available = {
+			812 = { infrastructure > 4 }
+		}
+
+		fire_only_once = yes
+		
+		days_mission_timeout = 300
+
+		is_good = no
+
+		activation = {
+			812 = {
+				owner = { tag = ROOT }
+				controller = { tag = ROOT }
+			}
+		}
+
+		complete_effect = {
+			812 = { add_extra_state_shared_building_slots = 2 }
+			add_political_power = 100
+		}
+
+		timeout_effect = {
+			add_political_power = -200
+			add_stability = -0.1
+			add_war_support = -0.1
+		}
+	}
+
+    POL_Minsk_Main_Railway_Station = {
+
+		icon = generic_construction
+
+		allowed = { original_tag = POL }
+		
+		available = {
+			206 = { infrastructure > 4 }
+		}
+
+		fire_only_once = yes
+		
+		days_mission_timeout = 300
+
+		is_good = no
+
+		activation = {
+			206 = {
+				owner = { tag = ROOT }
+				controller = { tag = ROOT }
+			}
+		}
+
+		complete_effect = {
+			206 = { add_extra_state_shared_building_slots = 2 }
+			add_political_power = 100
+		}
+
+		timeout_effect = {
+			add_political_power = -200
+			add_stability = -0.1
+			add_war_support = -0.1
+		}
+	}
+
+    POL_Kiov_Main_Railway_Station = {
+
+		icon = generic_construction
+
+		allowed = { original_tag = POL }
+		
+		available = {
+			202 = { infrastructure > 4 }
+		}
+
+		fire_only_once = yes
+		
+		days_mission_timeout = 300
+
+		is_good = no
+
+		activation = {
+			always = no
+		}
+
+		complete_effect = {
+			202 = { add_extra_state_shared_building_slots = 2 }
+			add_political_power = 100
+		}
+
+		timeout_effect = {
+			add_political_power = -200
+			add_stability = -0.1
+			add_war_support = -0.1
+		}
+	}
+}
+
+POL_Krolewskie_Miasta_category = {
+
+	POL_Miasto_Poznan_infrastructure = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 30
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+
+		complete_effect = {
+			86 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Poznan_infrastructure1 = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 30
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+
+		complete_effect = {
+			86 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Poznan_infrastructure2 = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 50
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+
+		complete_effect = {
+			86 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Poznan_infrastructure3 = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 100
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+		
+
+		complete_effect = {
+			86 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = radar_station
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					province = 6558
+					level = 5
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+    
+	POL_Miasto_Poznan_arms = {
+
+		icon = GFX_decision_ger_military_buildup
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 100
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+
+		complete_effect = {
+			86 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+    
+	POL_Miasto_Poznan_civ = {
+
+		icon = GFX_decision_hol_attract_foreign_investors
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 100
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+		}
+
+		complete_effect = {
+			86 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}
+
+POL_Krolewskie_Miasta_Wilno_category = {
+    
+	POL_Miasto_Wilno_Spor = {
+
+		icon = GFX_decision_generic_political_discourse
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 100
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					has_idea = idea_POL_dispute_over_vilnus
+				}
+				remove_ideas = idea_POL_dispute_over_vilnus
+				add_stability = 0.05
+			}
+			else = {
+				add_stability = 0.15
+			}			
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	POL_Miasto_Wilno_infrastructure = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 30
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+
+		complete_effect = {
+			784 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Wilno_infrastructure1 = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 30
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+
+		complete_effect = {
+			784 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Wilno_infrastructure2 = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 50
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+
+		complete_effect = {
+			784 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+            }
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Wilno_infrastructure3 = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 100
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+		
+
+		complete_effect = {
+			784 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = radar_station
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = air_base
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					province = 3320
+					level = 5
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+    
+	POL_Miasto_Wilno_arms = {
+
+		icon = GFX_decision_ger_military_buildup
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 100
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+
+		complete_effect = {
+			784 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+    
+	POL_Miasto_Wilno_civ = {
+
+		icon = GFX_decision_hol_attract_foreign_investors
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+		
+		cost = 100
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+		}
+
+		complete_effect = {
+			784 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}
+
+POL_Krolewskie_Miasta_Gdansk_category = {
+
+	POL_Miasto_Gdansk_infrastructure = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			85 = { is_controlled_by = POL }
+		}
+		
+		cost = 30
+
+		fire_only_once = yes
+
+		visible = {
+			85 = { is_controlled_by = POL }
+		}
+
+		complete_effect = {
+			85 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Gdansk_infrastructure1 = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			85 = { is_controlled_by = POL }
+		}
+		
+		cost = 30
+
+		fire_only_once = yes
+
+		visible = {
+			85 = { is_controlled_by = POL }
+		}
+
+		complete_effect = {
+			85 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Gdansk_infrastructure2 = {
+
+		icon = GFX_decision_generic_naval
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			85 = { is_controlled_by = POL }
+		}
+		
+		cost = 50
+
+		fire_only_once = yes
+
+		visible = {
+			85 = { is_controlled_by = POL }
+		}
+
+		complete_effect = {
+			85 = {
+				add_building_construction = {
+					type = air_base
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = anti_air_building
+					level = 3
+					instant_build = yes
+				}
+            }
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Gdansk_infrastructure3 = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			85 = { is_controlled_by = POL }
+		}
+		
+		cost = 75
+
+		fire_only_once = yes
+
+		visible = {
+			85 = { is_controlled_by = POL }
+		}
+		
+
+		complete_effect = {
+			85 = {
+				add_building_construction = {
+					type = radar_station
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					province = 362
+					level = 5
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Gdansk_infrastructure4 = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			85 = { is_controlled_by = POL }
+		}
+		
+		cost = 75
+
+		fire_only_once = yes
+
+		visible = {
+			85 = { is_controlled_by = POL }
+		}
+		
+
+		complete_effect = {
+			85 = {
+				add_building_construction = {
+					type = bunker
+					level = 5
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					province = 362
+					level = 7
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+    
+	POL_Miasto_Gdansk_arms = {
+
+		icon = GFX_decision_generic_naval
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			85 = { is_controlled_by = POL }
+		}
+		
+		cost = 75
+
+		fire_only_once = yes
+
+		visible = {
+			85 = { is_controlled_by = POL }
+		}
+
+		complete_effect = {
+			add_stability = -0.05
+			85 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Gdansk_arms1 = {
+
+		icon = GFX_decision_generic_naval
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			85 = { is_controlled_by = POL }
+		}
+		
+		cost = 100
+
+		fire_only_once = yes
+
+		visible = {
+			85 = { is_controlled_by = POL }
+		}
+
+		complete_effect = {
+			85 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+    
+	POL_Miasto_Gdansk_civ = {
+
+		icon = GFX_decision_hol_attract_foreign_investors
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			85 = { is_controlled_by = POL }
+		}
+		
+		cost = 100
+
+		fire_only_once = yes
+
+		visible = {
+			85 = { is_controlled_by = POL }
+		}
+
+		complete_effect = {
+			85 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}
+
+POL_Krolewskie_Miasta_Warsaw_category = {
+	
+	POL_Miasto_Warsaw_infrastructure = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+		}
+		
+		cost = 100
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+		}
+		
+
+		complete_effect = {
+			10 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					province = 12562
+					level = 5
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+    
+	POL_Miasto_Warsaw_arms = {
+
+		icon = GFX_decision_ger_military_buildup
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+		}
+		
+		cost = 100
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+		}
+
+		complete_effect = {
+			10 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+    
+	POL_Miasto_Warsaw_civ = {
+
+		icon = GFX_decision_hol_attract_foreign_investors
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+		}
+		
+		cost = 150
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+		}
+
+		complete_effect = {
+		    add_stability = 0.05
+			10 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}
+
+POL_Krolewskie_Miasta_Lwow_category = {
+
+    POL_Miasto_Lwow_civ = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+		}
+		
+		cost = 150
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+		}
+
+		complete_effect = {
+		    add_stability = 0.05
+			91 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	POL_Miasto_Lwow_civ1 = {
+
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+		}
+		
+		cost = 150
+
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+		}
+
+		complete_effect = {
+		    add_stability = 0.05
+			91 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}
+
+POL_Promethean_Program_category = {
+	
+	POL_Authorize_Sabotage_Mission = {	
+	
+		icon = generic_operation
+		
+		available = {
+			SOV = {
+				any_owned_state = {
+					industrial_complex > 0
+				}
+			}
+			NOT = { has_non_aggression_pact_with = SOV }
+		}
+
+		cost = 80
+			
+		days_remove = 75
+		days_re_enable = 0
+
+		visible = {
+			NOT = { is_in_faction_with = SOV }
+			NOT = { is_subject_of = SOV }
+			SOV = { is_puppet = no }
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					JAP = { has_idea = POL_Polish_Military_Mission }
+					has_idea = POL_Prometheism
+				}
+				SOV = {
+					random_owned_state = {
+						limit = {
+							industrial_complex > 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1.5
+						}
+						damage_building = {
+							type = infrastructure
+							damage = 0.9
+						}
+					}
+					random_owned_state = {
+						limit = {
+							industrial_complex > 1
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 1.5
+						}
+						damage_building = {
+							type = infrastructure
+							damage = 0.9
+						}
+					}
+					random_owned_state = {
+						limit = {
+							arms_factory > 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1.5
+						}
+						damage_building = {
+							type = infrastructure
+							damage = 0.9
+						}
+					}
+					random_owned_state = {
+						limit = {
+							arms_factory > 1
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 1.5
+						}
+						damage_building = {
+							type = infrastructure
+							damage = 0.9
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						JAP = { has_idea = POL_Polish_Military_Mission }
+						has_idea = POL_Prometheism
+					}
+				}
+				SOV = {
+					random_owned_state = {
+						limit = {
+							industrial_complex > 0
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 0.9
+						}
+						damage_building = {
+							type = infrastructure
+							damage = 0.6
+						}
+					}
+					random_owned_state = {
+						limit = {
+							arms_factory > 0
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 0.9
+						}
+						damage_building = {
+							type = infrastructure
+							damage = 0.6
+						}
+					}
+				}
+			}
+			else = {
+				SOV = {
+					random_owned_state = {
+						limit = {
+							industrial_complex > 0
+						}
+						damage_building = {
+							type = industrial_complex
+							damage = 0.6
+						}
+						damage_building = {
+							type = infrastructure
+							damage = 0.3
+						}
+					}
+					random_owned_state = {
+						limit = {
+							arms_factory > 0
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 0.6
+						}
+						damage_building = {
+							type = infrastructure
+							damage = 0.3
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	POL_Japanese_Military_Intelligence_Cooperation = {
+
+		icon = jap_pacific_guardian
+
+		available = {
+			JAP = {
+				exists = yes
+				is_subject = no
+				NOT = { has_government = communism }
+				NOT = { is_in_faction_with = SOV }
+				NOT = { has_war_with = POL }
+			}
+			NOT = { has_non_aggression_pact_with = SOV }
+		}
+
+		fire_only_once = yes
+
+		cost = 50
+
+		complete_effect = {
+			JAP = { add_ideas = POL_Polish_Military_Mission }
+			custom_effect_tooltip = POL_Japanese_Military_Intelligence_Cooperation_tt
+			hidden_effect = {
+				country_event = rp_poland.208
+			}
+		}
+	}
+
+}
+
+RP_prestigious_projects_category = {
+	
+	POL_Warsaw_Main_Railway_Station = {
+		icon = generic_construction
+
+		available = {
+			10 = { infrastructure > 4 }
+			has_railway_level = {
+				state = 10
+				level = 5
+			}
+			has_completed_focus = POL_npp
+		}
+
+		fire_only_once = yes
+		
+		days_mission_timeout = 730
+
+		is_good = no
+
+		activation = { always = no }
+
+		complete_effect = {
+			10 = { add_extra_state_shared_building_slots = 2 }
+			add_political_power = 100
+		}
+
+		timeout_effect = {
+			add_political_power = -200
+			add_stability = -0.2
+			add_war_support = -0.2
+		}
+	}
+	
+	POL_Southern_Access_Route = {
+
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = POL_Southern_Access_Route_trigger
+				OR = {
+					AND = {
+						89 = {
+							owner = { tag = ROOT }
+						}
+						73 = {
+							OR = {
+								owner = { tag = ROOT }
+								owner = { original_tag = HUN }
+							}
+						}
+					}
+					AND = {
+						88 = {
+							owner = { tag = ROOT }
+						}
+						664 = {
+							OR = {
+								owner = { tag = ROOT }
+								owner = { original_tag = HUN }
+							}
+						}
+						OR = {
+							70 = {
+								OR = {
+									owner = { tag = ROOT }
+									owner = { original_tag = HUN }
+								}
+							}
+							71 = {
+								OR = {
+									owner = { tag = ROOT }
+									owner = { original_tag = HUN }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		visible = {
+			is_subject = no
+			HUN = { 
+				is_subject = no
+				NOT = { has_war_with = POL }
+			}
+			country_exists = HUN
+		}
+
+		complete_effect = {
+		    POL = { country_event = rp_poland.209 }
+			random_owned_controlled_state = {
+				prioritize = { 89 }
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 89 }
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			HUN = {
+				random_owned_controlled_state = {
+					prioritize = { 43 }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				random_owned_controlled_state = {
+					prioritize = { 43 }
+					limit = {
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 300
+		}
+	}
+	
+	POL_Invest_In_Fiat = {
+
+		icon = rubber
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			OR = {
+				date > 1939.01.01
+				is_in_faction_with = ITA
+			}
+			NOT = { has_idea = POL_Motorization_Focus }
+		}
+
+		fire_only_once = yes
+
+		visible = {
+			ITA = { 
+				exists = yes
+				is_subject = no
+	 			NOT = { has_war_with = POL }
+			}
+			is_subject = no
+		}
+
+		complete_effect = {
+			set_country_flag = POL_Invest_In_Fiat
+			add_political_power = 50
+			add_timed_idea = {
+				idea = POL_Motorization_Focus
+				days = 365
+			}
+			ITA = {
+				set_technology = { butadiene_processing = 1 }
+				add_ideas = POL_Synthetic_Rubber
+				random_owned_controlled_state = {
+				prioritize = { 158 }
+				add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = synthetic_refinery
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 300
+			modifier = {
+				factor = 0
+				NOT = { is_in_faction_with = ITA }
+			}
+		}
+	}
+	
+	POL_Invest_In_Ford = {
+
+		icon = rubber
+
+		allowed = {
+			original_tag = POL
+		}
+
+		available = {
+			OR = {
+				date > 1941.01.01
+				is_in_faction_with = USA
+			}
+			NOT = { has_idea = POL_Motorization_Focus }
+		}
+
+		fire_only_once = yes
+
+		visible = {
+			USA = { 
+				exists = yes
+				is_subject = no
+	 			NOT = { has_war_with = POL }
+			}
+			is_subject = no
+		}
+
+		complete_effect = {
+			set_country_flag = POL_Invest_In_Ford
+			add_political_power = 50
+			add_timed_idea = {
+				idea = POL_Motorization_Focus
+				days = 365
+			}
+			USA = {
+				set_technology = { butadiene_processing = 1 }
+				add_ideas = POL_Synthetic_Rubber
+				random_owned_controlled_state = {
+				prioritize = { 360 }
+				add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = synthetic_refinery
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 300
+			modifier = {
+				factor = 0
+				NOT = { is_in_faction_with = USA }
+			}
+		}
+	}
+
+}
+
+RP_POL_form_commonwealth_category = {
+
+	POL_Lithuanian_Constitutional_Crisis = {
+
+		icon = generic_break_treaty
+
+		available = {
+			has_war_support > 0.5
+			has_army_manpower = { size > 650000 }
+		}
+
+		cost = 150
+
+		fire_only_once = yes
+
+		visible = {
+			is_owner_neighbor_of = LIT
+			is_subject = no
+			LIT = {
+	 			controls_state = 11
+				exists = yes
+	 			is_subject = no
+	 			NOT = { has_war_with = POL }
+	 		}
+			has_capitulated = no
+		}
+
+		complete_effect = {
+			effect_tooltip = {
+				LIT = { country_event = rp_poland.210 }
+			}
+			hidden_effect = {
+				POL = { country_event = rp_poland.210 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 300
+		}
+	}
+
+	form_commonwealth = {
+
+		icon = generic_form_nation
+
+		available = {
+			owns_state = 11
+			owns_state = 189
+			owns_state = 784
+			owns_state = 814
+			owns_state = 815
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_cosmetic_tag = POL_YUG_KINGDOM
+						has_cosmetic_tag = POL_ZAPADOSLAVIA
+						has_cosmetic_tag = POLBL
+					}
+				}
+				set_cosmetic_tag = POL_kingdom_united
+			}
+			custom_effect_tooltip = form_country_custom_coring_states_tt
+			hidden_effect = {
+				every_state = { 
+					limit = {
+						OR = {
+							state = 814
+							state = 11
+							state = 815
+							state = 189
+							state = 188
+							state = 190
+							state = 809
+							state = 808
+							state = 12
+							state = 810
+							state = 191
+							state = 813
+							state = 812
+							state = 13
+							state = 811
+						}
+					}
+					add_core_of = ROOT
+				}
+				199 = { add_core_of = ROOT }
+				198 = { add_core_of = ROOT }
+				201 = { add_core_of = ROOT }
+				194 = { add_core_of = ROOT }
+				204 = { add_core_of = ROOT }
+				206 = { add_core_of = ROOT }
+				207 = { add_core_of = ROOT }
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}
+
+RP_maritime_and_colonial_league_decisions_category = {
+
+	RP_offer_protection_to_liberia_decision = {
+		icon = generic_protection
+
+		available = {
+			LIB = {
+				exists = yes
+				is_subject = no
+				NOT = { has_war_with = POL }
+				OR = {
+					is_in_faction = no
+					is_in_faction_with = POL
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+			LIB = { country_event = { id = rp_poland.211 days = 2 } }
+			custom_effect_tooltip = if_they_accept_newline_tt
+			event_option_tooltip = rp_poland.212.a
+		}
+
+		ai_will_do = { base = 100 }
+	}
+		
+	RP_incorporate_liberia_decision = {
+		icon = generic_belgian_colonial_helmet
+
+		visible = { LIB = { is_subject_of = POL } }
+
+		fire_only_once = yes
+
+		cost = 150
+
+		complete_effect = {
+			annex_country = {
+				target = LIB
+				transfer_troops = no
+			}
+		}
+	}
+
+	RP_demand_former_german_colonies_decision = {
+		icon = generic_political_discourse
+
+		available = {
+			has_war = no
+			is_in_faction_with = ENG
+			546 = { is_owned_and_controlled_by = ENG }
+		}
+
+		fire_only_once = yes
+		
+		complete_effect = {
+			ENG = { country_event = rp_poland.214 }
+			custom_effect_tooltip = if_they_accept_newline_tt
+			event_option_tooltip = rp_poland.215.a
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+	
+	RP_civilian_donations_for_navy_decision = {
+    	icon = generic_naval
+
+		available = {
+			any_owned_state = {
+				OR = {
+					is_coastal = yes
+					is_island_state = yes
+				}
+			}
+			dockyard > 0
+        }
+		
+		modifier = {
+			consumer_goods_factor = 0.1
+			industrial_capacity_dockyard = 0.15
+		}
+	
+		days_remove = 120
+		cost = 50
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				dockyard < 7
+			}
+		}
+    }
+
+	RP_purchase_of_togo_and_dahomei_decision = {
+		icon = generic_belgian_colonial_helmet
+
+		visible = { has_country_flag = RP_madagascar_acquired_flag }
+
+		available = {
+			776 = { is_owned_and_controlled_by = FRA }
+			777 = { is_owned_and_controlled_by = FRA }
+		}
+
+		fire_only_once = yes
+
+		days_remove = 30
+		cost = 50
+
+		remove_effect = {
+			transfer_state = 776
+			transfer_state = 777
+			set_province_name = { id = 10919 name = "Nowy Gdańsk"}
+			set_province_name = { id = 1951 name = "Napoleonów"}			
+			776 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+				add_resource = {
+					type = rubber
+					amount = 2
+				}				
+			}
+			777 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}		
+		}
+	}
+}
+
+POL_the_rule_power_balance_decision_category = {
+	POL_bop_consolidate_power = {
+		icon = GFX_decision_eng_ally_imperialist_coup
+
+		cost = 50
+
+		days_remove = 70
+
+		complete_effect = {
+			add_power_balance_modifier = {
+				id = POL_the_rule_political_balance
+				modifier = POL_bop_modifier_absolute_monarchy
+			}
+		}
+		remove_effect = {
+			remove_power_balance_modifier = {
+				id = POL_the_rule_political_balance
+				modifier = POL_bop_modifier_absolute_monarchy
+			}
+		}
+	}
+
+	POL_bop_share_power = {
+		icon = GFX_decision_eng_trade_unions_support
+
+		cost = 50
+
+		days_remove = 70
+
+		complete_effect = {
+			add_power_balance_modifier = {
+				id = POL_the_rule_political_balance
+				modifier = POL_bop_modifier_constitutional_monarchy
+			}
+		}
+		remove_effect = {
+			remove_power_balance_modifier = {
+				id = POL_the_rule_political_balance
+				modifier = POL_bop_modifier_constitutional_monarchy
+			}
+		}
+	}
+
+	POL_bop_army_under_king_control = {
+		icon = GFX_decision_oppression
+
+		available = { has_completed_focus = POL_restrukturyzacja_armii_rzeczypospolitej }
+
+		cost = 100
+
+		days_remove = 30
+
+		fire_only_once = yes
+
+		remove_effect = {
+			add_power_balance_value = {
+				id = POL_the_rule_political_balance
+				value = 0.25
+			}
+		}
+	}
+
+	POL_bop_appoint_sikorski_as_marhal_of_poland = {
+		icon = GFX_decision_generic_political_address
+
+		available = { has_completed_focus = POL_restrukturyzacja_armii_rzeczypospolitej }
+
+		cost = 100
+
+		days_remove = 30
+
+		fire_only_once = yes
+
+		remove_effect = {
+			add_power_balance_value = {
+				id = POL_the_rule_political_balance
+				value = -0.25
+			}
+		}
+	}
+
+	POL_bop_focus_on_centralization = {
+		icon = GFX_decision_eng_trade_unions_demand
+
+		available = {
+			OR = {
+				has_completed_focus = POL_przeszlosc_szlachecka
+				has_completed_focus = POL_gubernatorstwo_stanow_krolewskich
+			}
+		}
+
+		cost = 100
+
+		days_remove = 30
+
+		fire_only_once = yes
+
+		remove_effect = {
+			add_power_balance_value = {
+				id = POL_the_rule_political_balance
+				value = 0.25
+			}
+		}
+	}
+
+	POL_bop_focus_on_decentralization = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+
+		available = {
+			OR = {
+				has_completed_focus = POL_przeszlosc_szlachecka
+				has_completed_focus = POL_gubernatorstwo_stanow_krolewskich
+			}
+		}
+
+		cost = 100
+
+		fire_only_once = yes
+
+		days_remove = 30
+
+		remove_effect = {
+			add_power_balance_value = {
+				id = POL_the_rule_political_balance
+				value = -0.25
+			}
+		}
+	}
+}
+
+political_actions = {
+	POL_correct_the_borders = {
+
+		icon = GFX_decision_border_war
+
+		cost = 0
+
+		visible = {
+			has_completed_focus = POL_protektoraty_krolewskie
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						HUN = {
+							is_subject_of = POL
+							NOT = { owns_state = 73 }
+						}
+						NOT = { has_completed_focus = POL_czartoryski_na_tronie }
+						73 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+							NOT = { is_core_of = POL }
+						}
+					}
+					73 = { transfer_state_to = HUN add_core_of = HUN }
+				}
+				if = {
+					limit = {
+						HUN = {
+							is_subject_of = POL
+							NOT = { owns_state = 664 }
+						}
+						664 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+							NOT = { is_core_of = POL }
+						}
+					}
+					664 = { transfer_state_to = HUN add_core_of = HUN }
+				}
+				if = {
+					limit = {
+						HUN = {
+							is_subject_of = POL
+							NOT = { owns_state = 71 }
+						}
+						71 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+							NOT = { is_core_of = POL }
+						}
+					}
+					71 = { transfer_state_to = HUN add_core_of = HUN }
+				}
+				if = {
+					limit = {
+						HUN = {
+							is_subject_of = POL
+							NOT = { owns_state = 70 }
+						}
+						70 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+							NOT = { is_core_of = POL }
+						}
+					}
+					70 = { transfer_state_to = HUN add_core_of = HUN }
+				}
+				if = {
+					limit = {
+						HUN = {
+							is_subject_of = POL
+							NOT = { owns_state = 1124 }
+						}
+						1124 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					1124 = { transfer_state_to = HUN }
+					1124 = { add_core_of = HUN }
+					else_if = {
+						limit = {
+							NOT = { HUN = { is_subject_of = POL } }
+							YUG = {
+								is_subject_of = POL
+								NOT = { owns_state = 1124 }
+							}
+							1124 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						1124 = { transfer_state_to = YUG }
+						1124 = { add_core_of = YUG }
+					}
+				}
+				if = {
+					limit = {
+						HUN = {
+							is_subject_of = POL
+							NOT = { owns_state = 45 }
+						}
+						45 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					45 = { transfer_state_to = HUN }
+					45 = { add_core_of = HUN }
+					else_if = {
+						limit = {
+							NOT = { HUN = { is_subject_of = POL } }
+							YUG = {
+								is_subject_of = POL
+								NOT = { owns_state = 45 }
+							}
+							45 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						45 = { transfer_state_to = YUG }
+						45 = { add_core_of = YUG }
+					}
+				}
+				if = {
+					limit = {
+						HUN = {
+							is_subject_of = POL
+							NOT = { owns_state = 764 }
+						}
+						764 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					764 = { transfer_state_to = HUN }
+					764 = { add_core_of = HUN }
+					else_if = {
+						limit = {
+							NOT = { HUN = { is_subject_of = POL } }
+							YUG = {
+								is_subject_of = POL
+								NOT = { owns_state = 764 }
+							}
+							764 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						764 = { transfer_state_to = YUG }
+						764 = { add_core_of = YUG }
+					}
+				}
+				if = {
+					limit = {
+						YUG = {
+							is_subject_of = POL
+							NOT = { owns_state = 163 }
+						}
+						NOT = { has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow }
+						163 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					163 = { transfer_state_to = YUG }
+					163 = { add_core_of = YUG }
+					else_if = {
+						limit = {
+							NOT = { YUG = { is_subject_of = POL } }
+							ITA = {
+								is_subject_of = POL
+								NOT = { owns_state = 163 }
+							}
+							NOT = { has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow }
+							163 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						163 = { transfer_state_to = ITA }
+						163 = { add_core_of = ITA }
+					}
+				}
+				if = {
+					limit = {
+						YUG = {
+							is_subject_of = POL
+							NOT = { owns_state = 852 }
+						}
+						NOT = { has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow }
+						852 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					852 = { transfer_state_to = YUG }
+					852 = { add_core_of = YUG }
+					else_if = {
+						limit = {
+							NOT = { YUG = { is_subject_of = POL } }
+							LBV = {
+								is_subject_of = POL
+								NOT = { owns_state = 852 }
+							}
+							852 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						852 = { transfer_state_to = LBV }
+						852 = { add_core_of = LBV }
+					}
+				}
+				if = {
+					limit = {
+						YUG = {
+							is_subject_of = POL
+							NOT = { owns_state = 736 }
+						}
+						NOT = { has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow }
+						736 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					736 = { transfer_state_to = YUG }
+					736 = { add_core_of = YUG }
+					else_if = {
+						limit = {
+							NOT = { YUG = { is_subject_of = POL } }
+							LBV = {
+								is_subject_of = POL
+								NOT = { owns_state = 736 }
+							}
+							736 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						736 = { transfer_state_to = LBV }
+						736 = { add_core_of = LBV }
+					}
+				}
+				if = {
+					limit = {
+						ITA = {
+							is_subject_of = POL
+							NOT = { owns_state = 1 }
+						}
+						1 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+							NOT = { is_core_of = POL }
+						}
+					}
+					1 = { transfer_state_to = ITA }
+					1 = { add_core_of = ITA }
+					else_if = {
+						limit = {
+							NOT = { ITA = { is_subject_of = POL } }
+							FRA = {
+								is_subject_of = POL
+								NOT = { owns_state = 1 }
+							}
+							1 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+								NOT = { is_core_of = POL }
+							}
+						}
+						1 = { transfer_state_to = FRA }
+						1 = { add_core_of = FRA }
+					}
+				}
+				if = {
+					limit = {
+						ITA = {
+							is_subject_of = POL
+							NOT = { owns_state = 114 }
+						}
+						114 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					114 = { transfer_state_to = ITA }
+					114 = { add_core_of = ITA }
+					else_if = {
+						limit = {
+							NOT = { ITA = { is_subject_of = POL } }
+							FRA = {
+								is_subject_of = POL
+								NOT = { owns_state = 114 }
+							}
+							114 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						114 = { transfer_state_to = FRA }
+						114 = { add_core_of = FRA }
+					}
+				}
+				if = {
+					limit = {
+						SPP = {
+							is_subject_of = POL
+							NOT = { owns_state = 118 }
+						}
+						118 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					118 = { transfer_state_to = SPP }
+					118 = { add_core_of = SPP }
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_focus = POL_koburg_na_tronie }
+						SPP = {
+							is_subject_of = POL
+							NOT = { owns_state = 179 }
+						}
+						179 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					179 = { transfer_state_to = SPP }
+					179 = { add_core_of = SPP }
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_focus = POL_koburg_na_tronie }
+						SPP = {
+							is_subject_of = POL
+							NOT = { owns_state = 795 }
+						}
+						795 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					795 = { transfer_state_to = SPP }
+					795 = { add_core_of = SPP }
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_focus = POL_koburg_na_tronie }
+						SPP = {
+							is_subject_of = POL
+							NOT = { owns_state = 112 }
+						}
+						112 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					112 = { transfer_state_to = SPP }
+					112 = { add_core_of = SPP }
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_focus = POL_koburg_na_tronie }
+						SPP = {
+							is_subject_of = POL
+							NOT = { owns_state = 181 }
+						}
+						181 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					181 = { transfer_state_to = SPP }
+					181 = { add_core_of = SPP }
+				}
+				if = {
+					limit = {
+						NOT = { has_completed_focus = POL_koburg_na_tronie }
+						SPP = {
+							is_subject_of = POL
+							NOT = { owns_state = 180 }
+						}
+						180 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					180 = { transfer_state_to = SPP }
+					180 = { add_core_of = SPP }
+				}
+				if = {
+					limit = {
+						OR = {
+							ENG = {
+								is_subject_of = POL
+								NOT = { owns_state = 113 }
+							}
+							ENR = {
+								is_subject_of = POL
+								NOT = { owns_state = 113 }
+							}
+						}
+						113 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					if = {
+						limit = { ENG = { is_subject_of = POL } }
+						113 = { transfer_state_to = ENG }
+						113 = { add_core_of = ENG }
+						else = {
+							113 = { transfer_state_to = ENR }
+							113 = { add_core_of = ENR }
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							ENG = {
+								is_subject_of = POL
+								NOT = { owns_state = 135 }
+							}
+							ENR = {
+								is_subject_of = POL
+								NOT = { owns_state = 135 }
+							}
+						}
+						135 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					if = {
+						limit = { ENG = { is_subject_of = POL } }
+						135 = { transfer_state_to = ENG }
+						135 = { add_core_of = ENG }
+						else = {
+							135 = { transfer_state_to = ENR }
+							135 = { add_core_of = ENR }
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							ENG = {
+								is_subject_of = POL
+								NOT = { owns_state = 119 }
+							}
+							ENR = {
+								is_subject_of = POL
+								NOT = { owns_state = 119 }
+							}
+						}
+						119 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					if = {
+						limit = { ENG = { is_subject_of = POL } }
+						119 = { transfer_state_to = ENG add_core_of = ENG }
+						else = {
+							119 = { transfer_state_to = ENR add_core_of = ENR }
+						}
+					}
+				}				
+				if = {
+					limit = {
+						OR = {
+							ENG = {
+								is_subject_of = POL
+								NOT = { owns_state = 134 }
+							}
+							ENR = {
+								is_subject_of = POL
+								NOT = { owns_state = 134 }
+							}
+						}
+						134 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					if = {
+						limit = { ENG = { is_subject_of = POL } }
+						134 = { transfer_state_to = ENG }
+						134 = { add_core_of = ENG }
+						else = {
+							134 = { transfer_state_to = ENR }
+							134 = { add_core_of = ENR }
+						}
+					}
+				}
+				if = {
+					limit = {
+						ROM = {
+							is_subject_of = POL
+							NOT = { owns_state = 766 }
+						}
+						766 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					766 = { transfer_state_to = SPP }
+					766 = { add_core_of = SPP }
+				}
+				if = {
+					limit = {
+						ROM = {
+							is_subject_of = POL
+							NOT = { owns_state = 766 }
+						}
+						766 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					766 = { transfer_state_to = ROM }
+					766 = { add_core_of = ROM }
+				}
+				if = {
+					limit = {
+						ROM = {
+							is_subject_of = POL
+							NOT = { owns_state = 78 }
+						}
+						78 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					78 = { transfer_state_to = ROM }
+					78 = { add_core_of = ROM }
+				}
+				if = {
+					limit = {
+						ROM = {
+							is_subject_of = POL
+							NOT = { owns_state = 1119 }
+						}
+						1119 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					1119 = { transfer_state_to = ROM }
+					1119 = { add_core_of = ROM }
+				}
+				if = {
+					limit = {
+						ROM = {
+							is_subject_of = POL
+							NOT = { owns_state = 80 }
+						}
+						80 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					80 = { transfer_state_to = ROM }
+					80 = { add_core_of = ROM }
+				}
+				if = {
+					limit = {
+						BUL = {
+							is_subject_of = POL
+							NOT = { owns_state = 77 }
+						}
+						77 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					77 = { transfer_state_to = BUL }
+					77 = { add_core_of = BUL }
+					else_if = {
+						limit = {
+							NOT = { BUL = { is_subject_of = POL } }
+							ROM = {
+								is_subject_of = POL
+								NOT = { owns_state = 77 }
+							}
+							77 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						77 = { transfer_state_to = ROM }
+						77 = { add_core_of = ROM }
+					}
+				}
+				if = {
+					limit = {
+						BUL = {
+							is_subject_of = POL
+							NOT = { owns_state = 106 }
+						}
+						106 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					106 = { transfer_state_to = BUL }
+					106 = { add_core_of = BUL }
+					else_if = {
+						limit = {
+							NOT = { BUL = { is_subject_of = POL } }
+							YUG = {
+								is_subject_of = POL
+								NOT = { owns_state = 106 }
+							}
+							106 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						106 = { transfer_state_to = YUG }
+						106 = { add_core_of = YUG }
+					}
+				}
+				if = {
+					limit = {
+						BUL = {
+							is_subject_of = POL
+							NOT = { owns_state = 970 }
+						}
+						970 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					970 = { transfer_state_to = BUL }
+					970 = { add_core_of = BUL }
+					else_if = {
+						limit = {
+							NOT = { BUL = { is_subject_of = POL } }
+							YUG = {
+								is_subject_of = POL
+								NOT = { owns_state = 970 }
+							}
+							970 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						970 = { transfer_state_to = YUG }
+						970 = { add_core_of = YUG }
+					}
+				}
+				if = {
+					limit = {
+						YUG = {
+							is_subject_of = POL
+							NOT = { owns_state = 934 }
+						}
+						934 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					934 = { transfer_state_to = YUG }
+					934 = { add_core_of = YUG }
+					else_if = {
+						limit = {
+							NOT = { YUG = { is_subject_of = POL } }
+							GRE = {
+								is_subject_of = POL
+								NOT = { owns_state = 934 }
+							}
+							934 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						934 = { transfer_state_to = GRE }
+						934 = { add_core_of = GRE }
+					}
+				}
+				if = {
+					limit = {
+						GRE = {
+							is_subject_of = POL
+							NOT = { owns_state = 44 }
+						}
+						44 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					44 = { transfer_state_to = GRE }
+					44 = { add_core_of = GRE }
+					else_if = {
+						limit = {
+							NOT = { GRE = { is_subject_of = POL } }
+							YUG = {
+								is_subject_of = POL
+								NOT = { owns_state = 44 }
+							}
+							44 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						44 = { transfer_state_to = YUG }
+						44 = { add_core_of = YUG }
+					}
+				}
+				if = {
+					limit = {
+						GRE = {
+							is_subject_of = POL
+							NOT = { owns_state = 805 }
+						}
+						805 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					805 = { transfer_state_to = GRE }
+					805 = { add_core_of = GRE }
+					else_if = {
+						limit = {
+							NOT = { GRE = { is_subject_of = POL } }
+							YUG = {
+								is_subject_of = POL
+								NOT = { owns_state = 805 }
+							}
+							805 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						805 = { transfer_state_to = YUG }
+						805 = { add_core_of = YUG }
+					}
+				}
+				if = {
+					limit = {
+						TUR = {
+							is_subject_of = POL
+							NOT = { owns_state = 1130 }
+						}
+						1130 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					1130 = { transfer_state_to = TUR }
+					1130 = { add_core_of = TUR }
+					else_if = {
+						limit = {
+							NOT = { TUR = { is_subject_of = POL } }
+							GRE = {
+								is_subject_of = POL
+								NOT = { owns_state = 1130 }
+							}
+							1130 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						1130 = { transfer_state_to = GRE }
+						1130 = { add_core_of = GRE }
+					}
+				}
+				if = {
+					limit = {
+						TUR = {
+							is_subject_of = POL
+							NOT = { owns_state = 164 }
+						}
+						164 = {
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+					}
+					164 = { transfer_state_to = TUR }
+					164 = { add_core_of = TUR }
+					else_if = {
+						limit = {
+							NOT = { TUR = { is_subject_of = POL } }
+							GRE = {
+								is_subject_of = POL
+								NOT = { owns_state = 164 }
+							}
+							164 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+						164 = { transfer_state_to = GRE }
+						164 = { add_core_of = GRE }
+					}
+				}
+				if = {
+					limit = {
+						SAU = { is_subject_of = POL }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 854
+								state = 855
+								state = 679
+								state = 857
+								state = 859
+								state = 292
+								state = 856
+								state = 858
+								state = 678
+								state = 293
+								state = 659
+								state = 294
+								state = 658
+								state = 765
+								state = 656
+								state = 675
+								state = 291
+								state = 676
+								state = 680
+								state = 677
+								state = 554
+								state = 553
+								state = 1010
+								state = 1011
+								state = 1013
+								state = 1014
+								state = 992
+								state = 1016
+								state = 1015
+							}
+							NOT = { is_owned_by = SAU }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = SAU
+						add_core_of = SAU
+					}
+				}
+				if = {
+					limit = {
+						PER = {
+							is_subject_of = POL
+							OR = {
+								NOT = { owns_state = 442 }
+								NOT = { owns_state = 444 }
+								NOT = { owns_state = 445 }
+								NOT = { owns_state = 1012 }
+								NOT = { owns_state = 1170 }
+								NOT = { owns_state = 987 }
+								NOT = { owns_state = 988 }
+							}
+						}
+
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 1170
+								state = 444
+								state = 445
+								state = 442
+								state = 987
+								state = 1012
+								state = 988
+							}
+							NOT = { is_owned_by = PER }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = PER
+						add_core_of = PER
+					}
+					else_if = {
+						limit = {
+							PER = { NOT = { is_subject_of = POL } }
+							OR = {
+								RAJ = {
+									is_subject_of = POL
+									OR = {
+										NOT = { owns_state = 442 }
+										NOT = { owns_state = 444 }
+										NOT = { owns_state = 445 }
+										NOT = { owns_state = 1012 }
+										NOT = { owns_state = 1170 }
+										NOT = { owns_state = 987 }
+										NOT = { owns_state = 988 }
+									}
+								}
+								IDN = {
+									is_subject_of = POL
+									OR = {
+										NOT = { owns_state = 442 }
+										NOT = { owns_state = 444 }
+										NOT = { owns_state = 445 }
+										NOT = { owns_state = 1012 }
+										NOT = { owns_state = 1170 }
+										NOT = { owns_state = 987 }
+										NOT = { owns_state = 988 }
+									}
+								}
+							}	
+						}
+						if = {
+							limit = { RAJ = { is_subject_of = POL } }
+							every_state = {
+								limit = {
+									OR = {
+										state = 1170
+										state = 444
+										state = 445
+										state = 442
+										state = 987
+										state = 1012
+										state = 988
+									}
+									NOT = { is_owned_by = RAJ }
+									OWNER = {
+										OR = {
+											tag = POL
+											is_subject_of = POL
+										}
+									}	
+								}
+								transfer_state_to = RAJ
+								add_core_of = RAJ
+							}
+							else = {
+								every_state = {
+									limit = {
+										OR = {
+											state = 1170
+											state = 444
+											state = 445
+											state = 442
+											state = 987
+											state = 1012
+											state = 988
+										}
+										NOT = { is_owned_by = IDN }
+										OWNER = {
+											OR = {
+												tag = POL
+												is_subject_of = POL
+											}
+										}
+									}
+									transfer_state_to = IDN
+									add_core_of = IDN
+								}
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							RAJ = { is_subject_of = POL }
+							IDN = { is_subject_of = POL }
+						}
+					}
+					if = {
+						limit = { RAJ = { is_subject_of = POL } }
+						every_state = {
+							limit = {
+								OR = {
+									state = 998
+									state = 288
+									state = 997
+									state = 996
+									state = 995
+									state = 640
+									state = 1173
+									state = 999
+									state = 993
+								}
+								NOT = { is_owned_by = RAJ }
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+							transfer_state_to = RAJ
+							add_core_of = RAJ
+						}
+					}
+					else = {
+						every_state = {
+							limit = {
+								OR = {
+									state = 998
+									state = 288
+									state = 997
+									state = 996
+									state = 995
+									state = 640
+									state = 1173
+									state = 999
+									state = 993
+								}
+								NOT = { is_owned_by = IDN }
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+							transfer_state_to = IDN
+							add_core_of = IDN
+						}
+					}
+				}
+				if = {
+					limit = {
+						SIA = { is_subject_of = POL }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 869
+								state = 868
+								state = 289
+								state = 724
+								state = 671
+								state = 670
+								state = 286
+								state = 741
+								state = 336
+								state = 1017
+								state = 1021
+								state = 1060
+								state = 1061
+								state = 1062
+								state = 1063
+								state = 1064
+								state = 1065
+								state = 1066
+								state = 1067
+								state = 1068
+								state = 1069
+								state = 1076
+								state = 1077
+								state = 1078
+							}
+							NOT = { is_owned_by = SIA }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = SIA
+						add_core_of = SIA
+					}
+				}
+				if = {
+					limit = {
+						CMP = { is_subject_of = POL }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = CHI
+								is_core_of = GXC
+								is_core_of = YUN	
+								is_core_of = MAN
+								is_core_of = MEN
+								is_core_of = SHX
+								is_core_of = PRC
+								is_core_of = XSM
+								is_core_of = SIK
+								is_core_of = TIB
+								state = 609
+								state = 745
+							}
+							NOT = { state = 1169 }
+							NOT = { state = 434 }
+							NOT = { is_owned_by = CMP }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = CMP
+						add_core_of = CMP
+					}
+				}
+				if = {
+					limit = {
+						JAP = { is_subject_of = POL }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 537
+								state = 655
+								state = 555
+								state = 1169
+								state = 526
+								state = 645
+							}
+							NOT = { is_owned_by = JAP }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = JAP
+						add_core_of = JAP
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							owns_state = 525
+							owns_state = 527
+							owns_state = 1028
+							owns_state = 1029
+							owns_state = 1030
+							owns_state = 1031
+							owns_state = 1161
+							owns_state = 1162
+							owns_state = 1163							
+						}
+					}
+					if = {
+						limit = { KOR = { NOT = { is_subject_of = POL } } }
+						set_autonomy = { target = KOR autonomy_state = autonomy_integrated_puppet }
+						KOR = {
+							inherit_technology = POL
+							add_ideas = idea_POL_polish_protectorate
+							set_party_name = {
+								ideology = neutrality
+								long_name = POL_krw_party_long
+								name = POL_krw_party
+							}	
+							create_country_leader = {
+								name = POL_waclaw_jan_przezdziecki
+								picture = GFX_portrait_POL_waclaw_przezdziecki
+								ideology = despotism
+							}
+							set_cosmetic_tag = KOR_military_protectorate
+						}					
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 525
+								state = 527
+								state = 1028
+								state = 1029
+								state = 1030
+								state = 1031
+								state = 1161
+								state = 1162
+								state = 1163
+							}
+							NOT = { is_owned_by = KOR }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = KOR
+						add_core_of = KOR
+					}
+				}
+				if = {	
+					limit = {
+						OCE = { is_subject_of = POL }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 723
+								state = 284
+								state = 518
+								state = 285
+								state = 517
+								state = 519
+								state = 871
+								state = 522
+								state = 870
+								state = 520
+								state = 872
+								state = 521
+								state = 873
+								state = 674
+								state = 523
+								state = 737
+								state = 634
+								state = 669
+								state = 738
+								state = 668
+								state = 667
+								state = 673
+								state = 335
+								state = 334
+								state = 672
+								state = 333
+								is_core_of = PHI
+								state = 647
+								state = 684
+								state = 638
+								state = 646
+								state = 648
+								state = 633
+								state = 632
+								state = 631
+								state = 629
+								state = 630
+								state = 727
+								state = 630
+								state = 642
+								state = 641
+								state = 726
+								state = 636
+								state = 635
+								state = 734
+								state = 643
+								state = 725
+								state = 639
+								state = 721
+								state = 711
+								state = 712
+								state = 733
+							}
+							NOT = { is_owned_by = OCE }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = OCE
+						add_core_of = OCE
+					}
+				}
+				if = {	
+					limit = {
+						NTA = { is_subject_of = POL }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 699
+								state = 178
+								state = 462
+								state = 783
+								state = 461
+								state = 290
+								state = 513
+								state = 514
+								state = 459
+								state = 460
+								state = 458
+								state = 665
+								state = 697
+							}
+							NOT = { is_owned_by = NTA }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = NTA
+						add_core_of = NTA
+					}
+				}
+				if = {	
+					limit = {
+						NTA = { is_subject_of = POL }
+						NOT = { has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 273
+								state = 448
+								state = 449
+								state = 450
+								state = 451
+								state = 661
+								state = 662
+								state = 663
+								state = 452
+								state = 552
+								state = 447
+								state = 907
+								state = 456
+								state = 457
+							}
+							NOT = { is_owned_by = NTA }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = NTA
+						add_core_of = NTA
+					}
+				}
+				if = {	
+					limit = {
+						LBA = { is_subject_of = POL }
+						has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 452
+								state = 552
+								state = 447
+								state = 907
+								state = 456
+								state = 457
+							}
+							NOT = { is_owned_by = LBA }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = LBA
+						add_core_of = LBA
+					}
+				}
+				if = {	
+					limit = {
+						CTA = { is_subject_of = POL }
+						NOT = { has_completed_focus = POL_pakt_neu_afrika }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 786
+								state = 782
+								state = 557
+								state = 899
+								state = 272
+								state = 701
+								state = 296
+								state = 780
+								state = 700
+								state = 298
+								state = 779
+								state = 556
+								state = 778
+								state = 898
+								state = 274
+								state = 777
+								state = 776
+								state = 558
+								state = 781
+								state = 902
+								state = 900
+								state = 515
+								state = 773
+								state = 297
+								state = 539
+								state = 772
+								state = 796
+								state = 295
+								state = 888
+								state = 538
+								state = 1111
+								state = 1112
+								state = 1113
+								state = 775
+								state = 774
+								state = 660
+								state = 718
+								state = 890
+								state = 546
+								state = 769
+								state = 768
+								state = 548
+								state = 904
+								state = 905
+								state = 547
+								state = 903
+								state = 709
+								state = 906
+								state = 296
+								state = 884
+								state = 886
+								state = 883
+								state = 551
+								state = 767
+								state = 901
+								state = 1102
+								state = 885
+								state = 549
+								state = 887
+								state = 702
+								state = 703
+								state = 705
+							}
+							NOT = { is_owned_by = CTA }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = CTA
+						add_core_of = CTA
+					}
+				}
+				if = {	
+					limit = {
+						CTA = { is_subject_of = POL }
+						NOT = {
+							has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow
+							has_completed_focus = POL_pakt_neu_afrika
+						}
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 550	
+								state = 559
+								state = 844
+								state = 839
+								state = 271
+								state = 837
+								state = 836
+								state = 835
+								state = 840
+								state = 841
+								state = 842
+								state = 843
+								state = 908
+								state = 268
+								state = 269
+								state = 838
+							}
+							NOT = { is_owned_by = CTA }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = CTA
+						add_core_of = CTA
+					}
+				}
+				if = {	
+					limit = {
+						ETH = { is_subject_of = POL }
+						has_completed_focus = POL_odnowienie_poteznej_dynastii_habsburgow
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 838
+								state = 839
+								state = 271
+								state = 837
+								state = 836
+								state = 835
+								state = 840
+								state = 841
+								state = 842
+								state = 843
+								state = 908
+								state = 268
+								state = 559
+								state = 844
+								state = 550
+								state = 268
+								state = 269
+							}
+							NOT = { is_owned_by = ETH }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = ETH
+						add_core_of = ETH
+					}
+				}
+				if = {	
+					limit = {
+						SAP = { is_subject_of = POL }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 681
+								state = 719
+								state = 275
+								state = 893
+								state = 544
+								state = 545
+								state = 542
+								state = 541
+								state = 894
+								state = 895
+								state = 892
+								state = 891
+								state = 540
+								state = 889
+								state = 771
+								state = 896
+								state = 770
+								state = 897
+								state = 543
+								state = 706
+								state = 707
+								state = 704
+								state = 708
+							}
+							NOT = { is_owned_by = SAP }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = SAP
+						add_core_of = SAP
+					}
+				}
+				if = {	
+					limit = {
+						SOA = { is_subject_of = POL }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 953
+								state = 507
+								state = 954
+								state = 949
+								state = 955
+								state = 512
+								state = 950
+								state = 278
+								state = 958
+								state = 511
+								state = 279
+								state = 510
+								state = 956
+								state = 509
+								state = 957
+								state = 960
+								state = 508
+								state = 959
+								state = 952
+								state = 506
+								state = 951
+								state = 300
+								state = 945
+								state = 946
+								state = 301
+								state = 688
+								state = 302
+								state = 487
+								state = 947
+								state = 492
+								state = 494
+								state = 303
+								state = 491
+								state = 490
+								state = 305
+								state = 486
+								state = 306
+								state = 493
+								state = 489
+								state = 307
+								state = 488
+								state = 502
+								state = 503
+								state = 944
+								state = 504
+								state = 280
+								state = 501
+								state = 496
+								state = 500
+								state = 505
+								state = 943
+								state = 499
+								state = 936
+								state = 498
+								state = 935
+								state = 937
+								state = 497
+								state = 941
+								state = 938
+								state = 966
+								state = 965
+								state = 942
+								state = 939
+								state = 968
+								state = 495
+								state = 940
+								state = 964
+								state = 961
+								state = 967
+								state = 969
+								state = 963
+								state = 962
+								state = 948
+								state = 270
+								state = 649
+								state = 695
+								state = 691
+								state = 687
+								state = 309
+								state = 310
+								state = 299
+								state = 720
+							}
+							NOT = { is_owned_by = SOA }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = SOA
+						add_core_of = SOA
+					}
+				}
+				if = {	
+					limit = {
+						COS = { is_subject_of = POL }
+						311 = { NOT = { is_owned_by = COS } }
+					}
+					311 = {
+						if = {
+							limit = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}								
+							}
+							transfer_state_to = COS
+							add_core_of = COS							
+						}
+					}
+				}
+				if = {	
+					limit = {
+						COS = {
+							is_subject_of = POL
+							OR = {
+								NOT = { owns_state = 474 }
+								NOT = { owns_state = 475 }
+							}
+						}
+						OR = {
+							474 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+							475 = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+						}
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 474
+								state = 475
+							}
+							NOT = { is_owned_by = COS }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = COS
+						add_core_of = COS
+					}
+					else_if = {
+						limit = { 
+							NOT = { COS = { is_subject_of = POL } }
+							MEX = {
+								is_subject_of = POL
+								OR = {
+									NOT = { owns_state = 474 }
+									NOT = { owns_state = 475 }
+								}
+							}
+							OR = {
+								474 = {
+									OWNER = {
+										OR = {
+											tag = POL
+											is_subject_of = POL
+										}
+									}
+								}
+								475 = {
+									OWNER = {
+										OR = {
+											tag = POL
+											is_subject_of = POL
+										}
+									}
+								}
+							}
+						}
+						every_state = {
+							limit = {
+								OR = {
+									state = 474
+									state = 475
+								}
+								NOT = { is_owned_by = MEX }
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}
+							}
+							transfer_state_to = MEX
+							add_core_of = MEX
+						}
+					}
+				}
+				if = {	
+					limit = {
+						COS = { is_subject_of = POL }
+						685 = { NOT = { is_owned_by = COS } }
+					}
+					685 = {
+						if = {
+							limit = {
+								OWNER = {
+									OR = {
+										tag = POL
+										is_subject_of = POL
+									}
+								}								
+							}
+							transfer_state_to = COS
+							add_core_of = COS							
+						}
+					}
+				}				
+				if = {	
+					limit = {
+						CUB = { is_subject_of = POL }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 689
+								state = 690
+								state = 693
+								state = 686
+								state = 1183
+								state = 694
+								state = 308
+								state = 692
+							}
+							NOT = { is_owned_by = CUB }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = CUB
+						add_core_of = CUB
+					}
+				}
+				if = {	
+					limit = {
+						CAN = { is_subject_of = POL }
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 463
+								state = 332
+								state = 331
+							}
+							NOT = { is_owned_by = CAN }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = CAN
+						add_core_of = CAN
+					}
+				}
+				if = {	
+					limit = {
+						CZE = { is_subject_of = POL }
+						has_country_flag = POL_czech_refused_handing_slovakia_flag
+						OR = {
+							1116 = {
+								NOT = { is_core_of = POL }
+								NOT = { is_owned_and_controlled_by = CZE }
+							}
+							1117 = {
+								NOT = { is_core_of = POL }
+								NOT = { is_owned_and_controlled_by = CZE }
+							}
+							972 = {
+								NOT = { is_core_of = POL }
+								NOT = { is_owned_and_controlled_by = CZE }
+							}
+							69 = {
+								NOT = { is_core_of = POL }
+								NOT = { is_owned_and_controlled_by = CZE }
+							}
+							74 = {
+								NOT = { is_core_of = POL }
+								NOT = { is_owned_and_controlled_by = CZE }
+							}
+							75 = {
+								NOT = { is_core_of = POL }
+								NOT = { is_owned_and_controlled_by = CZE }
+							}
+							75 = {
+								NOT = { is_core_of = POL }
+								NOT = { is_owned_and_controlled_by = CZE }
+							}														
+						}
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 9
+								state = 69
+								state = 74
+								state = 75
+								state = 972
+								state = 1116
+								state = 1117
+							}
+							NOT = { is_owned_by = CZE }
+							OWNER = {
+								OR = {
+									tag = POL
+									is_subject_of = POL
+								}
+							}
+						}
+						transfer_state_to = CZE
+						add_core_of = CZE
+					}
+				}
+
+				if = {
+					limit = {
+						DCU = { is_subject_of = POL }
+						any_state_of = {
+							target = { 834 192 193 202 1135 203 225 259 1133 197 226 196 200 1134 221 227 228 218 }
+							OWNER = { tag = POL }					
+						}
+					}
+					if = {
+						limit = { has_completed_focus = POL_karadordevic_na_tronie }
+						every_state = {
+							limit = {
+								OR = {
+									state = 196
+									state = 200
+									state = 1134
+									state = 221
+									state = 228
+									state = 227
+								}
+								OWNER = {
+									OR = {
+										tag = POL
+										AND = {
+											is_subject_of = POL
+											NOT = { tag = DCU }
+										}
+									}
+								}								
+							}
+							transfer_state_to = DCU
+						}									
+					}
+					else = {
+						every_state = {
+							limit = {
+								OR = {
+									state = 834
+									state = 192
+									state = 193
+									state = 202
+									state = 1135
+									state = 203
+									state = 225
+									state = 259
+									state = 1133
+									state = 197
+									state = 226
+									state = 196
+									state = 200
+									state = 1134
+									state = 221
+									state = 227
+									state = 228
+									state = 218
+								}
+								OWNER = {
+									OR = {
+										tag = POL
+										AND = {
+											is_subject_of = POL
+											NOT = { tag = DCU }
+										}
+									}
+								}								
+							}
+							transfer_state_to = DCU
+						}	
+					}
+				}
+
+				if = {
+					limit = {
+						CRP = { NOT = { is_subject_of = POL } }
+						137 = { is_owned_by = POL }
+					}
+					CRP = {
+						137 = { add_core_of = CRP transfer_state_to = CRP }
+						inherit_technology = POL
+						add_ideas = idea_POL_polish_protectorate
+						set_party_name = {
+							ideology = neutrality
+							long_name = POL_krw_party_long
+							name = POL_krw_party
+						}	
+						create_country_leader = {
+							name = POL_kazimierz_fabrycy
+							picture = GFX_portrait_POL_kazimierz_fabrycy
+							ideology = despotism
+						}
+					}
+					set_autonomy = { target = CRP autonomy_state = autonomy_integrated_puppet }
+				}	
+				
+				if = {
+					limit = {
+						MOP = { is_subject_of = POL }
+						any_state_of = {
+							target = { 195 216 215 213 146 147 722 1137 1138 219 242 243 241 224 210 209 208 263 246 205 222 220 240 260 265 829 407 406 652 582 573 398 581 825 214 879 351 264 244 247 248 253 223 254 258 257 239 401 251 651 249 399 400 880 397 262 250 255 252 256 833 1136 1139 1150 1152 1153 }
+							OWNER = { tag = POL }										
+						}
+					}
+					if = {
+						limit = { has_completed_focus = POL_karadordevic_na_tronie }
+						every_state = {
+							limit = {
+								OR = {
+									state = 240
+									state = 260
+									state = 265
+									state = 829
+									state = 407
+									state = 406
+									state = 652
+									state = 582
+									state = 573
+									state = 398
+									state = 581
+									state = 825
+									state = 214
+									state = 879
+									state = 351
+									state = 248
+									state = 253
+									state = 254
+									state = 258
+									state = 257
+									state = 239
+									state = 401
+									state = 251
+									state = 651
+									state = 249
+									state = 399
+									state = 400
+									state = 880
+									state = 397
+									state = 262
+									state = 250
+									state = 255
+									state = 252
+									state = 256
+									state = 833
+									state = 245
+									state = 217
+									state = 236
+									state = 1139
+									state = 1150
+									state = 1152
+									state = 1153
+								}
+								OWNER = {
+									OR = {
+										tag = POL
+										AND = {
+											is_subject_of = POL
+											NOT = { tag = MOP }
+										}
+									}
+								}								
+							}
+							transfer_state_to = MOP
+						}									
+					}
+
+					else = {
+						every_state = {
+							limit = {
+								OR = {
+									state = 220
+									state = 223
+									state = 219
+									state = 242
+									state = 243
+									state = 241
+									state = 224
+									state = 210
+									state = 209
+									state = 222
+									state = 208
+									state = 263
+									state = 246
+									state = 205
+									state = 240
+									state = 260
+									state = 265
+									state = 829
+									state = 407
+									state = 406
+									state = 652
+									state = 582
+									state = 573
+									state = 398
+									state = 581
+									state = 825
+									state = 214
+									state = 879
+									state = 351
+									state = 264
+									state = 247
+									state = 248
+									state = 253
+									state = 254
+									state = 258
+									state = 257
+									state = 239
+									state = 401
+									state = 251
+									state = 244
+									state = 651
+									state = 249
+									state = 399
+									state = 400
+									state = 880
+									state = 397
+									state = 262
+									state = 250
+									state = 255
+									state = 252
+									state = 256
+									state = 833
+									state = 245
+									state = 217
+									state = 236
+									state = 1136
+									state = 1139
+									state = 1150
+									state = 1152
+									state = 1153
+								}
+								OWNER = {
+									OR = {
+										tag = POL
+										AND = {
+											is_subject_of = POL
+											NOT = { tag = MOP }
+										}
+									}
+								}								
+							}
+							transfer_state_to = MOP
+						}	
+					}
+
+					if = {
+						limit = {
+							FIN = {
+								exists = yes
+								is_in_faction_with = POL
+							}
+						}
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 195
+									state = 216
+									state = 215
+									state = 213
+									state = 146
+									state = 147
+									state = 722
+									state = 1137
+									state = 1138
+								}
+							}
+							transfer_state_to = FIN
+							add_core_of = FIN
+						}
+						else = {
+							every_owned_state = {
+								limit = {
+									OR = {
+										state = 216
+										state = 215
+										state = 213
+										state = 146
+										state = 147
+										state = 722
+										state = 1137
+										state = 1138
+									}
+								}
+								transfer_state_to = MOP
+								add_core_of = MOP
+							}
+							if = {
+								limit = { NOT = { has_completed_focus = POL_karadordevic_na_tronie } }
+								every_owned_state = {
+									limit = {
+										state = 195
+									}
+									transfer_state_to = MOP
+									add_core_of = MOP
+								}
+							}
+						}
+					}					
+				}	
+				
+				if = {
+					limit = {
+						TCU = { is_subject_of = POL }
+						any_state_of = {
+							target = { 235 232 821 828 827 233 826 231 229 230 238 237 1140 1141 1144 1145 1146 1148 1149 1151 }
+														
+							OWNER = { tag = POL }					
+						}
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								state = 234
+								state = 235
+								state = 232
+								state = 821
+								state = 828
+								state = 827
+								state = 233
+								state = 826
+								state = 231
+								state = 229
+								state = 230
+								state = 238
+								state = 237
+								state = 1140
+								state = 1141
+								state = 1144
+								state = 1145
+								state = 1146
+								state = 1148
+								state = 1149
+								state = 1151
+							}
+							OWNER = {
+								OR = {
+									tag = POL
+									AND = {
+										is_subject_of = POL
+										NOT = { tag = TCU }
+									}
+								}
+							}								
+						}
+						transfer_state_to = TCU
+					}	
+				}			
+				
+				if = {
+					limit = {
+						CAP = { is_subject_of = POL }
+						any_state_of = {
+							target = { 589 586 732 742 405 881 404 585 830 584 832 831 823 402 587 }														
+							OWNER = { tag = POL }		 			
+						}
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								state = 589
+								state = 586
+								state = 732
+								state = 742
+								state = 405
+								state = 881
+								state = 404
+								state = 585
+								state = 830
+								state = 584
+								state = 832
+								state = 831
+								state = 823
+								state = 402
+								state = 587
+							}
+							OWNER = {
+								OR = {
+									tag = POL
+									AND = {
+										is_subject_of = POL
+										NOT = { tag = CAP }
+									}
+								}
+							}								
+						}
+						transfer_state_to = CAP
+					}	
+				}		
+
+				if = {
+					limit = {
+						SYB = { is_subject_of = POL }
+						any_state_of = {
+							target = { 588 654 40 570 882 571 403 590 583 572 653 569 578 577 580 579 824 516 568 878 576 567 575 566 565 564 563 1143 }														
+							OWNER = { tag = POL }							 			
+						}
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								state = 588
+								state = 654
+								state = 40
+								state = 570
+								state = 882
+								state = 571
+								state = 403
+								state = 590
+								state = 583
+								state = 572
+								state = 653
+								state = 569
+								state = 578
+								state = 577
+								state = 580
+								state = 579
+								state = 824
+								state = 516
+								state = 568
+								state = 878
+								state = 576
+								state = 567
+								state = 575
+								state = 566
+								state = 565
+								state = 564
+								state = 563
+								state = 1143
+							}
+							OWNER = {
+								OR = {
+									tag = POL
+									AND = {
+										is_subject_of = POL
+										NOT = { tag = SYB }
+									}
+								}
+							}								
+						}
+						transfer_state_to = SYB
+					}	
+				}		
+				
+				if = {
+					limit = {
+						IFE = { is_subject_of = POL }
+						any_state_of = {
+							target = { 875 637 822 874 644 562 877 876 574 561 1142 1147 655 408 409 560 657 }														
+							OWNER = { tag = POL }			 			 			
+						}
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								state = 875
+								state = 637
+								state = 822
+								state = 874
+								state = 644
+								state = 562
+								state = 877
+								state = 876
+								state = 574
+								state = 561
+								state = 1142
+								state = 1147
+							}
+							OWNER = {
+								OR = {
+									tag = POL
+									AND = {
+										is_subject_of = POL
+										NOT = { tag = IFE }
+									}
+								}
+							}								
+						}
+						transfer_state_to = IFE
+					}	
+				}		
+			
+				if = {
+					limit = {
+						MON = { exists = no }
+						any_owned_state = {
+							OR = {
+								state = 820
+								state = 818
+								state = 330
+								state = 817
+								state = 819
+								state = 1154
+								state = 1155
+							}
+						}
+					}
+					every_state = {
+						limit = {
+							OR = {
+								state = 329
+								state = 820
+								state = 818
+								state = 330
+								state = 817
+								state = 819
+								state = 1154
+								state = 1155
+							}
+						}
+						add_core_of = MON
+					}
+
+					every_owned_state = {
+						limit = {
+							OR = {
+								state = 329
+								state = 820
+								state = 818
+								state = 330
+								state = 817
+								state = 819
+								state = 1154
+								state = 1155
+							}
+						}
+						transfer_state_to = MON
+					}
+
+					set_autonomy = { target = MON autonomy_state = autonomy_integrated_puppet }
+					
+					MON = { 
+						inherit_technology = POL
+						add_ideas = idea_POL_polish_protectorate
+						set_party_name = {
+							ideology = neutrality
+							long_name = POL_krw_party_long
+							name = POL_krw_party
+						}				
+						create_country_leader = {
+							name = POL_zygmunt_podhorski
+							picture = GFX_portrait_POL_zygmunt_podhorski
+							ideology = despotism
+						}
+						set_cosmetic_tag = MON_polish_protectorate
+					}
+				}				
+
+				if = {
+					limit = {
+						MON = { is_subject_of = POL }
+						any_state_of = {
+							target = { 820 818 330 817 819 1154 1155 329 }														
+							OWNER = { tag = POL }			 			 			
+						}
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								state = 329
+								state = 820
+								state = 818
+								state = 330
+								state = 817
+								state = 819
+								state = 1154
+								state = 1155
+							}
+							OWNER = {
+								OR = {
+									tag = POL
+									AND = {
+										is_subject_of = POL
+										NOT = { tag = MON }
+									}
+								}
+							}								
+						}
+						transfer_state_to = MON
+					}	
+				}	
+				
+				if = {
+					limit = {
+						has_completed_focus = POL_pakt_neu_afrika
+						any_state = {
+							OR = {
+								is_owned_by = POL
+								is_owned_by = GER
+							}
+							OR = {
+								state = 719
+								state = 275
+								state = 544
+								state = 542
+								state = 545
+								state = 896
+								state = 981
+								state = 889
+								state = 771
+								state = 770
+								state = 897
+								state = 546
+								state = 890
+								state = 768
+								state = 548
+								state = 718
+								state = 904
+								state = 547
+								state = 905
+								state = 903
+								state = 844
+								state = 559
+								state = 269
+								state = 835
+								state = 836
+								state = 837
+								state = 838
+								state = 271
+								state = 268
+								state = 908
+								state = 550
+								state = 843
+								state = 841
+								state = 840
+								state = 839
+								state = 884
+								state = 885
+								state = 549
+								state = 886
+								state = 883
+								state = 551
+								state = 767
+								state = 457
+								state = 456
+								state = 552
+								state = 907
+								state = 447
+								state = 452
+								state = 543
+								state = 708
+								state = 706
+								state = 707
+								state = 709
+								state = 906
+								state = 769
+								state = 842
+							}							
+						}
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								state = 719
+								state = 275
+								state = 544
+								state = 542
+								state = 545
+								state = 896
+								state = 981
+								state = 889
+								state = 771
+								state = 770
+								state = 897
+								state = 546
+								state = 890
+								state = 768
+								state = 548
+								state = 718
+								state = 904
+								state = 547
+								state = 905
+								state = 903
+								state = 844
+								state = 559
+								state = 269
+								state = 835
+								state = 836
+								state = 837
+								state = 838
+								state = 271
+								state = 268
+								state = 908
+								state = 550
+								state = 843
+								state = 841
+								state = 840
+								state = 839
+								state = 884
+								state = 885
+								state = 549
+								state = 886
+								state = 883
+								state = 551
+								state = 767
+								state = 457
+								state = 456
+								state = 552
+								state = 907
+								state = 447
+								state = 452
+								state = 543
+								state = 708
+								state = 706
+								state = 707
+								state = 709
+								state = 906
+								state = 769
+								state = 842
+							}
+							OWNER = {
+								OR = {
+									tag = POL
+									tag = GER
+								}
+							}								
+						}
+						transfer_state_to = CTA
+						add_core_of = CTA
+					}
+
+					if = {
+						limit = {
+							CTA = { is_subject = no }
+						}
+						set_autonomy = { target = CTA autonomy_state = autonomy_integrated_puppet }
+						CTA = {
+							inherit_technology = POL
+							add_ideas = idea_POL_polish_protectorate
+							set_party_name = {
+								ideology = neutrality
+								long_name = POL_krw_party_long
+								name = POL_krw_party
+							}	
+							create_country_leader = {
+								name = POL_juliusz_zulauf
+								picture = GFX_portrait_POL_juliusz_zulauf
+								ideology = despotism
+							}
+						}							
+					}					
+				}		
+				
+				if = {
+					limit = {
+						has_completed_focus = POL_pakt_neu_afrika
+						any_state = {
+							OR = {
+								is_owned_by = POL
+								is_owned_by = GER
+							}
+							OR = {
+								state = 681
+								state = 893
+								state = 541
+								state = 894
+								state = 895
+								state = 891
+								state = 892
+								state = 540
+								state = 888
+								state = 295
+								state = 538
+								state = 772
+								state = 539
+								state = 1112
+								state = 1113
+								state = 773
+								state = 1111
+								state = 660
+								state = 887
+								state = 774
+								state = 901
+								state = 902
+								state = 558
+								state = 776
+								state = 781
+								state = 778
+								state = 777
+								state = 274
+								state = 779
+								state = 298
+								state = 700
+								state = 780
+								state = 296
+								state = 272
+								state = 701
+								state = 899
+								state = 898
+								state = 775
+								state = 273
+								state = 515
+								state = 514
+								state = 782
+								state = 786
+								state = 557
+								state = 699
+								state = 178
+								state = 462
+								state = 783
+								state = 461
+								state = 290
+								state = 513
+								state = 459
+								state = 460
+								state = 458
+								state = 665
+								state = 448
+								state = 661
+								state = 449
+								state = 662
+								state = 705
+								state = 704
+								state = 703
+								state = 663
+								state = 450
+								state = 451
+								state = 702
+								state = 796
+								state = 297
+								state = 1102
+								state = 900
+								state = 556
+							}							
+						}
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								state = 681
+								state = 893
+								state = 541
+								state = 894
+								state = 895
+								state = 891
+								state = 892
+								state = 540
+								state = 888
+								state = 295
+								state = 538
+								state = 772
+								state = 539
+								state = 1112
+								state = 1113
+								state = 773
+								state = 1111
+								state = 660
+								state = 887
+								state = 774
+								state = 901
+								state = 902
+								state = 558
+								state = 776
+								state = 781
+								state = 778
+								state = 777
+								state = 274
+								state = 779
+								state = 298
+								state = 700
+								state = 780
+								state = 296
+								state = 272
+								state = 701
+								state = 899
+								state = 898
+								state = 775
+								state = 273
+								state = 515
+								state = 514
+								state = 782
+								state = 786
+								state = 557
+								state = 699
+								state = 178
+								state = 462
+								state = 783
+								state = 461
+								state = 290
+								state = 513
+								state = 459
+								state = 460
+								state = 458
+								state = 665
+								state = 448
+								state = 661
+								state = 449
+								state = 662
+								state = 705
+								state = 704
+								state = 703
+								state = 663
+								state = 450
+								state = 451
+								state = 702
+								state = 796
+								state = 297
+								state = 1102
+								state = 900
+								state = 556
+							}
+							OWNER = {
+								OR = {
+									tag = POL
+									tag = GER
+								}
+							}								
+						}
+						transfer_state_to = RKA
+						add_core_of = RKA
+					}
+
+					if = {
+						limit = {
+							RKA = { is_subject = no }
+						}
+						GER = { set_autonomy = { target = RKA autonomy_state = autonomy_integrated_puppet } }
+						RKA = {
+							inherit_technology = GER
+							set_cosmetic_tag = RKA_mittelafrika
+							add_country_leader_role = {
+								character = RKA_heinrich_schnee
+								promote_leader = yes
+								country_leader = {
+									ideology = despotism
+									expire = "1965.1.1.1"
+									traits = { GER_reichskommissar_trait }
+								}
+							}						
+						}							
+					}					
+				}					
+			}
+		}
+	}
+}
+
+POL_recover_east_teritories_RP = {
+	POL_strengthen_resistance = {
+		icon = infiltrate_state
+
+		cost = 50
+		days_remove = 45
+
+		visible = {
+			NOT = { has_country_flag = POL_uprising_started }
+			BLR = { exists = no }
+			UKR = { exists = no }
+		}
+
+		complete_effect = {
+			93 = {
+				add_state_modifier = {
+					modifier = {
+						resistance_target = 0.9
+						resistance_growth = 0.3
+					}
+				}
+			}
+			94 = {
+				add_state_modifier = {
+					modifier = {
+						resistance_target = 0.9
+						resistance_growth = 0.3
+					}
+				}
+			}
+			95 = {
+				add_state_modifier = {
+					modifier = {
+						resistance_target = 0.9
+						resistance_growth = 0.3
+					}
+				}
+			}
+			96 = {
+				add_state_modifier = {
+					modifier = {
+						resistance_target = 0.9
+						resistance_growth = 0.3
+					}
+				}
+			}
+		}
+
+		remove_effect = {
+			93 = {
+				add_state_modifier = {
+					modifier = {
+						resistance_target = -0.9
+						resistance_growth = -0.3
+					}
+				}
+			}
+			94 = {
+				add_state_modifier = {
+					modifier = {
+						resistance_target = -0.9
+						resistance_growth = -0.3
+					}
+				}
+			}
+			95 = {
+				add_state_modifier = {
+					modifier = {
+						resistance_target = -0.9
+						resistance_growth = -0.3
+					}
+				}
+			}
+			96 = {
+				add_state_modifier = {
+					modifier = {
+						resistance_target = -0.9
+						resistance_growth = -0.3
+					}
+				}
+			}
+		}
+	}
+	POL_spread_propaganda = {
+		icon = infiltrate_state
+
+		visible = {
+			NOT = { has_country_flag = POL_uprising_started }
+			BLR = { exists = no }
+			UKR = { exists = no }
+		}
+		custom_cost_trigger = {
+			command_power > 9
+			has_political_power > 49
+		}
+		custom_cost_text = decision_cost_CP_10_pp_50
+		days_remove = 30
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+				add_political_power = -50
+			}
+			93 = {
+				add_state_modifier = {
+					modifier = {
+						compliance_gain = -0.1
+						compliance_growth = -0.25
+					}
+				}
+			}
+			94 = {
+				add_state_modifier = {
+					modifier = {
+						compliance_gain = -0.1
+						compliance_growth = -0.25
+					}
+				}
+			}
+			95 = {
+				add_state_modifier = {
+					modifier = {
+						compliance_gain = -0.1
+						compliance_growth = -0.25
+					}
+				}
+			}
+			96 = {
+				add_state_modifier = {
+					modifier = {
+						compliance_gain = -0.1
+						compliance_growth = -0.25
+					}
+				}
+			}
+		}
+
+		remove_effect = {
+			93 = {
+				add_state_modifier = {
+					modifier = {
+						compliance_gain = 0.1
+						compliance_growth = 0.25
+					}
+				}
+			}
+			94 = {
+				add_state_modifier = {
+					modifier = {
+						compliance_gain = 0.1
+						compliance_growth = 0.25
+					}
+				}
+			}
+			95 = {
+				add_state_modifier = {
+					modifier = {
+						compliance_gain = 0.1
+						compliance_growth = 0.25
+					}
+				}
+			}
+			96 = {
+				add_state_modifier = {
+					modifier = {
+						compliance_gain = 0.1
+						compliance_growth = 0.25
+					}
+				}
+			}
+		}
+	}
+	POL_eliminate_collaborators = {
+		icon = infiltrate_state
+
+		visible = {
+			NOT = { has_country_flag = POL_uprising_started }
+			BLR = { exists = no }
+			UKR = { exists = no }
+		}
+		custom_cost_trigger = {
+			command_power > 24
+			has_political_power > 74
+		}
+		custom_cost_text = decision_cost_CP_25_pp_75
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+				add_political_power = -75
+			}
+			93 = {
+				add_resistance = 10
+				add_compliance = -5
+			}
+			94 = {
+				add_resistance = 10
+				add_compliance = -5
+			}
+			95 = {
+				add_resistance = 10
+				add_compliance = -5
+			}
+			96 = {
+				add_resistance = 10
+				add_compliance = -5
+			}
+		}
+	}
+	POL_start_the_rebellion = {
+		icon = infiltrate_state
+
+		available = {
+			93 = {
+				resistance > 80
+				compliance < 15
+			}
+			94 = {
+				resistance > 80
+				compliance < 15
+			}
+			95 = {
+				resistance > 80
+				compliance < 15
+			}
+			96 = {
+				resistance > 80
+				compliance < 15
+			}
+			SOV = { has_civil_war = no }
+		}
+
+		visible = {
+			BLR = { exists = no }
+			UKR = { exists = no }			
+		}
+
+		cost = 100
+		fire_only_once = yes
+		days_remove = 14
+
+		remove_effect = {
+			transfer_state = 93
+			transfer_state = 94
+			transfer_state = 95
+			transfer_state = 96
+			hidden_effect = {
+				set_technology = {
+					militia_tech = 1
+				}	
+				division_template = {
+					name = "Powstańcy"
+					division_names_group = POL_INF_01
+					regiments = {
+						militia = { x = 0 y = 0 }
+						militia = { x = 0 y = 1 }
+						militia = { x = 0 y = 2 }
+						militia = { x = 0 y = 3 }
+					}
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 93 }
+				create_unit = {
+					division = "name = \"Powstańcy\" division_template = \"Powstańcy\" start_experience_factor = 0.1"
+					count = 3
+					owner = POL
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 94 }
+				create_unit = {
+					division = "name = \"Powstańcy\" division_template = \"Powstańcy\" start_experience_factor = 0.1"
+					count = 3
+					owner = POL
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 95 }
+				create_unit = {
+					division = "name = \"Powstańcy\" division_template = \"Powstańcy\" start_experience_factor = 0.1"
+					count = 3
+					owner = POL
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 96 }
+				create_unit = {
+					division = "name = \"Powstańcy\" division_template = \"Powstańcy\" start_experience_factor = 0.1"
+					count = 3
+					owner = POL
+				}
+			}
+			SOV = {
+				declare_war_on = {
+					target = POL
+					type = take_state
+					generator = { 93 94 95 96 }
+				}
+			}
+			hidden_effect = {
+				set_country_flag = POL_uprising_started
+			}
+		}
+	}
+	POL_hold_the_line = {
+		available = {
+			NOT = {
+				controls_state = 93
+				controls_state = 94
+				controls_state = 95
+				controls_state = 96
+			}
+		}
+
+		days_mission_timeout = 60
+		is_good = yes
+		fire_only_once = yes
+		activation = {
+			has_war_with = SOV
+			has_country_flag = POL_uprising_started
+		}
+
+		complete_effect = {
+			SOV = {
+				transfer_state = 93
+				transfer_state = 94
+				transfer_state = 95
+				transfer_state = 96
+				white_peace = POL
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_war_with = TAN }
+					TAN = { 
+						white_peace = POL
+					}
+				}
+				if = {
+					limit = { has_war_with = MON }
+					MON = { 
+						white_peace = POL
+					}
+				}
+			}
+		}
+
+		timeout_effect = {
+			country_event = rp_poland.323
+		}
+	}
+	POL_end_the_conquest = {
+
+		cost = 0
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = POL_uprising_won_continue
+		}
+
+		complete_effect = {
+			every_controlled_state = {
+				limit = {
+					OR = {
+						state = 199
+						state = 198
+						state = 201
+						state = 194
+						state = 204
+						state = 206
+						state = 207
+					}
+				}
+				transfer_state_to = POL
+			}
+			if = {
+				limit = {
+					controls_state = 199
+					controls_state = 198
+					controls_state = 201
+					controls_state = 194
+					controls_state = 204
+					controls_state = 206
+					controls_state = 207
+				}
+				add_timed_idea = {
+					idea = POL_idea_uprising_total_victory
+					days = 150
+				}
+				else = {
+					add_timed_idea = {
+						idea = POL_idea_uprising_won
+						days = 120
+					}
+				}
+			}
+			white_peace = SOV
+			white_peace = TAN
+			white_peace = MON
+			set_truce = {
+				target = SOV
+				days = 545
+			}
+		}
+	}
+	POL_strike_eastward = {
+		icon = generic_tank
+
+		visible = {
+			OR = {
+				BLR = { exists = yes }
+				UKR = { exists = yes }
+			}
+		}
+
+		cost = 75
+		days_remove = 50
+		fire_only_once = yes
+
+		remove_effect = {
+			if = {
+				limit = { BLR = { exists = yes } }
+					declare_war_on = {
+						target = BLR
+						type = annex_everything
+					}				
+			}
+			if = {
+				limit = { UKR = { exists = yes } }
+					declare_war_on = {
+						target = UKR
+						type = annex_everything
+					}				
+			}			
+		}
+	}
+}
+
+POL_formable_eternal_empire_cat = {
+	POL_form_eternal_empire_decision = {
+
+		icon = GFX_decision_generic_form_nation
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 333
+				state = 336
+				state = 787
+				state = 441
+				state = 440
+				state = 439
+				state = 433
+				state = 443
+				state = 428
+				state = 437
+				state = 438
+				state = 787
+				state = 436
+				state = 429
+				state = 426
+				state = 427
+				state = 425
+				state = 424
+				state = 423
+				state = 435
+				state = 431
+				state = 430
+				state = 432
+				state = 434
+				state = 985
+				state = 723
+				state = 284
+				state = 518
+				state = 285
+				state = 517
+				state = 519
+				state = 871
+				state = 522
+				state = 870
+				state = 520
+				state = 872
+				state = 521
+				state = 873
+				state = 674
+				state = 523
+				state = 737
+				state = 634
+				state = 979
+				state = 275
+				state = 719
+				state = 681
+				state = 893
+				state = 541
+				state = 894
+				state = 895
+				state = 442
+				state = 444
+				state = 445
+				state = 990
+				state = 984
+				state = 983
+				state = 982
+				state = 991
+				state = 1170
+				state = 1012
+				state = 988
+				state = 987
+				state = 1171
+				state = 989
+				state = 986
+				state = 1172
+				state = 998
+				state = 288
+				state = 997
+				state = 640
+				state = 999
+				state = 993
+				state = 1173
+				state = 995
+				state = 996
+				state = 994
+			}
+		}
+
+		on_map_mode = decision_view_only
+		
+		available = {
+			ENR = { is_subject_of = POL }
+
+			CAN = { is_subject_of = POL }
+
+			custom_trigger_tooltip = {
+				tooltip = POL_form_eternal_empire_required_states_tt
+				owns_state = 333
+				owns_state = 336
+				owns_state = 787
+				owns_state = 441
+				owns_state = 440
+				owns_state = 439
+				owns_state = 433
+				owns_state = 443
+				owns_state = 428
+				owns_state = 437
+				owns_state = 438
+				owns_state = 787
+				owns_state = 436
+				owns_state = 429
+				owns_state = 426
+				owns_state = 427
+				owns_state = 425
+				owns_state = 424
+				owns_state = 423
+				owns_state = 435
+				owns_state = 431
+				owns_state = 430
+				owns_state = 432
+				owns_state = 434
+				owns_state = 985
+				owns_state = 723
+				owns_state = 284
+				owns_state = 518
+				owns_state = 285
+				owns_state = 517
+				owns_state = 519
+				owns_state = 871
+				owns_state = 522
+				owns_state = 870
+				owns_state = 520
+				owns_state = 872
+				owns_state = 521
+				owns_state = 873
+				owns_state = 674
+				owns_state = 523
+				owns_state = 737
+				owns_state = 634
+				owns_state = 979
+				owns_state = 275
+				owns_state = 719
+				owns_state = 681
+				owns_state = 893
+				owns_state = 541
+				owns_state = 894
+				owns_state = 895
+				owns_state = 442
+				owns_state = 444
+				owns_state = 445
+				owns_state = 990
+				owns_state = 984
+				owns_state = 983
+				owns_state = 982
+				owns_state = 991
+				owns_state = 1170
+				owns_state = 1012
+				owns_state = 988
+				owns_state = 987
+				owns_state = 1171
+				owns_state = 989
+				owns_state = 986
+				owns_state = 1172
+				owns_state = 998
+				owns_state = 288
+				owns_state = 997
+				owns_state = 640
+				owns_state = 999
+				owns_state = 993
+				owns_state = 1173
+				owns_state = 995
+				owns_state = 996
+				owns_state = 994
+			}
+		}
+
+		cost = 0
+		fire_only_once = yes
+
+		complete_effect = {
+			annex_country = {
+				target = ENR
+			}
+			annex_country = {
+				target = CAN
+			}
+			every_owned_state = {
+				limit = {
+					OR = {
+						is_core_of = ENR
+						is_core_of = CAN
+					}
+				}
+				add_core_of = POL
+			}
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 333
+						state = 336
+						state = 787
+						state = 441
+						state = 440
+						state = 439
+						state = 433
+						state = 443
+						state = 428
+						state = 437
+						state = 438
+						state = 787
+						state = 436
+						state = 429
+						state = 426
+						state = 427
+						state = 425
+						state = 424
+						state = 423
+						state = 435
+						state = 431
+						state = 430
+						state = 432
+						state = 434
+						state = 985
+						state = 723
+						state = 284
+						state = 518
+						state = 285
+						state = 517
+						state = 519
+						state = 871
+						state = 522
+						state = 870
+						state = 520
+						state = 872
+						state = 521
+						state = 873
+						state = 674
+						state = 523
+						state = 737
+						state = 634
+						state = 979
+						state = 275
+						state = 719
+						state = 681
+						state = 893
+						state = 541
+						state = 894
+						state = 895
+						state = 933
+						state = 442
+						state = 444
+						state = 445
+						state = 990
+						state = 984
+						state = 983
+						state = 982
+						state = 991
+						state = 1170
+						state = 1012
+						state = 988
+						state = 987
+						state = 1171
+						state = 989
+						state = 986
+						state = 1172
+						state = 998
+						state = 288
+						state = 997
+						state = 640
+						state = 999
+						state = 993
+						state = 1173
+						state = 995
+						state = 996
+						state = 994
+					}
+				}
+				add_compliance = 65
+			}
+			set_cosmetic_tag = POL_eternal_empire
+		}
+	}
+}
+
+POL_formable_zapadoslavia_cat = {
+	POL_form_zapadoslavia_decision = {
+
+		icon = generic_form_nation
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 807
+				state = 86
+				state = 982
+				state = 98
+				state = 87
+				state = 10
+				state = 90
+				state = 762
+				state = 88
+				state = 1083
+				state = 92
+				state = 97
+				state = 1085
+				state = 91
+				state = 89
+				state = 1084
+				state = 93
+				state = 94
+				state = 95
+				state = 1187	##Added##
+				state = 96
+				state = 784
+				state = 73
+				state = 71
+				state = 664
+				state = 70
+				state = 72
+				state = 74
+				state = 75
+				state = 1116
+				state = 9
+				state = 972
+				state = 69
+				state = 1082
+				state = 43
+				state = 154
+				state = 973
+				state = 974
+				state = 155
+				state = 102
+				state = 853
+				state = 103
+				state = 163
+				state = 852
+				state = 736
+				state = 109
+				state = 45
+				state = 764
+				state = 107
+				state = 104
+				state = 804
+				state = 105
+				state = 108
+				state = 803
+				state = 802
+				state = 106
+				state = 970
+				state = 934
+				state = 44
+				state = 82
+				state = 83
+				state = 1120
+				state = 76
+				state = 84
+				state = 199
+				state = 198
+				state = 201
+				state = 194
+				state = 206
+				state = 204
+				state = 207
+				state = 834
+				state = 192
+				state = 197
+				state = 226
+				state = 1133
+				state = 203
+				state = 202
+				state = 259
+				state = 225
+				state = 1135
+				state = 193	
+				state = 241
+				state = 1136
+				state = 210
+				state = 209
+				state = 208
+				state = 195
+				state = 244
+				state = 263
+				state = 246
+				state = 242
+				state = 243
+				state = 224
+				state = 220
+				state = 222
+				state = 223
+				state = 205
+				state = 219
+				state = 247
+				state = 264
+				state = 1117
+				state = 1122
+				state = 1126
+				state = 1124
+				state = 1125
+				state = 1123
+				state = 1121
+				state = 1127
+			}
+		}
+
+		on_map_mode = decision_view_only
+
+		available = {
+			custom_trigger_tooltip = {
+                tooltip = POL_controls_all_required_territories_tt
+				controls_state = 807
+				controls_state = 86
+				controls_state = 1082
+				controls_state = 98
+				controls_state = 87
+				controls_state = 10
+				controls_state = 90
+				controls_state = 762
+				controls_state = 88
+				controls_state = 1083
+				controls_state = 92
+				controls_state = 97
+				controls_state = 1085
+				controls_state = 91
+				controls_state = 89
+				controls_state = 1084
+				controls_state = 93
+				controls_state = 94
+				controls_state = 95
+				controls_state = 1187	##Added##
+				controls_state = 96
+				controls_state = 784
+				controls_state = 73
+				controls_state = 71
+				controls_state = 664
+				controls_state = 70
+				controls_state = 72
+				controls_state = 74
+				controls_state = 75
+				controls_state = 1116
+				controls_state = 9
+				controls_state = 972
+				controls_state = 69
+				controls_state = 43
+				controls_state = 154
+				controls_state = 973
+				controls_state = 974
+				controls_state = 155
+				controls_state = 102
+				controls_state = 853
+				controls_state = 103
+				controls_state = 163
+				controls_state = 852
+				controls_state = 736
+				controls_state = 109
+				controls_state = 45
+				controls_state = 764
+				controls_state = 107
+				controls_state = 104
+				controls_state = 804
+				controls_state = 105
+				controls_state = 108
+				controls_state = 803
+				controls_state = 802
+				controls_state = 106
+				controls_state = 970
+				controls_state = 934
+				controls_state = 44
+				controls_state = 82
+				controls_state = 83
+				controls_state = 1120
+				controls_state = 76
+				controls_state = 84
+				controls_state = 199
+				controls_state = 198
+				controls_state = 201
+				controls_state = 194
+				controls_state = 206
+				controls_state = 204
+				controls_state = 207
+				controls_state = 834
+				controls_state = 192
+				controls_state = 197
+				controls_state = 226
+				controls_state = 1133
+				controls_state = 203
+				controls_state = 202
+				controls_state = 259
+				controls_state = 225
+				controls_state = 1135
+				controls_state = 193	
+				controls_state = 241
+				controls_state = 1136
+				controls_state = 210
+				controls_state = 209
+				controls_state = 208
+				controls_state = 195
+				controls_state = 244
+				controls_state = 263
+				controls_state = 246
+				controls_state = 242
+				controls_state = 243
+				controls_state = 224
+				controls_state = 220
+				controls_state = 222
+				controls_state = 223
+				controls_state = 205
+				controls_state = 219
+				controls_state = 247
+				controls_state = 264
+				controls_state = 1122
+				controls_state = 1117
+				controls_state = 1126
+				controls_state = 1124
+				controls_state = 1125
+				controls_state = 1123
+				controls_state = 1121
+				controls_state = 1127
+            }
+		}
+
+        cost = 0
+        fire_only_once = yes
+
+		complete_effect = {
+			every_controlled_state = {
+				limit = {
+					OR = {
+						state = 807
+						state = 86
+						state = 1082
+						state = 98
+						state = 87
+						state = 10
+						state = 90
+						state = 762
+						state = 88
+						state = 1083
+						state = 92
+						state = 97
+						state = 1085
+						state = 91
+						state = 89
+						state = 1084
+						state = 93
+						state = 94
+						state = 95
+						state = 1187	##Added##
+						state = 96
+						state = 784
+						state = 73
+						state = 71
+						state = 664
+						state = 70
+						state = 72
+						state = 74
+						state = 75
+						state = 1116
+						state = 9
+						state = 972
+						state = 69
+						state = 43
+						state = 154
+						state = 973
+						state = 974
+						state = 155
+						state = 102
+						state = 853
+						state = 103
+						state = 163
+						state = 852
+						state = 736
+						state = 109
+						state = 45
+						state = 764
+						state = 107
+						state = 104
+						state = 804
+						state = 105
+						state = 108
+						state = 803
+						state = 802
+						state = 106
+						state = 970
+						state = 934
+						state = 44
+						state = 82
+						state = 83
+						state = 1120
+						state = 76
+						state = 84
+						state = 199
+						state = 198
+						state = 201
+						state = 194
+						state = 206
+						state = 204
+						state = 207
+						state = 834
+						state = 192
+						state = 197
+						state = 226
+						state = 1133
+						state = 203
+						state = 202
+						state = 259
+						state = 225
+						state = 1135
+						state = 193	
+						state = 241
+						state = 1136
+						state = 210
+						state = 209
+						state = 208
+						state = 195
+						state = 244
+						state = 263
+						state = 246
+						state = 242
+						state = 243
+						state = 224
+						state = 220
+						state = 222
+						state = 223
+						state = 205
+						state = 219
+						state = 247
+						state = 264
+						state = 1117
+						state = 1122
+						state = 1126
+						state = 1124
+						state = 1125
+						state = 1123
+						state = 1121
+						state = 1127
+					}
+				}
+				add_core_of = POL
+			}
+			set_cosmetic_tag = POL_ZAPADOSLAVIA
+			set_country_flag = POL_formed_zapadoslavia
+		}
+	}
+}
+
+POL_diplomatic_negotiations_cat = {
+	POL_diplomatic_negotiations_rr_decisions = {
+
+		icon = GFX_decision_hol_exchange_intelligence_data
+
+		state_target = europe
+		on_map_mode = map_and_decisions_view
+		fire_only_once = yes
+		days_remove = 15
+		target_trigger = {
+			FROM = {
+				is_capital = yes
+				OWNER = {
+					has_idea = anti_soviet_pact
+					OR = {
+						tag = YUG
+						tag = BUL
+						tag = ROM
+						tag = HUN
+						tag = LAT
+						tag = EST
+						tag = FIN
+					}
+				}
+			}
+		}
+
+		cost = 30
+
+		remove_effect = {
+			FROM.OWNER = {
+				country_event = { id = rp_poland.350 hours = 6 }
+			}
+		}
+	}
+}
+
+RP_POL_sway_the_electors_category = {
+	RP_POL_sway_the_electors = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+
+		targets = { SAX BAY WUR RHI HES HAN THU SHL MEK }
+
+		on_map_mode = decision_view_only
+		target_non_existing = yes
+
+		cost = 25
+		fire_only_once = yes
+		days_remove = 15		
+		
+		remove_effect = {
+			FROM = {
+				country_event = rp_poland.396
+			}
+		}
+	}
+}
+
+RP_form_hre_category = {
+	RP_form_hre_decision = {
+		available = {
+			# Germany
+			custom_trigger_tooltip = {
+				tooltip = form_country_germany_required_states_tt
+				controls_state = 51
+				controls_state = 42
+				controls_state = 1086
+				controls_state = 1087
+				controls_state = 1088
+				controls_state = 1089
+				controls_state = 56
+				controls_state = 1094
+				controls_state = 57
+				controls_state = 55
+				controls_state = 50
+				controls_state = 978
+				controls_state = 59
+				controls_state = 58
+				controls_state = 909
+				controls_state = 60
+				controls_state = 54
+				controls_state = 52
+				controls_state = 1090
+				controls_state = 53
+				controls_state = 61
+				controls_state = 64
+				controls_state = 1091
+				controls_state = 1092
+				controls_state = 65
+				controls_state = 1097
+				controls_state = 62
+				controls_state = 68
+				controls_state = 66
+				controls_state = 1095
+				controls_state = 67
+				controls_state = 63
+				controls_state = 1093
+				controls_state = 1096
+				controls_state = 1184
+				controls_state = 1185
+				controls_state = 5
+				controls_state = 763
+				controls_state = 1186
+			}
+
+			controls_state = 8
+			controls_state = 28
+			controls_state = 735
+			controls_state = 1108
+			controls_state = 1109
+			controls_state = 69
+			controls_state = 972
+			controls_state = 1116
+			controls_state = 1117
+			controls_state = 9
+			controls_state = 75
+			controls_state = 74
+			controls_state = 158
+			controls_state = 1114
+			controls_state = 159
+			controls_state = 39
+			controls_state = 850
+			controls_state = 160
+			controls_state = 161
+			controls_state = 162
+			controls_state = 736
+			controls_state = 852
+			controls_state = 102
+			controls_state = 853
+			controls_state = 1123
+
+			# Switzerland
+			custom_trigger_tooltip = {
+				tooltip = form_country_switzerland_required_states_tt
+				controls_state = 3 #Swiss Plateau
+				controls_state = 151 #Eastern Swiss Alps
+				controls_state = 845 #Jura Mountains
+				controls_state = 847 #Western Swiss Alps
+				controls_state = 846 #Ticino
+			}
+
+			# Austria
+			custom_trigger_tooltip = {
+				tooltip = form_country_austria_required_states_tt
+				controls_state = 848
+				controls_state = 153
+				controls_state = 152
+				controls_state = 4
+				controls_state = 975
+				controls_state = 976
+				controls_state = 1115
+			}
+
+			# Netherlands
+			custom_trigger_tooltip = {
+				tooltip = form_eu_netherlands_required_states_tt
+				controls_state = 7
+				controls_state = 35
+				controls_state = 36
+				controls_state = 1098
+				controls_state = 1099				
+			}
+
+			# Belgium
+			custom_trigger_tooltip = {
+				tooltip = form_eu_belgium_required_states_tt
+				controls_state = 6
+				controls_state = 34
+				controls_state = 977
+				controls_state = 980
+				controls_state = 1100
+				controls_state = 1101
+			}
+		}	
+		
+		fire_only_once = yes
+
+		complete_effect = {
+
+			set_cosmetic_tag = HRE_UNIFIED
+
+			8 = { add_core_of = ROOT } #Luxembourg
+			28 = { add_core_of = ROOT } #Alsace
+			735 = { add_core_of = ROOT } #Savoy
+			1108 = { add_core_of = ROOT }
+			1109 = { add_core_of = ROOT }
+			158 = { add_core_of = ROOT } #Piedmont
+			1114 = { add_core_of = ROOT }
+			159 = { add_core_of = ROOT } #Lombardy
+			39 = { add_core_of = ROOT } #South Tyrol
+			160 = { add_core_of = ROOT } #Veneto
+			161 = { add_core_of = ROOT } #Emilia Romagna
+			162 = { add_core_of = ROOT } #Tuscany
+			736 = { add_core_of = ROOT } #Litorale
+			850 = { add_core_of = ROOT } #Trentino
+			852 = { add_core_of = ROOT } #Istria
+			102 = { add_core_of = ROOT } #North Slovenia
+			853 = { add_core_of = ROOT } #Ljubljana
+			1123 = { add_core_of = ROOT }
+
+			#Czechoslovakia, not all
+			69 = { add_core_of = ROOT } #Sudetenland
+			972 = { add_core_of = ROOT } #South Sudetenland
+			1116 = { add_core_of = ROOT }
+			1117 = { add_core_of = ROOT }
+			9 = { add_core_of = ROOT } #Bohemia
+			72 = { add_core_of = ROOT }
+			75 = { add_core_of = ROOT } #Moravia
+			74 = { add_core_of = ROOT } #East Sudetenland
+
+			#Germany
+			custom_effect_tooltip = form_country_germany_coring_states_tt
+			hidden_effect = {
+				51 = { add_core_of = ROOT } # Rhineland
+				42 = { add_core_of = ROOT } # Moselland
+				1086 = { add_core_of = ROOT }
+				1087 = { add_core_of = ROOT }
+				1088 = { add_core_of = ROOT }
+				1089 = { add_core_of = ROOT }
+				56 = { add_core_of = ROOT } # Weser-ems
+				1094 = { add_core_of = ROOT }
+				57 = { add_core_of = ROOT } # Westfalen
+				55 = { add_core_of = ROOT } # Hessen
+				50 = { add_core_of = ROOT } # Wurttemberg
+				978 = { add_core_of = ROOT } # Baden
+				59 = { add_core_of = ROOT } # Hannover
+				58 = { add_core_of = ROOT } # Holstein
+				909 = { add_core_of = ROOT } # Schleswig
+				60 = { add_core_of = ROOT } # Thuringia
+				54 = { add_core_of = ROOT } # Franken
+				52 = { add_core_of = ROOT } # Oberbayern
+				1090 = { add_core_of = ROOT }
+				53 = { add_core_of = ROOT } # Niederbayern
+				61 = { add_core_of = ROOT } # Mecklenburg
+				64 = { add_core_of = ROOT } # Brandenberg
+				1091 = { add_core_of = ROOT }
+				1092 = { add_core_of = ROOT }
+				65 = { add_core_of = ROOT } # Sachsen
+				1097 = { add_core_of = ROOT }
+				62 = { add_core_of = ROOT } # Vorpommern
+				68 = { add_core_of = ROOT } # Ostmark
+				66 = { add_core_of = ROOT } # Niederschlesien
+				1095 = { add_core_of = ROOT }
+				67 = { add_core_of = ROOT } # Oberschlesien
+				63 = { add_core_of = ROOT } # Hinterpommern
+				1093 = { add_core_of = ROOT }
+				1096 = { add_core_of = ROOT }
+				1184 = { add_core_of = ROOT }
+				1185 = { add_core_of = ROOT }
+				5 = { add_core_of = ROOT }
+				763 = { add_core_of = ROOT }
+				1186 = { add_core_of = ROOT }				
+			}
+
+			# Switzerland
+			custom_effect_tooltip = form_country_switzerland_coring_states_tt
+			hidden_effect = {
+				3 = { add_core_of = ROOT }
+				151 = { add_core_of = ROOT }
+				845 = { add_core_of = ROOT }
+				847 = { add_core_of = ROOT }
+				846 = { add_core_of = ROOT }
+			}
+
+			# Austria
+			custom_effect_tooltip = form_country_austria_coring_states_tt
+			hidden_effect = {
+				848 = { add_core_of = ROOT }
+				153 = { add_core_of = ROOT }
+				152 = { add_core_of = ROOT }
+				4 = { add_core_of = ROOT }
+				975 = { add_core_of = ROOT }
+				976 = { add_core_of = ROOT }
+				1115 = { add_core_of = ROOT }
+			}
+
+			# Netherlands
+			custom_effect_tooltip = form_eu_netherlands_coring_states_tt
+			hidden_effect = {
+				7 = { add_core_of = ROOT }
+				35 = { add_core_of = ROOT }
+				36 = { add_core_of = ROOT }
+				1098 = { add_core_of = ROOT }
+				1099 = { add_core_of = ROOT }				
+			}
+
+			# Belgium
+			custom_effect_tooltip = form_eu_belgium_coring_states_tt
+			hidden_effect = {
+				6 = { add_core_of = ROOT }
+				34 = { add_core_of = ROOT }
+				977 = { add_core_of = ROOT }
+				980 = { add_core_of = ROOT }
+				1100 = { add_core_of = ROOT }
+				1101 = { add_core_of = ROOT }
+			}
+
+			hidden_effect = {
+				news_event = { id = wtt_news.70 hours = 6 }
+				set_global_flag = form_hre_flag
+			}
+		}		
+	}
+}
+
+RP_expand_the_university_category = {
+	RP_expand_the_university_start = {
+		icon = generic_research
+
+		modifier = { civilian_factory_use = 2 }
+	
+		fire_only_once = yes
+		
+		days_remove = 50
+
+		cost = 25
+
+		remove_effect = {
+			add_dynamic_modifier = { modifier = dynamic_modifier_POL_university_expanded }
+			set_country_flag = expand_the_university_start_flag
+			set_variable = { POL_university_expansion_var_1 = 2 }
+			set_variable = { POL_university_expansion_var_2 = 2 }
+		}
+	}
+
+	RP_expand_the_university_medical_department = {
+		icon = generic_research
+
+		visible = {
+			has_country_flag = expand_the_university_start_flag
+			NOT = { has_country_flag = expand_the_university_department_1_flag }
+		}
+
+		modifier = { civilian_factory_use = 2 }
+	
+		fire_only_once = yes
+		
+		days_remove = 50
+
+		cost = 25
+
+		complete_effect = {
+			set_country_flag = expand_the_university_department_1_flag
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = dynamic_modifier_POL_university_expanded_tt
+			add_to_variable = { POL_university_expanded_monthly_population_var = 0.1 tooltip = monthly_population_tt }
+			add_to_variable = { POL_university_expanded_army_org_regain_var = 0.05 tooltip = army_org_regain_tt }
+			custom_effect_tooltip = only_one_can_be_choosen_tt
+			set_country_flag = expand_the_university_department_2_flag
+			set_variable = { POL_university_expansion_var_1 = 3 }
+			set_variable = { POL_university_expansion_var_2 = 3 }			
+		}		
+	}	
+
+	RP_expand_the_university_administration_department = {
+		icon = generic_research
+
+		visible = {
+			has_country_flag = expand_the_university_start_flag
+			NOT = { has_country_flag = expand_the_university_department_1_flag }
+		}
+
+		modifier = { civilian_factory_use = 2 }
+	
+		fire_only_once = yes
+		
+		days_remove = 50
+
+		cost = 25
+
+		complete_effect = {
+			set_country_flag = expand_the_university_department_1_flag
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = dynamic_modifier_POL_university_expanded_tt
+			add_to_variable = { POL_university_expanded_political_power_factor_var = 0.03 tooltip = political_power_factor_tt }
+			add_to_variable = { POL_university_expanded_political_advisor_cost_factor_var = -0.1 tooltip = political_advisor_cost_factor_tt }
+			custom_effect_tooltip = only_one_can_be_choosen_tt
+			set_country_flag = expand_the_university_department_2_flag
+			set_variable = { POL_university_expansion_var_1 = 3 }
+			set_variable = { POL_university_expansion_var_2 = 3 }			
+		}			
+	}	
+
+	RP_expand_the_university_biology_department = {
+		icon = generic_research
+
+		visible = {
+			has_country_flag = expand_the_university_department_2_flag
+			NOT = { has_country_flag = expand_the_university_department_3_flag }
+		}
+
+		modifier = { civilian_factory_use = 2 }
+	
+		fire_only_once = yes
+		
+		days_remove = 50
+
+		cost = 25
+
+		complete_effect = {
+			set_country_flag = expand_the_university_department_3_flag
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = dynamic_modifier_POL_university_expanded_tt
+			add_to_variable = { POL_university_expanded_experience_loss_factor_var = -0.1 tooltip = experience_loss_factor_tt }
+			add_to_variable = { POL_university_expanded_monthly_population_var = 0.05 tooltip = monthly_population_tt }
+			custom_effect_tooltip = only_one_can_be_choosen_tt
+			set_country_flag = expand_the_university_department_4_flag
+			set_variable = { POL_university_expansion_var_1 = 4 }
+			set_variable = { POL_university_expansion_var_2 = 4 }			
+		}			
+	}		
+
+	RP_expand_the_university_chemical_department = {
+		icon = generic_research
+
+		visible = {
+			has_country_flag = expand_the_university_department_2_flag
+			NOT = { has_country_flag = expand_the_university_department_3_flag }
+		}
+
+		modifier = { civilian_factory_use = 2 }
+	
+		fire_only_once = yes
+		
+		days_remove = 50
+
+		cost = 25
+
+		complete_effect = {
+			set_country_flag = expand_the_university_department_3_flag
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = dynamic_modifier_POL_university_expanded_tt
+			add_to_variable = { POL_university_expanded_local_resources_factor_var = 0.05 tooltip = local_resources_factor_tt }
+			add_to_variable = { POL_university_expanded_production_speed_synthetic_refinery_factor_var = 0.1 tooltip = production_speed_synthetic_refinery_factor_tt }
+			custom_effect_tooltip = only_one_can_be_choosen_tt
+			set_country_flag = expand_the_university_department_4_flag
+			set_variable = { POL_university_expansion_var_1 = 4 }
+			set_variable = { POL_university_expansion_var_2 = 4 }			
+		}			
+	}		
+
+	RP_expand_the_university_mathematic_department = {
+		icon = generic_research
+
+		visible = {
+			has_country_flag = expand_the_university_department_4_flag
+			NOT = { has_country_flag = expand_the_university_department_5_flag }
+		}
+
+		modifier = { civilian_factory_use = 2 }
+	
+		fire_only_once = yes
+		
+		days_remove = 50
+
+		cost = 25
+
+		complete_effect = {		
+			set_country_flag = expand_the_university_department_5_flag
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = dynamic_modifier_POL_university_expanded_tt
+			add_to_variable = { POL_university_expanded_research_speed_factor_var = 0.05 tooltip = research_speed_factor_tt }
+			add_to_variable = { POL_university_expanded_special_project_speed_factor_var = 0.05 tooltip = special_project_speed_factor_tt }	
+			custom_effect_tooltip = only_one_can_be_choosen_tt
+			set_country_flag = expand_the_university_department_6_flag
+			set_variable = { POL_university_expansion_var_1 = 5 }			
+		}			
+	}			
+
+	RP_expand_the_university_economic_department = {
+		icon = generic_research
+
+		visible = {
+			has_country_flag = expand_the_university_department_4_flag
+			NOT = { has_country_flag = expand_the_university_department_5_flag }
+		}
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+	
+		fire_only_once = yes
+		
+		days_remove = 50
+
+		cost = 25
+
+		complete_effect = {
+			set_country_flag = expand_the_university_department_5_flag
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = dynamic_modifier_POL_university_expanded_tt
+			add_to_variable = { POL_university_expanded_research_speed_factor_var = 0.02 tooltip = research_speed_factor_tt }
+			add_to_variable = { POL_university_expanded_industrial_capacity_factory_var = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { POL_university_expanded_industrial_capacity_dockyard_var = 0.05 tooltip = industrial_capacity_dockyard_tt }		
+			custom_effect_tooltip = only_one_can_be_choosen_tt
+			set_country_flag = expand_the_university_department_6_flag
+			set_variable = { POL_university_expansion_var_1 = 5 }		
+		}		
+	}			
+
+	RP_expand_the_university_end = {
+		icon = generic_research
+
+		visible = {
+			has_country_flag = expand_the_university_department_6_flag
+		}
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+	
+		fire_only_once = yes
+		
+		days_remove = 50
+
+		cost = 25
+
+		remove_effect = {
+			custom_effect_tooltip = dynamic_modifier_POL_university_expanded_tt
+			add_to_variable = { POL_university_expanded_research_speed_factor_var = 0.05 tooltip = research_speed_factor_tt }
+			add_to_variable = { POL_university_expanded_special_project_speed_factor_var = 0.1 tooltip = special_project_speed_factor_tt }	
+			set_country_flag = expand_the_university_department_6_flag
+			custom_effect_tooltip = end_of_decision_tt
+		}		
+	}				
+}
+
+RP_imperial_submission_decisions_category = {
+	RP_spread_monarchist_sentiment_decision = {
+		icon = eng_propaganda_campaigns
+
+		visible = { FRA = { NOT = { has_country_flag = banned_neutrality_flag } } }
+
+		days_re_enable = 50
+		days_remove = 25
+
+		cost = 50
+
+		remove_effect = {
+			FRA = {
+				add_popularity = {
+					ideology = neutrality
+					popularity = 0.05
+				}
+			}
+		}
+
+		ai_will_do = { base = 5 }
+	}
+
+	RP_discredit_ROOT_government_decision = {
+		icon = eng_propaganda_campaigns
+
+		visible = { FRA = { NOT = { has_country_flag = banned_neutrality_flag } } }
+
+		days_re_enable = 50
+		days_remove = 25
+
+		cost = 50
+
+		remove_effect = {
+			FRA = {
+				add_popularity = {
+					ideology = FRA
+					popularity = -0.05
+				}
+			}
+		}
+
+		ai_will_do = { base = 5 }
+	}	
+
+	RP_destroy_dissident_forces_decision = {
+		icon = eng_propaganda_campaigns
+
+		visible = { FRA = { NOT = { has_country_flag = banned_neutrality_flag } } }
+
+		days_re_enable = 50
+		days_remove = 25
+
+		cost = 50
+
+		remove_effect = {
+			FRA = {
+				add_popularity = {
+					ideology = fascism
+					popularity = -0.05
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = -0.05
+				}				
+			}
+		}
+
+		ai_will_do = { base = 5 }
+	}	
+
+	RP_prepare_for_intervention = {
+		icon = GFX_decision_poland_Virtuti_Militari
+
+		available = { has_completed_focus = POL_obalenie_zgromadzenia_narodowego_we_francji }
+
+		cost = 25
+
+		fire_only_once = yes
+
+		complete_effect = {
+			give_military_access = FRA
+			FRA = {
+			    give_military_access = POL
+				diplomatic_relation = { country = POL relation = guarantee active = yes }
+		    }
+		}
+
+		ai_will_do = { base = 100 }
+	}
+
+	RP_inevitable_french_civil_war_mission = {
+		icon = generic_ignite_civil_war
+
+		available = { hidden_trigger = { always = no } }
+
+		is_good = no
+		days_mission_timeout = 60
+
+		activation = { always = no }
+
+		timeout_effect = {		
+			country_event = { id = rp_poland.414 days = 1 }
+			FRA = {
+				set_variable = {
+					FRA_civil_war_size_var = {
+						value = 1
+						subtract = FRA.party_popularity@neutrality
+						subtract = FRA_temp_civil_war_var
+					}
+				}
+				if = {
+					limit = { has_government = democratic }
+					start_civil_war = {
+						ruling_party = neutrality
+						ideology = democratic
+						size = FRA_civil_war_size_var
+						states = all
+						states_filter = {
+							NOT = {
+								state = 1105
+								state = 29
+								state = 785
+								state = 18
+								state = 1106
+								state = 1104
+							}
+						}
+						keep_unit_leaders_trigger = {
+							has_character_flag = monarchist_sympathizer_flag
+						}
+
+						hidden_effect = {
+							set_popularities = {
+								democratic = 70
+								communism = 10
+								fascism = 20
+							}			
+							
+							if = {
+								limit = { has_idea = FRA_disjointed_government }
+								remove_ideas = FRA_disjointed_government
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = { has_government = communism }
+					start_civil_war = {
+						ruling_party = neutrality
+						ideology = communism
+						size = FRA_civil_war_size_var
+						states = all
+						states_filter = {
+							NOT = {
+								state = 1105
+								state = 29
+								state = 785
+								state = 18
+								state = 1106
+								state = 1104
+							}
+						}
+						keep_unit_leaders_trigger = {
+							has_character_flag = monarchist_sympathizer_flag
+						}
+
+						hidden_effect = {
+							set_popularities = {
+								democratic = 20
+								communism = 70
+								fascism = 10
+							}							
+						}						
+					}					
+				}	
+				else = {
+					start_civil_war = {
+						ruling_party = neutrality
+						ideology = fascism
+						size = FRA_civil_war_size_var
+						states = all
+						states_filter = {
+							NOT = {
+								state = 1105
+								state = 29
+								state = 785
+								state = 18
+								state = 1106
+								state = 1104
+							}
+						}
+						keep_unit_leaders_trigger = {
+							has_character_flag = monarchist_sympathizer_flag
+						}
+
+						hidden_effect = {
+							set_popularities = {
+								democratic = 10
+								communism = 10
+								fascism = 80
+							}							
+						}						
+					}					
+				}
+
+				hidden_effect = {
+					set_popularities = {
+						neutrality = 85
+						fascism = 10
+						democratic = 5
+					}
+					set_party_name = {
+						ideology = neutrality
+						long_name = FRA_bonepartist_party_long
+						name = FRA_bonepartist_party
+					}
+					add_country_leader_role = {
+						character = POL_charles_colonna_walewski
+						promote_leader = yes
+						country_leader = { ideology = monarchism }
+					}						
+					set_cosmetic_tag = FRA_THIRD_EMPIRE								
+				}	
+			}
+		}
+	}
+
+	RP_supply_monarchists_with_weapons_decision = {
+		icon = generic_prepare_civil_war
+
+		visible = { has_active_mission = RP_inevitable_french_civil_war_mission }
+
+		custom_cost_trigger = {
+			has_equipment = { infantry_equipment > 999 }
+			has_political_power > 24
+		}
+		custom_cost_text = decision_cost_ie_1000_pp_25
+		ai_hint_pp_cost = 25
+
+		fire_only_once = yes
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			add_political_power = -25
+			hidden_effect = {
+				FRA = { add_to_temp_variable = { FRA_temp_civil_war_var = 0.05 } }
+			}
+		}
+
+		ai_will_do = { base = 100 }
+	}
+
+	RP_convince_republican_generals_to_support_our_cause_decision = {
+		icon = generic_military
+
+		visible = { has_active_mission = RP_inevitable_french_civil_war_mission }
+		
+		custom_cost_trigger = { command_power > 49 }
+		custom_cost_text = decision_cost_CP_50
+
+		fire_only_once = yes
+
+		complete_effect = {
+			add_command_power = -50
+			custom_override_tooltip = {
+				tooltip = RP_convince_republican_generals_tt
+				FRA = {
+					every_army_leader = {
+						random_select_amount = 4
+						limit = { NOT = { has_character_flag = monarchist_sympathizer_flag } }
+						set_character_flag = monarchist_sympathizer_flag
+					}
+					add_to_temp_variable = { FRA_temp_civil_war_var = 0.05 }
+				}					
+			}
+		}
+
+		ai_will_do = { base = 100 }
+	}
+}
+
+political_actions = {
+	RP_FRA_ban_monarchist_parties = {
+		icon = generic_civil_support
+
+		allowed = { tag = FRA }
+
+		visible = {
+			POL = { has_completed_focus = POL_vive_l_empereur }
+			NOT = { has_country_flag = banned_neutrality_flag }
+		}
+
+		modifier = {
+			neutrality_drift = -0.05
+		}
+
+		fire_only_once = yes
+
+		days_remove = -1
+		cost = 100
+		
+		complete_effect = {
+			remove_ideas = idea_POL_imperial_submission
+			set_country_flag = banned_neutrality_flag
+			POL = { country_event = { id = rp_poland.413 hours = 12 } }
+		}		
+
+		ai_will_do = {
+			base = 8
+			modifier = {
+				factor = 0
+				OR = {
+					has_game_rule = {
+						rule = FRA_ai_behavior
+						option = ORLEANIST
+					}
+					has_game_rule = {
+						rule = FRA_ai_behavior
+						option = LEGITIMIST
+					}
+					has_game_rule = {
+						rule = FRA_ai_behavior
+						option = LEGITIMIST
+					}		
+					has_country_flag = FRA_AI_ORLEANIST
+					has_country_flag = FRA_AI_LEGITIMIST
+					has_country_flag = FRA_AI_BONAPARTIST								
+				}
+			}
+		}
+	}
+}
+
+RP_union_la_franco_polonaise_decisions_category = {
+	RP_restructure_the_imperial_army_decision = {
+		icon = generic_army_support
+
+		custom_cost_trigger = {
+			command_power > 25
+			has_political_power > 50
+		}
+
+		custom_cost_text = decision_cost_CP_25_pp_50
+
+		fire_only_once = yes
+		days_remove = 45
+
+		modifier = {
+			army_attack_factor = -0.1
+			army_defence_factor = -0.1
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				add_political_power = -25
+				add_command_power = -50
+			}
+		}
+
+		remove_effect = {
+			swap_ideas = {
+				remove_idea = idea_POL_army_in_chaos
+				add_idea = idea_POL_imperial_guard
+			}
+		}
+	}
+
+	RP_government_reform_decision = {
+		icon = generic_political_discourse
+
+		available = { has_completed_focus = POL_konstytucja_ludwikowska }
+
+		fire_only_once = yes
+		cost = 50
+		days_remove = 40
+
+		modifier = {
+			political_power_factor = -0.15
+			stability_factor = -0.1
+		}
+
+		remove_effect = {
+			remove_ideas = FRA_disjointed_government
+		}
+	}
+	
+	RP_currency_reform_decision = {
+		icon = hol_attract_foreign_investors
+
+		available = { has_completed_focus = POL_konstytucja_ludwikowska }
+		
+		fire_only_once = yes
+		cost = 50
+		days_remove = 35
+
+		modifier = {
+			consumer_goods_factor = 0.2
+		}
+
+		remove_effect = {
+			remove_ideas = idea_POL_currency_catastrophe
+		}
+	}
+	
+	RP_agrarian_reform_decision = {
+		icon = POL_organize_strike_two
+
+		available = { has_completed_focus = POL_konstytucja_ludwikowska }
+
+		fire_only_once = yes
+		cost = 75
+		days_remove = 50
+
+		remove_effect = {
+			add_stability = 0.10
+			remove_ideas = idea_POL_economic_disparity
+			random_owned_controlled_state = {
+				prioritize = { 31 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 32 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 17 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 97 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 1083 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}	
+}
+
+RP_restoring_the_old_glory_decisions_category = {
+	RP_second_peninsular_war_decision = {
+		icon = generic_army_support
+
+		available = { NOT = { has_country_flag = RP_preparing_for_napoleonic_war_flag } }
+
+		fire_only_once = yes
+		cost = 25
+		days_remove = 75		
+
+		complete_effect = { set_country_flag = RP_preparing_for_napoleonic_war_flag }
+
+		remove_effect = {
+			clr_country_flag = RP_preparing_for_napoleonic_war_flag
+			set_country_flag = RP_spanish_protectorate_napoleon_flag
+			unlock_decision_tooltip = POL_protektorat_spain
+			if = {
+				limit = {
+					country_exists = SPD
+					NOT = {
+						has_war_with = SPD
+						SPD = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = SPD
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = SPA
+					NOT = {
+						has_war_with = SPA
+						SPA = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = SPA
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = SPB
+					NOT = {
+						has_war_with = SPB
+						SPB = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = SPB
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = SPR
+					NOT = {
+						has_war_with = SPR
+						SPR = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = SPR
+				} 
+			}	
+			if = {
+				limit = {
+					country_exists = POR
+					NOT = {
+						has_war_with = POR
+						POR = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = POR
+				} 
+			}				
+		}
+	}
+
+	RP_never_again_waterloo_war_decision = {
+		icon = generic_army_support
+
+		available = { NOT = { has_country_flag = RP_preparing_for_napoleonic_war_flag } }
+
+		fire_only_once = yes
+		cost = 25
+		days_remove = 75		
+
+		complete_effect = { set_country_flag = RP_preparing_for_napoleonic_war_flag }
+
+		remove_effect = {
+			clr_country_flag = RP_preparing_for_napoleonic_war_flag
+			if = {
+				limit = {
+					country_exists = BEL
+					NOT = {
+						has_war_with = BEL
+						BEL = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = BEL
+				} 
+			}			
+			if = {
+				limit = {
+					country_exists = HOL
+					NOT = {
+						has_war_with = HOL
+						HOL = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = HOL
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = LUX
+					NOT = {
+						has_war_with = LUX
+						LUX = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = LUX
+				} 
+			}
+		}
+	}	
+
+	RP_the_true_enemy_is_above_us_decision = {
+		icon = generic_army_support
+
+		available = { NOT = { has_country_flag = RP_preparing_for_napoleonic_war_flag } }
+
+		fire_only_once = yes
+		cost = 25
+		days_remove = 75		
+
+		complete_effect = { set_country_flag = RP_preparing_for_napoleonic_war_flag }
+
+		remove_effect = {
+			clr_country_flag = RP_preparing_for_napoleonic_war_flag
+			set_country_flag = RP_england_protectorate_napoleon_flag
+			unlock_decision_tooltip = POL_protektorat_british
+			if = {
+				limit = {
+					country_exists = ENG
+					NOT = {
+						has_war_with = ENG
+						ENG = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = ENG
+				} 
+			}				
+		}
+	}		
+
+	RP_preemptive_war_decision = {
+		icon = generic_army_support
+
+		available = { NOT = { has_country_flag = RP_preparing_for_napoleonic_war_flag } }
+
+		fire_only_once = yes
+		cost = 25
+		days_remove = 75		
+
+		complete_effect = { set_country_flag = RP_preparing_for_napoleonic_war_flag }
+
+		remove_effect = {
+			clr_country_flag = RP_preparing_for_napoleonic_war_flag
+			set_country_flag = RP_german_protectorates_napoleon_flag
+			unlock_decision_category_tooltip = POL_germanskie_protektoraty
+			if = {
+				limit = {
+					country_exists = GER
+					NOT = {
+						has_war_with = GER
+						GER = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = GER
+				} 
+			}				
+		}
+	}	
+	
+	RP_third_polish_war_decision = {
+		icon = generic_army_support
+
+		available = { NOT = { has_country_flag = RP_preparing_for_napoleonic_war_flag } }
+
+		fire_only_once = yes
+		cost = 25
+		days_remove = 75		
+
+		complete_effect = { set_country_flag = RP_preparing_for_napoleonic_war_flag }
+
+		remove_effect = {
+			clr_country_flag = RP_preparing_for_napoleonic_war_flag
+			if = {
+				limit = { NOT = { has_country_flag = POL_irkuck_revolt_started } }
+				country_event = rp_poland.126
+			}
+			else = {
+				if = {
+					limit = {
+						country_exists = SOV
+						NOT = {
+							has_war_with = SOV
+							SOV = { is_subject_of = ROOT }
+						}
+					}
+					create_wargoal = {
+						type = annex_everything
+						target = SOV
+					} 
+				}			
+			}
+		}
+	}	
+
+	RP_angry_tiger_plan_decision = {
+		icon = generic_army_support
+
+		available = { NOT = { has_country_flag = RP_preparing_for_napoleonic_war_flag } }
+
+		fire_only_once = yes
+		cost = 25
+		days_remove = 75		
+
+		complete_effect = { set_country_flag = RP_preparing_for_napoleonic_war_flag }
+
+		remove_effect = {
+			clr_country_flag = RP_preparing_for_napoleonic_war_flag
+			set_country_flag = RP_india_protectorate_napoleon_flag
+			unlock_decision_tooltip = POL_protektorat_indie
+			if = {
+				limit = {
+					country_exists = RAJ
+					NOT = {
+						has_war_with = RAJ
+						RAJ = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = RAJ
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = PAK
+					NOT = {
+						has_war_with = PAK
+						PAK = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = PAK
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = BAN
+					NOT = {
+						has_war_with = BAN
+						BAN = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = BAN
+				} 
+			}						
+		}
+	}	
+
+	RP_great_wall_plan_decision = {
+		icon = generic_army_support
+
+		available = { NOT = { has_country_flag = RP_preparing_for_napoleonic_war_flag } }
+
+		fire_only_once = yes
+		cost = 25
+		days_remove = 75		
+
+		complete_effect = { set_country_flag = RP_preparing_for_napoleonic_war_flag }
+
+		remove_effect = {
+			clr_country_flag = RP_preparing_for_napoleonic_war_flag
+			if = {
+				limit = {
+					country_exists = CHI
+					NOT = {
+						has_war_with = CHI
+						CHI = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = CHI
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = PRC
+					NOT = {
+						has_war_with = PRC
+						PRC = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = PRC
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = GDC
+					NOT = {
+						has_war_with = GDC
+						GDC = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = GDC
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = GXC
+					NOT = {
+						has_war_with = GXC
+						GXC = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = GXC
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = YUN
+					NOT = {
+						has_war_with = YUN
+						YUN = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = YUN
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = SIC
+					NOT = {
+						has_war_with = SIC
+						SIC = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = SIC
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = XIC
+					NOT = {
+						has_war_with = XIC
+						XIC = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = XIC
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = SND
+					NOT = {
+						has_war_with = SND
+						SND = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = SND
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = HBC
+					NOT = {
+						has_war_with = HBC
+						HBC = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = HBC
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = SHX
+					NOT = {
+						has_war_with = SHX
+						SHX = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = SHX
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = NXM
+					NOT = {
+						has_war_with = NXM
+						NXM = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = NXM
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = GSM
+					NOT = {
+						has_war_with = GSM
+						GSM = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = GSM
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = XSM
+					NOT = {
+						has_war_with = XSM
+						XSM = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = XSM
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = KHM
+					NOT = {
+						has_war_with = KHM
+						KHM = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = KHM
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = SIK
+					NOT = {
+						has_war_with = SIK
+						SIK = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = SIK
+				} 
+			}			
+		}
+	}	
+	
+	RP_the_louisiana_plan_decision = {
+		icon = generic_army_support
+
+		available = { NOT = { has_country_flag = RP_preparing_for_napoleonic_war_flag } }
+
+		fire_only_once = yes
+		cost = 25
+		days_remove = 75		
+
+		complete_effect = { set_country_flag = RP_preparing_for_napoleonic_war_flag }
+
+		remove_effect = {
+			clr_country_flag = RP_preparing_for_napoleonic_war_flag
+			if = {
+				limit = {
+					country_exists = USA
+					NOT = {
+						has_war_with = USA
+						USA = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = USA
+				} 
+			}
+			if = {
+				limit = {
+					country_exists = CAN
+					NOT = {
+						has_war_with = CAN
+						CAN = { is_subject_of = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = CAN
+				} 
+			}			
+		}
+	}		
+}

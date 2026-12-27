@@ -1,0 +1,436 @@
+POL_fight_against_monarchy_in_LIT_cat = {
+
+	POL_suppress_monarchist_sentiment = {	
+
+		icon = decision_generic_nationalism
+
+		available = {
+			#NOT = { has_active_mission = POL_growing_monarchist_sentiment }
+			custom_trigger_tooltip = {
+				tooltip = has_monarchy_support_1_tt
+				check_variable = {
+					monarchist_support > 0
+				}
+			}
+			hidden_trigger = { is_ai = no }
+		}
+		
+		targets = {
+			LIT
+		}
+
+		target_trigger = {
+			POL_is_valid_to_reject_monarchy = yes
+		}
+
+		fire_only_once = no
+		days_remove = 20
+
+		cost = 50
+
+		remove_effect = {
+			custom_effect_tooltip = remove_10_monarchy_tt
+			ROOT = {
+				add_to_variable = {
+					var = monarchist_support
+					value = -10
+				}
+				clamp_variable = {
+					var = monarchist_support
+					min = 0
+					max = 100
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	POL_ban_monarchist_propaganda = {
+
+		icon = decision_generic_nationalism
+
+		available = {
+			has_decision = POL_suppress_monarchist_sentiment
+			custom_trigger_tooltip = {
+				tooltip = has_monarchy_support_10_tt
+				check_variable = {
+					monarchist_support > 9
+				}
+			}
+			hidden_trigger = { is_ai = no }
+		}
+		
+		cancel_trigger = {
+			hidden_trigger ={
+				POL_is_valid_to_reject_monarchy = no
+			}
+		}
+
+		target_trigger = {
+			POL_is_valid_to_reject_monarchy = yes
+		}
+		
+		
+		visible = {
+			
+		}
+		
+		fire_only_once = no
+		days_remove = 20
+
+		cost = 50
+
+		remove_effect = {
+			custom_effect_tooltip = remove_10_monarchy_tt
+				add_to_variable = {
+					var = monarchist_support
+					value = -10
+				}
+				clamp_variable = {
+					var = monarchist_support
+					min = 0
+					max = 100
+				}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	POL_root_out_monarchists = {
+
+		icon = generic_prepare_civil_war
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = has_monarchy_support_25_tt
+				check_variable = {
+					monarchist_support > 24
+				}
+			}
+		}
+		
+		target_trigger = {
+			POL_is_valid_to_reject_monarchy = yes
+		}
+
+		cancel_trigger = {
+			hidden_trigger ={
+				POL_is_valid_to_reject_monarchy = no
+			}
+		}
+		
+		visible = {
+			
+		}
+		
+		fire_only_once = no
+		days_remove = 25
+
+		custom_cost_trigger = {
+			command_power > 49
+		}
+		custom_cost_text = decision_cost_CP_50
+		
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -50
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = remove_10_monarchy_tt
+				add_to_variable = {
+					var = monarchist_support
+					value = -10
+				}
+				clamp_variable = {
+					var = monarchist_support
+					min = 0
+					max = 100
+				}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	POL_anti_monarchist_purge = {
+
+		icon = decision_generic_nationalism
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = has_monarchy_support_25_tt
+				check_variable = {
+					monarchist_support > 24
+				}
+			}
+		}
+		
+		cancel_trigger = {
+			hidden_trigger ={
+				POL_is_valid_to_reject_monarchy = no
+			}
+		}
+
+		target_trigger = {
+			POL_is_valid_to_reject_monarchy = yes
+		}
+		
+		
+		visible = {
+			
+		}
+		
+		fire_only_once = no
+		days_remove = 25
+
+		custom_cost_trigger = {
+			command_power > 49
+			has_political_power > 24
+		}
+		custom_cost_text = decision_cost_CP_50_pp_50
+		
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -50
+				add_political_power = -25
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = remove_20_monarchy_tt
+			add_to_variable = {
+				var = monarchist_support
+				value = -20
+			}
+			clamp_variable = {
+				var = monarchist_support
+				min = 0
+				max = 100
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	POL_ban_polish_imports = {
+
+		icon = generic_break_treaty
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = has_monarchy_support_25_tt
+				check_variable = {
+					monarchist_support > 24
+				}
+			}
+		}
+		
+		cancel_trigger = {
+			hidden_trigger ={
+				POL_is_valid_to_reject_monarchy = no
+			}
+		}
+
+		targets = {
+			LIT
+		}
+
+		target_trigger = {
+			POL_is_valid_to_reject_monarchy = yes
+		}
+		
+		visible = {
+			
+		}
+		
+		fire_only_once = no
+		days_remove = 45
+
+		custom_cost_trigger = {
+			always = yes
+		}
+		custom_cost_text = decision_cost_civ_factory_3
+		
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = remove_15_monarchy_tt
+			add_to_variable = {
+				var = monarchist_support
+				value = -15
+			}
+			clamp_variable = {
+				var = monarchist_support
+				min = 0
+				max = 100
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	POL_skirmish_with_monarchist_militants = {
+
+		icon = generic_prepare_civil_war
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = has_monarchy_support_80_tt
+				check_variable = {
+					monarchist_support > 79
+				}
+			}
+		}
+		
+		cancel_trigger = {
+			hidden_trigger ={
+				POL_is_valid_to_reject_monarchy = no
+			}
+		}
+
+		target_trigger = {
+			POL_is_valid_to_reject_monarchy = yes
+		}
+		
+		visible = {
+
+		}
+
+		fire_only_once = no
+		days_remove = 30
+
+		custom_cost_trigger = {
+			has_equipment = { infantry_equipment > 499 }
+		}
+		custom_cost_text = decision_cost_ie_500
+		
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = remove_20_monarchy_tt
+			add_to_variable = {
+				var = monarchist_support
+				value = -20
+			}
+			clamp_variable = {
+				var = monarchist_support
+				min = 0
+				max = 100
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	POL_monarchist_civil_war = {
+
+		icon = generic_ignite_civil_war
+
+		allowed = {
+			always = no
+		}
+		
+		fire_only_once = yes
+
+		cost = 50
+		
+		complete_effect = {
+			POL_monarchist_civil_war_effect = yes
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	POL_ban_monarchists = {
+
+		icon = eng_propaganda_campaigns
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = has_monarchy_support_lessthan_20_tt
+				check_variable = {
+					monarchist_support < 19
+				}
+			}
+			hidden_trigger = { is_ai = no }
+		}
+
+		targets = {
+			LIT
+		}
+
+		target_trigger = {
+			POL_is_valid_to_reject_monarchy = yes
+		}
+		
+		cancel_trigger = {
+			hidden_trigger ={
+				OR = {
+					has_country_flag = POL_banned_monarchy_flag
+					has_completed_focus = LIT_a_king_for_our_people
+					has_completed_focus = LIT_support_monarchism_in_POL
+					has_country_flag = achievement_POL_elected_monarch
+					AND = {
+						original_tag = LIT 
+						POL = { has_country_flag = attempted_royal_takeover_in_LIT }
+					}
+					AND = {
+						original_tag = POL 
+						LIT = { has_country_flag = attempted_royal_takeover_in_POL }
+					}
+					AND = {
+						original_tag = CZE 
+						POL = { has_country_flag = attempted_royal_takeover_in_CZE }
+					}
+					AND = {
+						original_tag = ROM 
+						POL = { has_country_flag = attempted_royal_takeover_in_ROM }
+					}
+				}
+			}
+		}
+		
+		fire_only_once = yes
+
+		cost = 20
+
+		days_remove = 15
+
+		remove_effect = {
+			custom_effect_tooltip = monarchy_banned_tt
+			FROM = {
+				country_event = NSB_poland_monarchist_events.2
+			}
+			hidden_effect = {
+				set_country_flag = POL_banned_monarchy_flag
+			}
+		}
+
+		ai_will_do = {
+			base = 1000
+		} 
+	}
+}

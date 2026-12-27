@@ -1,0 +1,607 @@
+POL_disable_sfastika_category = {
+
+	icon = CHL_hispanic_unity_decisions
+
+	priority = {
+		base = 20
+	}
+
+	allowed = {
+		original_tag = POL
+	}
+}
+
+RP_prestigious_projects_category = {
+	icon = NOR_monarchist_prep
+
+	allowed = { tag = POL }
+
+	priority = 5
+}
+
+POL_Promethean_Program_category = {
+
+	icon = sov_great_patriotic_war
+
+	picture = GFX_decision_cat_poland_promethean_program
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		NOT = { is_in_faction_with = SOV }
+		NOT = { is_subject_of = SOV }
+		SOV = { is_puppet = no }
+	}
+	
+}
+
+POL_secure_austria_hungary_borders = {
+
+	icon = decision_category_army_reform
+
+	picture = GFX_decision_poland_austrowegry
+	
+	visible = {
+		has_completed_focus = POL_gospodarka_srodkowej_europy
+	}
+	
+}
+
+POL_Slovakian_Problem_category = {
+
+	icon = decision_category_army_reform
+
+	picture = GFX_decision_poland_slovak
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		OR = {
+			has_completed_focus = POL_porzucenie_gdanska
+			has_completed_focus = POL_ostatnia_przeszkoda
+		}
+	}
+	
+}
+
+RP_maritime_and_colonial_league_decisions_category = {
+	icon = generic_independence
+	picture = GFX_decision_cat_poland_maritime_colonial_league
+
+	allowed = { original_tag = POL }
+	visible = { has_completed_focus = POL_morska_kompania_krolewska }
+}
+
+POL_Autonomy_category = {
+
+	icon = GFX_decision_category_generic_political_actions
+
+	picture = GFX_decision_poland_autonomia
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+        OR = {
+			12 = { is_controlled_by = POL }
+			13 = { is_controlled_by = POL }
+			202 = { is_controlled_by = POL }
+			206 = { is_controlled_by = POL }
+		}
+	}
+	
+}
+
+POL_Krolewskie_Miasta_category = {
+
+	icon = GFX_decision_category_generic_industry
+
+	picture = GFX_decision_poland_poznan
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+        has_completed_focus = POL_poznan_ze_statusem_krolewskiego_miasta
+	}
+	
+}
+
+POL_Krolewskie_Miasta_Wilno_category = {
+
+	icon = GFX_decision_category_generic_industry
+
+	picture = GFX_decision_poland_wilno
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+        has_completed_focus = POL_wilno_ze_statusem_krolewskiego_miasta
+	}
+	
+}
+
+POL_Krolewskie_Miasta_Gdansk_category = {
+
+	icon = GFX_decision_category_generic_industry
+
+	picture = GFX_decision_poland_gdansk
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+        85 = { is_controlled_by = POL }
+	}
+	
+}
+
+POL_Krolewskie_Miasta_Warsaw_category = {
+
+	icon = GFX_decision_category_generic_industry
+
+	picture = GFX_decision_poland_warsaw
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+        has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+	}
+	
+}
+
+POL_Krolewskie_Miasta_Lwow_category = {
+
+	icon = GFX_decision_category_generic_industry
+
+	picture = GFX_decision_poland_lwow
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+        has_completed_focus = POL_wyrownany_stan_gospodarczy_krolestwa
+	}
+	
+}
+
+POL_zachodnie_protektoraty = {
+
+	icon = generic_independence
+
+	picture = GFX_decision_cat_poland_interwencja_francuska
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_protektoraty_zachodnie
+	}
+	
+}
+
+POL_protectorates_german = {
+
+	icon = eng_move_to_secure_the_dominions
+
+	picture = GFX_decision_cat_picture_government_in_exile
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_protektoraty_zachodnie
+		NOT = { has_completed_focus = POL_wettyn_na_tronie }
+	}
+}
+
+POL_protectorates_northern_and_southern = {
+
+	icon = generic_monarchism
+
+	picture = GFX_decision_cat_picture_NOR_monarchism
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_protektoraty_polnocne_i_poludniowe
+	}
+}
+
+POL_protektoraty_wschodnie_decision = {
+
+	icon = generic_independence
+
+	picture = GFX_decision_cat_poland_interwencja_francuska
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_protektoraty_wschodnie
+		NOT = { has_completed_focus = POL_romanow_na_tronie }
+	}
+}
+
+POL_protectorates_america = {
+
+	icon = eng_move_to_secure_the_dominions
+
+	picture = GFX_decision_cat_picture_PER_unified_peru_bolivia
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_protektoraty_amerykanskie
+	}
+}
+
+POL_protectorates_usa = {
+
+	icon = usa_congress
+
+	picture = GFX_decision_cat_pax_in_usa
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_protektoraty_amerykanskie
+	}
+}
+
+POL_protectorates_middle_east_and_asia = {
+
+	icon = eng_move_to_secure_the_dominions
+
+	picture = GFX_decision_cat_generic_persian_empire
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_protektoraty_bliski_wschod_i_azja
+	}
+}
+
+POL_protectorates_africa = {
+
+	icon = ETH_orginization_of_african_unity
+
+	picture = GFX_decision_cat_picture_generic_african_unity
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_protektoraty_afrykanskie
+		NOT = { has_completed_focus = POL_pakt_wettyn_hohenzoller }
+	}
+}
+
+POL_germanskie_protektoraty = {
+	icon = generic_independence
+	picture = GFX_decision_cat_interwencja_niemcy
+
+	allowed = { original_tag = POL }
+	
+	visible = { has_country_flag = RP_german_protectorates_napoleon_flag }
+}
+
+POL_protektorat_wojny_napoleona = {
+	icon = generic_independence
+	picture = GFX_decision_cat_interwencja_narodow
+
+	allowed = { original_tag = POL }
+	
+	visible = { has_completed_focus = POL_cesarz_francuzow_i_polakow }
+}
+
+POL_protektorat_stany_zjednoczone = {
+
+	icon = usa_congress
+
+	picture = GFX_decision_cat_pax_in_usa
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_plan_swallow_tea
+	}
+	
+}
+
+POL_uk_under_windsor = {
+
+	icon = eng_move_to_secure_the_dominions
+
+	picture = GFX_decision_cat_picture_fatherland_front
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_odzyskac_co_nasze
+	}
+	
+}
+
+POL_ita_under_pol = {
+
+	icon = generic_monarchism
+
+	picture = GFX_decision_cat_picture_ITA_colonial_management
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_wenecja_albo_wojna
+	}
+	
+}
+
+POL_romanow_under_pol = {
+
+	icon = generic_independence
+
+	picture = GFX_decision_cat_poland_interwencja_francuska
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_rozkaz_66
+	}
+	
+}
+
+POL_the_rule_power_balance_decision_category = {
+	allowed = { original_tag = POL }
+	
+	visible = {
+		has_completed_focus = POL_wybor_krola
+		NOT = { has_completed_focus = POL_bonaparte_na_tronie }
+	}
+}
+
+POL_prepare_coup_in_bulgaria_RP = {
+	
+	icon = spr_the_seeds_of_revolution
+
+	allowed = {
+		original_tag = POL
+	}
+
+	visible = {
+		has_completed_focus = POL_przygotuj_zamach_stanu_w_bulgarii
+		NOT = { has_completed_focus = POL_wywolanie_wojny_domowej }
+	}
+
+	priority = 10
+}
+
+POL_integrate_conquered_teritories_RP = {
+	
+	icon = SOV_merge_designers
+
+	allowed = {
+		original_tag = POL
+	}
+
+	visible = {
+		has_completed_focus = POL_integracja_zdobytych_terenow
+	}
+
+	priority = 10
+}
+
+POL_protectorate_portugal_RP = {
+	
+	icon = generic_independence
+
+	allowed = {
+		original_tag = POL
+	}
+
+	visible = {
+		has_completed_focus = POL_przywrocenie_monarchii_w_portugalii
+	}
+}
+
+POL_recover_east_teritories_RP = {
+	
+	icon = generic_independence
+
+	picture = GFX_decision_cat_pax_in_sov
+
+	allowed = {
+		tag = POL
+	}
+
+	visible = {
+		has_completed_focus = POL_odzyskanie_zagrabionych_terenow
+		SOV = { exists = yes }
+		NOT = { has_country_flag = RP_intervened_in_soviet_civil_war_flag }
+	}
+}
+
+POL_formable_eternal_empire_cat = {
+	
+	icon = GER_weltpolitik
+
+	picture = GFX_decision_cat_picture_ARG_international_loan_decisions
+
+	allowed = {
+		tag = POL
+	}
+
+	visible = {
+		has_completed_focus = POL_wieczne_imperium
+	}
+}
+
+POL_formable_zapadoslavia_cat = {
+	
+	icon = GER_weltpolitik
+
+	allowed = {
+		tag = POL
+	}
+
+	visible = {
+		has_completed_focus = POL_utworzenie_panstwa_slowianskiego
+		NOT = { has_country_flag = POL_formed_zapadoslavia }
+	}
+
+	visible_when_empty = yes
+}
+
+POL_diplomatic_negotiations_cat = {
+	
+	icon = generic_political_actions
+
+	priority = 50
+
+	allowed = {
+		tag = POL
+	}
+
+	visible = {
+		has_completed_focus = POL_rozpocznij_negocjacje_dyplomatyczne
+		NOT = { has_completed_focus = POL_pakt_brzeski }
+	}
+}
+
+RP_POL_form_commonwealth_category = {
+
+	icon = generic_formable_nations
+
+	picture = GFX_decision_cat_generic_commonwealth
+
+	allowed = {
+		tag = POL
+	}
+
+	visible = {
+		has_completed_focus = POL_odzyskanie_zagrabionych_terenow
+		NOT = { has_country_flag = Czartoryski_on_Throne }
+	}
+}
+
+RP_POL_neu_africa_category = {
+
+	icon = ETH_orginization_of_african_unity
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_pakt_neu_afrika
+	}
+}
+
+RP_POL_sway_the_electors_category = {
+
+	icon = generic_political_actions
+
+	allowed = {
+		original_tag = POL
+	}
+	
+	visible = {
+		has_completed_focus = POL_przekonanie_dynastii_elektorow_do_naszej_sprawy
+	}
+}
+
+RP_form_hre_category = {
+
+	icon = generic_formable_nations
+
+	picture = GFX_decision_cat_generic_hre
+
+	allowed = {
+		tag = POL
+	}
+
+	visible = {
+		has_completed_focus = POL_ponownie_zjednoczeni
+	}
+}
+
+RP_expand_the_university_category = {
+
+	icon = GFX_decision_generic_research
+
+	allowed = {
+		tag = POL
+	}
+
+	visible = {
+		has_completed_focus = POL_rozbudowa_uniwersytetu
+	}	
+}
+
+RP_imperial_submission_decisions_category = {
+	icon = GFX_decision_category_SOV_propaganda
+
+	priority = 100
+
+	allowed = { tag = POL }
+
+	visible = {
+		has_completed_focus = POL_vive_l_empereur
+		NOT = {
+			has_completed_focus = POL_union_la_franco_polonaise
+			has_completed_focus = POL_wielka_europa
+		}
+	}	
+}
+
+RP_union_la_franco_polonaise_decisions_category = {
+	icon = GFX_decision_category_generic_crisis
+
+	priority = 100
+
+	allowed = { tag = POL }
+
+	visible = { has_completed_focus = POL_union_la_franco_polonaise }	
+}
+
+RP_restoring_the_old_glory_decisions_category = {
+	icon = GFX_decision_category_generic_crisis
+
+	priority = 100
+
+	allowed = { tag = POL }
+
+	visible = { has_completed_focus = POL_cesarz_francuzow_i_polakow }	
+}
